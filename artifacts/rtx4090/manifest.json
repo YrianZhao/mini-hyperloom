@@ -1,0 +1,101 @@
+{
+  "start": "2026-12-27T08:44:43.384652+00:00",
+  "contract": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "files": {
+      "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+      "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "engine": {
+      "dtype": "bfloat16",
+      "max_model_len": 512,
+      "enforce_eager": true,
+      "gpu_memory_utilization": 0.12,
+      "kv_cache_memory_bytes": 268435456,
+      "enable_prefix_caching": false,
+      "enable_chunked_prefill": true,
+      "tensor_parallel_size": 1,
+      "seed": 17,
+      "trust_remote_code": false,
+      "load_format": "safetensors",
+      "generation_config": "vllm",
+      "disable_log_stats": true
+    },
+    "vllm": "0.20.2",
+    "loads": {
+      "tune": {
+        "concurrency": 16,
+        "input_len": 128,
+        "output_len": 32,
+        "requests": 64,
+        "seed": 43
+      },
+      "holdout": {
+        "concurrency": 8,
+        "input_len": 256,
+        "output_len": 32,
+        "requests": 64,
+        "seed": 716
+      }
+    },
+    "inputs": {
+      "tune": "a5aa8b820e00f0d677a2b2acb911e6d0ee37dc59454da5ae8ac978c18215ce0c",
+      "holdout": "d253990103190ce449231f946b0847dd7776ce18954bb25a77b028270970252a"
+    },
+    "warmup": 16,
+    "quality": [
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 300 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 437 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 574 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 711 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 848 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 384 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 521 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 658 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 795 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 331 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 468 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 605 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 742 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 879 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 415 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 552 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 689 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 826 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 362 is open.",
+      "Return only the ticket number from this text, without punctuation. Text: Ticket 499 is open."
+    ],
+    "greedy": true,
+    "ignore_eos": true,
+    "worker_sha256": "47a40a83285075dc1ad07dfdac2c4b26252e57b6cb9b2d3d6b4bef57db70f119"
+  },
+  "preflight": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    }
+  ],
+  "mode": "tune"
+}

@@ -1,0 +1,51 @@
+{
+  "counts": {
+    "bias/F16": 192,
+    "lm_head.weight/F16": 1,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 448,
+    "qzeros/I32": 448,
+    "scales/F16": 448,
+    "weight/F16": 129
+  },
+  "headers": {
+    "model-00001-of-00005.safetensors": {
+      "bytes": 28456,
+      "count": 253,
+      "sha256": "78effc3130b3488787d75d317d42c9214a30f737b389ba51cf5c8cd02a60abd1"
+    },
+    "model-00002-of-00005.safetensors": {
+      "bytes": 46912,
+      "count": 413,
+      "sha256": "8a02d43d91302fe27542946db7fd4326f18977ee35aa07efb8c1f74167d11a2a"
+    },
+    "model-00003-of-00005.safetensors": {
+      "bytes": 44992,
+      "count": 396,
+      "sha256": "c3f6cf32e317b36a8af14a105aa1b591fcaf2d1e9eb66f595f88bad951911191"
+    },
+    "model-00004-of-00005.safetensors": {
+      "bytes": 46944,
+      "count": 413,
+      "sha256": "e48bed05ba41d5098974835b37301e96360a7be06d8706cc30ea150856374d10"
+    },
+    "model-00005-of-00005.safetensors": {
+      "bytes": 21736,
+      "count": 192,
+      "sha256": "80ec6c7ac4b3f797c7ba25c21ab1ef0786a7b47ecb1e7f7910f3ef60277dd7ed"
+    }
+  },
+  "key": "32-awq",
+  "revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c",
+  "sizes": {
+    "bias/F16": 917504,
+    "lm_head.weight/F16": 1557135360,
+    "model.embed_tokens.weight/F16": 1557135360,
+    "projection.qweight/I32": 15602810880,
+    "qzeros/I32": 121896960,
+    "scales/F16": 487587840,
+    "weight/F16": 1320960
+  },
+  "tie_embeddings": false,
+  "vocab_size": 152064
+}

@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "bias/F16": 144,
+    "lm_head.weight/F16": 1,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 336,
+    "qzeros/I32": 336,
+    "scales/F16": 336,
+    "weight/F16": 97
+  },
+  "headers": {
+    "model-00001-of-00003.safetensors": {
+      "bytes": 49976,
+      "count": 443,
+      "sha256": "9e1e08b3064338d9a006f5d93768e4445a20bb8dce7f09cb22c33921004c0716"
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 82112,
+      "count": 723,
+      "sha256": "90a819c43cf61ab1a1a489bbdcda630b8af9222a4e4b32b766f3ae9a5de54306"
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 9568,
+      "count": 85,
+      "sha256": "6baee54dcdb3b1f618851eeb19e1cb90e8541be72c1c39879d7dad15c62b7d0a"
+    }
+  },
+  "key": "14-awq",
+  "revision": "539535859b135b0244c91f3e59816150c8056698",
+  "sizes": {
+    "bias/F16": 688128,
+    "lm_head.weight/F16": 1557135360,
+    "model.embed_tokens.weight/F16": 1557135360,
+    "projection.qweight/I32": 6606028800,
+    "qzeros/I32": 51609600,
+    "scales/F16": 206438400,
+    "weight/F16": 993280
+  },
+  "tie_embeddings": false,
+  "vocab_size": 152064
+}

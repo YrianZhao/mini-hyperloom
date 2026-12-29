@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>单卡量化实测 · Mini-Hyperloom</title>
+<style>
+:root{
+  color-scheme:light;--bg:#f2f6f6;--paper:#fff;--ink:#0e2d3b;--mute:#496472;
+  --line:#d7e2e5;--navy:#0b283a;--green:#006c5b;--green2:#007d6e;--ice:#e1f4ee;
+  --blue:#537489;--orange:#ab5022;--warn:#fff2df;--mono:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);font:15px/1.66 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:var(--green);text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #e6933e;outline-offset:4px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green2)}
+button,select{cursor:pointer;min-height:39px;background:#fff;border:1px solid #b9cdd0;border-radius:7px;padding:6px 12px}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed="true"]{color:#fff;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.48;cursor:auto}
+b,strong,h1,h2,h3{font-weight:660}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+h1{font-size:clamp(30px,3.5vw,47px);letter-spacing:-.035em;line-height:1.28;margin:14px 0}
+h2{font-size:clamp(21px,2.6vw,28px);letter-spacing:-.02em;line-height:1.35}
+h3{font-size:18px;line-height:1.4;margin-bottom:8px}
+.wrap{width:min(1176px,93%);margin:auto}
+header{color:white;background:var(--navy);padding:22px 0 36px}
+nav,.brand,.links,.heading,.toggle,.row,.verdict,.example, .meter-key,.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:1px solid #305064;padding-bottom:19px}
+nav a{color:#c7eee7;font-size:14px;text-decoration:none}
+nav .brand{font-size:18px;font-weight:650;color:white;gap:10px}
+.hero{margin-top:32px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:center}
+.eyebrow,.num,.label{color:var(--green);font:600 12px/1.5 var(--mono);letter-spacing:.06em}
+.eyebrow{letter-spacing:.07em;color:#80e6cb}
+.lead{color:#c5dae4;font-size:15px}.sublead{margin-top:6px;color:#abced7;font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:6px 0 6px 26px;border-left:1px solid #38566a}
+.cards>div{display:grid;gap:4px}
+.cards span{color:#cbdee5;font-size:14px}
+.cards b{font:620 clamp(32px,3vw,43px)/1.3 var(--mono);letter-spacing:-.04em;color:#8be8d2}
+.cards small{color:#d3e4ec;font-size:13px}
+main{padding:24px 0 28px;display:grid;gap:20px}
+section{padding:clamp(18px,2.5vw,32px);min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.heading{justify-content:space-between;margin-bottom:13px}
+.num{display:block;margin-bottom:5px}
+.note,.caption{font-size:14px;color:var(--mute)}
+.note{margin-top:15px}
+.caption{margin-bottom:18px}
+.toggle{gap:6px}
+.toggle button{font-size:14px;min-width:82px}
+.axes{display:grid;gap:28px;grid-template-columns:1fr 1fr}
+.chart{min-width:0}
+.chart h3{font-size:16px;margin-bottom:13px}
+.barrow{display:grid;grid-template-columns:108px minmax(50px,1fr) 58px;align-items:center;gap:10px;margin-top:10px;font:13px/1.5 var(--mono)}
+.barrow b{text-align:right}
+.track{display:flex;height:14px;border-radius:3px;background:#ebf1f3;overflow:hidden}
+.track i{display:block;height:100%}
+.fill{background:var(--green2)}
+.extra{background:#70b7ab}
+.alt{background:var(--blue)}
+.meter-key{color:var(--mute);font-size:12px;margin-top:17px;gap:15px}
+.meter-key span{display:inline-flex;align-items:center;gap:6px}
+.meter-key i{width:11px;height:11px;border-radius:2px}
+.scroll{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font:14px/1.5 var(--mono);text-align:right;white-space:nowrap}
+th,td{padding:12px 13px;border-bottom:1px solid var(--line)}
+thead th{background:#eef5f5;color:#335568;font-size:13px;font-family:inherit}
+th:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*{background:#f4faf9}
+.status,.tip{background:#ecf6f4;padding:13px 16px;border-radius:7px;color:#215b55}
+.status{margin-top:16px}
+.status[role="alert"],.warning{background:var(--warn);color:#90431f}
+.verdict{justify-content:space-between;margin-top:20px}.verdict strong{border-radius:6px;background:var(--ice);color:var(--green);padding:5px 11px}
+.summary{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:20px 0}
+.summary>div{padding:13px 16px;border-left:3px solid #489988;background:#f0f7f6}
+.summary span,.readout span{display:block;color:var(--mute);font-size:13px}
+.summary strong,.readout b{display:block;font-size:clamp(16px,1.55vw,21px);letter-spacing:-.02em}
+.summary i{color:var(--green);font-style:normal}
+.controls{display:flex;flex-wrap:wrap;gap:15px;margin:14px 0}
+.controls label{display:grid;gap:6px;font-size:14px}
+.filters{font-size:14px;margin:12px 0}
+.filters select{max-width:100%}
+.consult{margin:23px 0 0;border-top:1px solid var(--line);padding-top:18px}
+.example{justify-content:space-between;align-items:stretch}
+pre{flex:1 1 272px;white-space:pre-wrap;background:#eef3f5;border-radius:8px;padding:18px;line-height:1.7;overflow-wrap:anywhere;font-size:14px;color:var(--ink);margin:0}
+.answer{display:grid;gap:9px;align-self:center;flex:1 1 175px;min-width:0;max-width:340px}
+.answer div{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid var(--line);padding:4px 0}
+.answer b{font-family:var(--mono)}
+.good{color:var(--green)}.bad{color:var(--orange)}
+#deadline{width:min(325px,90%)}
+#threshold{font:600 17px var(--mono);color:var(--green);min-width:74px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:18px 0}
+.readout b{font-size:23px;font-family:var(--mono)}
+#meter{margin-top:10px;height:19px}
+#check{margin-bottom:15px}
+footer{padding-bottom:36px}
+footer .links{font-size:14px}
+summary{color:var(--green);cursor:pointer;margin-top:18px;font-weight:600}
+details[open] summary{margin-bottom:13px}
+[hidden]{display:none!important}
+.tilePair{display:grid;gap:26px;grid-template-columns:1.04fr 1fr;background:#f3f8f8;padding:18px;border-radius:9px}
+.tilePair>div{min-width:0}.tilePair h3{font-size:16px;margin-bottom:14px}
+#tileGrid,#tileOut{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#tileGrid button{min-width:0;padding:4px 0;border-radius:4px;font:600 14px var(--mono)}
+#tileGrid span,#tileOut span{font:500 15px/1.8 var(--mono);text-align:center;background:#e0eaed;border-radius:3px}
+#tileOut span,#tileGrid .picked{background:var(--green);color:white}
+#tileOut{margin-top:18px}
+#tileHex{font:600 21px/1.5 var(--mono);color:var(--green);margin-top:14px}
+@media(max-width:910px){
+.tilePair{grid-template-columns:1fr;padding:13px;gap:20px}
+.hero,.axes{grid-template-columns:1fr;gap:23px}
+.cards{border:0;padding:0;max-width:500px}
+.summary{grid-template-columns:1fr 1fr}
+}
+@media(max-width:590px){
+body{font-size:14px}.wrap{width:93%}header{padding-top:17px;padding-bottom:24px}
+nav{gap:10px;padding-bottom:15px}.links{gap:13px}nav a{font-size:13px}
+.hero{margin-top:22px}.sublead{text-wrap:balance}h1{font-size:clamp(24px,6.9vw,31px)}.cards{gap:11px}.cards span,.cards small{font-size:12px}
+main{gap:13px;padding-top:14px}section{padding:18px 15px;border-radius:10px}
+.barrow{grid-template-columns:96px minmax(30px,1fr) 46px;gap:6px;font-size:12px}
+.summary{gap:9px}.summary>div{padding:10px 7px}.summary strong{font-size:14px}
+.summary span{font-size:12px}.readout{grid-template-columns:1fr 1fr}.filters{gap:8px}
+input,button,select{max-width:100%}td,th{padding:10px 11px}
+.scroll table{font-size:12px}.scroll thead th{font-size:12px}
+.scroll tr>:first-child{position:sticky;left:0;background:#f3f8f8}
+.answer{max-width:none} .toggle{gap:5px}.toggle button{font-size:13px;padding:6px 10px}
+}
+@media(max-width:380px){.summary{grid-template-columns:1fr}.links{gap:10px}}
+@media print{body{background:#fff;font:11px/1.45 sans-serif}.wrap{width:100%}header{background:white;color:black;padding:7px 0}.lead,.sublead,.cards b,.cards span,.cards small,.eyebrow{color:var(--ink)}
+nav,.toggle,.filters,details,.consult,#interactive,footer{display:none}main{display:block}section{break-inside:avoid;padding:10px;border:0}
+h1{font-size:25px}h2{font-size:19px}.axes{display:grid;grid-template-columns:1fr 1fr}.summary{grid-template-columns:repeat(4,1fr)}
+.scroll{overflow:visible}thead th,table{font-size:9px}th,td{padding:5px}.note,.caption{font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="../../index.html"><svg width="33" height="26" viewBox="0 0 33 26" aria-hidden="true"><path d="M1 21L10 5H16L7 21H1ZM12 21L21 5H27L18 21H12Z" fill="#74dfc9"/><path d="M23 21L29 10L32 15L29 21Z" fill="#fff"/></svg>Mini-Hyperloom</a>
+<div class="links"><a href="#results">单卡实测</a>@@packlink@@<a href="#selection">32B 筛选</a>@@trafficlink@@<a href="#long">长文档</a><a href="#capacity">显存估算</a><a href="../../audit/index.html#E29">逐轮复核 ↗</a></div>
+</nav>
+<div class="hero">
+<div><div class="eyebrow">QWEN2.5-INSTRUCT　 /　 vLLM 0.20.2</div>
+<h1>一张 48 GB 卡跑 @@headline@@</h1>
+<p class="lead">RTX 4090 · 权重量化 · FP16 激活和 KV · 无 CPU 卸载</p>
+<p class="sublead">本轮新增 @@stats@@</p></div>
+<div class="cards">
+<div><span>32B AWQ 4 · 短请求</span><b>@@main_peak@@</b><small>整卡采样峰值 GiB</small></div>
+<div><span>@@second_name@@ · 短请求</span><b>@@second_peak@@</b><small>整卡采样峰值 GiB</small></div>
+</div>
+</div></div>
+</header>
+<main class="wrap">
+<section id="results">
+<div class="heading">
+<div><span class="num">01　/　同卡初筛</span><h2>显存省了多少，生成速度怎样变？</h2></div>
+<div class="toggle" role="group" aria-label="定长请求并发数">
+<button type="button" data-mode="serial" aria-pressed="false">并发 1</button>
+<button type="button" data-mode="batch" aria-pressed="true">并发 8</button>
+</div></div>
+<p class="caption">单卡固定 128 输入、32 输出。显存取两次独立启动的较高值，吞吐取两轮均值。横条从零开始。</p>
+<div class="axes">
+<div class="chart"><h3>整卡采样峰值 · GiB</h3><div id="memory"></div>
+<div class="meter-key"><span><i class="alt"></i>权重文件大小</span><span><i class="extra"></i>峰值与文件之差</span><span>满刻度 47.99 GiB</span></div></div>
+<div class="chart"><h3 id="tokTitle">定长输出吞吐 · tok/s</h3><div id="speed" aria-live="polite"></div>
+<div class="meter-key"><span><i class="fill"></i>4-bit 权重</span><span><i class="alt"></i>GPTQ 8-bit 或 FP16</span></div></div>
+</div>
+<p class="note">14B FP16 使用原始权重并转换为 FP16。量化方案使用官方检查点，线性层由 Marlin 执行。显存差值包含缓存、运行环境和权重重排等影响，无法直接分解成各项分配。@@loadnote@@</p>
+<div class="scroll" tabindex="0" role="region" aria-label="所有初筛数据"><table>
+<thead><tr><th>部署方案</th><th>文件 GiB</th><th>峰值 GiB</th><th>单路 tok/s</th><th>8 路 tok/s</th><th>工单 P95 ms</th><th>按时答对/s</th><th>工单答对</th><th>库存答对</th></tr></thead><tbody>@@table@@</tbody>
+</table></div>
+<p class="note">初筛各启动两次。两轮共 256 条工单回复、128 条库存回复，每轮使用同一批题。工单时限 500 ms。表中 P95 是两轮各自 P95 的均值。</p>
+<details><summary>为什么 0.5B 的 4-bit 文件反而比 8-bit 更大？</summary>
+<p>两份权重都声明共享词嵌入。AWQ 文件还单独存了一份约 260 MiB 的输出头，省下的投影权重不足以抵消它。下表由实际分片的张量头统计生成，单位 MiB。两次小模型只用于启动预检。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="权重分项"><table>
+<thead><tr><th>部署方案</th><th>投影权重</th><th>量化附加数据</th><th>词嵌入</th><th>单列输出头</th><th>其他与文件头</th><th>文件合计</th></tr></thead>
+<tbody id="storage"></tbody></table></div>
+<p class="note">数字按文件中的真实字节数统计。权重在加载时可能共享、转换或重排。<a href="storage.csv">查看字节明细</a></p>
+</details>
+</section>
+@@pack@@
+<section id="selection">
+<div class="heading"><div><span class="num">03　/　自动选择和独立复验</span><h2>32B 的 4-bit 方案能替换 8-bit 吗？</h2></div></div>
+<p>两轮工单均须答对至少 97%，P95 不超过 500 ms，采样峰值低于 24 GiB。在达标的两种 4-bit 方案中，选择较差一轮有效吞吐更高的方案。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="32B 筛选依据"><table>
+<thead><tr><th>候选</th><th>峰值 GiB</th><th>最低答对率</th><th>最差 P95 ms</th><th>最低按时答对/s</th><th>处理</th></tr></thead><tbody>@@screen@@</tbody></table></div>
+<p class="note">新题验收要求两对有效吞吐各提升至少 5%，候选每轮满足上述约束，且答对率相对参考下降不超过 1 个百分点。</p>
+@@hold@@
+<div class="consult" id="contrast" hidden>
+<h3>逐题检查答案变化</h3><p class="caption">左侧作为参考，只显示同一道题在两种方案下的回答发生变化的情况。两轮各用同一套题，题号从 0 开始。初筛对照仅用于诊断。</p>
+<div class="filters">
+<label for="contrastKey">方案</label><select id="contrastKey"></select>
+<label for="visitNo">轮次</label><select id="visitNo"><option value="0">第一轮</option><option value="1">第二轮</option></select>
+<label for="problem">题型</label><select id="problem"><option value="stock">库存</option><option value="route">工单</option></select>
+<label for="change">回答变化</label><select id="change"><option value="lost">参考对、候选错</option><option value="fixed">参考错、候选对</option><option value="both">都错且答案不同</option></select>
+<button id="prev" type="button" aria-label="上一条">上一条</button>
+<button id="next" type="button" aria-label="下一条">下一条</button></div>
+<p id="switchCount" class="caption"></p>
+<p id="caseCount" class="caption" aria-live="polite"></p>
+<div class="example" id="caseView"><pre id="prompt"></pre><div id="answers" class="answer"></div></div>
+</div>
+</section>
+@@traffic@@
+@@paced@@
+<section id="long">
+<div class="heading"><div><span class="num">06　/　单请求查表</span><h2>输入延长到 @@maxdoc@@ 个 token，还能找对取件码吗？</h2></div></div>
+<p>分别把目标行放在订单表的开头、中间和末尾。查询的订单号和答案相同，加长时插入更多干扰行。并发为 1，关闭前缀缓存，输入不做随机填充。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="文档检索实测"><table>
+<thead><tr><th>部署方案</th><th>输入 token</th><th>行数</th><th>中位 ms</th><th>最长 ms</th><th>首部</th><th>中部</th><th>尾部</th><th>总答对</th></tr></thead><tbody>@@docs@@</tbody></table></div>
+<p class="note" id="longMemo"></p>
+<p class="note">每档两轮各 12 条，同一批 12 个查询，每个位置各 4 个。时延为完整数字回复的端到端耗时，合并两轮取中位数和最大值。该实验只验证短答案检索，不能推断长篇生成或并发 8 的长文性能。<a href="documents.csv">查逐题回复</a></p>
+</section>
+<section id="interactive">
+<div class="heading"><div><span class="num">07　/　事后分析</span><h2>如果把工单时限改为 200 ms 呢？</h2></div></div>
+<p class="caption">在相同的两轮初筛记录上重算。按时答对数除以整批用时，错误和超时重叠只扣一次。滑动不会重新调优或修改正式验收结论。</p>
+<div class="row"><label for="deadline">允许耗时</label><input type="range" id="deadline" min="50" max="1250" value="500" step="25">
+<output id="threshold" for="deadline">500 ms</output>
+<button id="fast" type="button">看 200 ms</button><button id="default" type="button">恢复 500 ms</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="改变时限后的工单结果"><table>
+<thead><tr><th>部署方案</th><th>答对总数</th><th>按时答对</th><th>第 1 轮 /s</th><th>第 2 轮 /s</th><th>均值 /s</th><th>两轮 P95 均达标</th></tr></thead>
+<tbody id="slo"></tbody></table></div>
+</section>
+<section id="capacity">
+<div class="heading"><div><span class="num">08　/　容量估算</span><h2>为什么短请求能跑，长文并发可能放不下？</h2></div></div>
+<p>低位宽减小了部分权重。本次每 token 的 KV 仍按 FP16 存储，等于 2 × 层数 × KV 头数 × 每头维度 × 2 字节。每个请求按 16 个 token 一页向上取整。</p>
+<div class="controls">
+<label for="profile">权重版本<select id="profile"></select></label>
+<label for="slots">并发请求数<select id="slots"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+<label for="length">每条驻留 token（含输出）<select id="length"><option>160</option><option>192</option><option>512</option><option>1024</option><option>2048</option><option selected>4096</option><option>8192</option><option>16384</option><option>32768</option></select></label>
+</div>
+<div id="estimate" aria-live="polite">
+<div class="readout">
+<div><span>权重文件 GiB</span><b id="files"></b></div>
+<div><span>KV 合计 GiB</span><b id="kv"></b></div>
+<div><span>两项小计 GiB</span><b id="total"></b></div>
+<div><span id="balanceLabel">扣除后余量 GiB</span><b id="balance"></b></div>
+</div>
+<div class="track" id="meter"><i class="alt" id="fileBar"></i><i class="fill" id="kvBar"></i></div>
+<div class="meter-key"><span><i class="alt"></i>文件</span><span><i class="fill"></i>KV</span><span>整卡 49,140 MiB　·　超出满刻度部分截断</span></div>
+<div class="status" id="check"></div></div>
+<p class="note">上方为容量估算，不含 CUDA 上下文、临时分配和执行图，权重加载布局也会改变。72B 短请求预估另取三种 32B 两轮实测中最大的峰值与文件差，额外留 512 MiB。结果为 @@forecast@@ GiB，停止线 42.5 GiB，@@forecast_result@@。</p>
+</section>
+</main>
+<footer class="wrap">
+<div class="links"><a href="../../index.html">回项目首页</a><a href="../../docs/quantization.md">实验方法</a><a href="measurements.csv">逐批指标</a><a href="requests.csv">逐请求记录</a><a href="comparisons.csv">逐对差异</a><a href="document_summary.csv">长文汇总</a><a href="../../mini_hyperloom/quant/judge.py">验收代码</a></div>
+<p class="note">数据取自同一张 GPU，模型为 Qwen2.5-Instruct。有效吞吐只针对本次双语合成工单，计时数包含重复题。初筛跨版本依次运行，配对复验仅两对，不作统计显著性或通用能力推论。</p>
+</footer>
+<script id="data" type="application/json">@@dataset@@</script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const el=(name,content,klass)=>{
+  const n=document.createElement(name);
+  if(content!==null)n.textContent=content;
+  if(klass)n.className=klass;
+  return n;
+};
+const gib=2**30,totalGiB=49140/1024;
+function addRow(dest,cols){
+  const row=el("tr",null);
+  cols.forEach((v,i)=>{const n=el(i?"td":"th",v);if(!i)n.scope="row";row.append(n)});
+  $(dest).append(row);
+}
+function bar(dest,key,display,parts){
+  const row=el("div",null,"barrow"),track=el("div",null,"track");
+  for(const [fraction,klass] of parts){
+    const piece=el("i",null,klass);
+    piece.style.width=Math.max(0,Math.min(1,fraction))*100+"%";
+    track.append(piece);
+  }
+  row.append(el("span",D.labels[key]),track,el("b",display));
+  $(dest).append(row);
+}
+function speed(mode){
+  $("speed").replaceChildren();
+  const best=Math.max(...D.main.map(r=>r[mode].tps));
+  $("tokTitle").textContent=(mode==="batch"?"并发 8":"并发 1")+" · 输出吞吐 tok/s";
+  D.main.forEach(r=>{
+    const t=r[mode].tps;
+    bar("speed",r.key,t.toFixed(1),[[t/best,/awq|g4/.test(r.key)?"fill":"alt"]]);
+  });
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(mode===b.dataset.mode)));
+}
+function traffic(key){
+  const study = D.arrivals[key];
+  const selected = study.selection.selected;
+  const state = !selected ? "最低一档未通过初筛，未推荐速率。" :
+    study.confirmed ? "每秒 "+selected+" 条通过两轮独立新题复验。" :
+    "每秒 "+selected+" 条通过初筛，未通过新题复验。";
+  $("rateOutcome").textContent = D.labels[key]+"　"+state+" 全部工单均保留在分母中。";
+  document.querySelectorAll("[data-traffic]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.traffic===key)));
+  const format = values=>values.map(v=>v.toFixed(1)).join(" / ");
+  $("rateRows").replaceChildren();
+  for (const r of study.profiles) {
+    addRow("rateRows",[r.phase==="test"?"新题":"初筛",r.rate,format(r.p95),format(r.http),format(r.wait),
+       r.timely+"/"+r.n,r.http_timely+"/"+r.n,r.passed?"是":"否"]);
+  }
+}
+if(Object.keys(D.arrivals).length){
+  document.querySelectorAll("[data-traffic]").forEach(b=>b.addEventListener("click",()=>traffic(b.dataset.traffic)));
+  const showRates=()=>traffic(location.hash==="#traffic-72"&&D.arrivals["72-awq"]?"72-awq":Object.keys(D.arrivals)[0]);
+  showRates();
+  window.addEventListener("hashchange",()=>{
+    if(location.hash==="#traffic"||location.hash==="#traffic-72")showRates();
+  });
+}
+function deadlines(){
+  const ms=Number($("deadline").value);
+  $("threshold").textContent=ms+" ms";
+  $("slo").replaceChildren();
+  D.main.forEach(item=>{
+    const rows=D.attempts[item.key];
+    const correct=rows.map(r=>r.correct.filter(t=>t<=ms*1000).length);
+    const rates=rows.map((r,i)=>correct[i]*1e6/r.us);
+    const ok=rows.every(r=>r.p95<=ms);
+    addRow("slo",[D.labels[item.key],item.route.n_right+"/"+item.route.n,
+      (correct[0]+correct[1])+"/"+item.route.n,rates[0].toFixed(2),rates[1].toFixed(2),
+      ((rates[0]+rates[1])/2).toFixed(2),ok?"是":"否"]);
+  });
+}
+function capacity(){
+  const key=$("profile").value,b=D.budget[key];
+  const slots=Number($("slots").value),n=Number($("length").value);
+  const files=b.weights/gib,kv=slots*Math.ceil(n/16)*16*b.per_token/gib;
+  const total=files+kv,left=totalGiB-total;
+  for(const [id,num] of Object.entries({files,kv,total,balance:Math.abs(left)})){
+    $(id).textContent=num.toFixed(2);
+  }
+  $("balanceLabel").textContent=left>0?"扣除后余量 GiB":"超出容量 GiB";
+  $("fileBar").style.width=Math.min(100,files/totalGiB*100)+"%";
+  $("kvBar").style.width=Math.max(0,Math.min(kv,totalGiB-files)/totalGiB*100)+"%";
+  const budget=D.stop[key];
+  const warning=left<=0||(budget&&total>=budget);
+  $("check").classList.toggle("warning",Boolean(warning));
+  $("check").textContent="每 token 的 KV 为 "+(b.per_token/1024)+" KiB。"+
+    (left<=0?"权重文件和 KV 两项小计已超过整卡容量。":
+    warning?"两项小计已达到本实验的 "+budget+" GiB 停止线。":
+    "两项小计低于本实验的停止线。仍须实测框架和临时工作区占用，不能保证运行成功。");
+}
+let idx=0;
+function examples(step=0){
+  const v=D.comparisons[Number($("contrastKey").value)];
+  if(!v)return;
+  $("contrast").hidden=false;
+  const sample=v.rounds[Number($("visitNo").value)][$("problem").value];
+  $("switchCount").textContent=D.labels[v.left]+" 答对 "+sample.correct[0]+"/"+sample.n+"，"+
+    D.labels[v.right]+" 答对 "+sample.correct[1]+"/"+sample.n+"。新增错误 "+sample.lost+" 道，纠正 "+sample.fixed+" 道。";
+  const list=sample.examples.filter(e=>e.outcome===$("change").value);
+  const len=list.length;
+  idx=step&&len?(idx+step+len)%len:0;
+  $("prev").disabled=$("next").disabled=len<2;
+  $("caseView").hidden=!len;
+  if(!len){
+    $("caseCount").textContent="本轮没有这类变化。";
+    return;
+  }
+  const e=list[idx];
+  $("caseCount").textContent="第 "+(idx+1)+" / "+len+" 条　·　题号 "+e.id;
+  $("prompt").textContent=e.prompt;
+  $("answers").replaceChildren();
+  for(const [label,answer] of [["标准答案",e.target],[D.labels[v.left],e.left],[D.labels[v.right],e.right]]){
+    const line=el("div",null);
+    line.append(el("span",label),el("b",answer,answer===e.target?"good":"bad"));
+    $("answers").append(line);
+  }
+}
+D.main.forEach(r=>bar("memory",r.key,r.peak.toFixed(2),[[r.weights/totalGiB,"alt"],[(r.peak-r.weights)/totalGiB,"extra"]]));
+for(const [k,r] of Object.entries(D.storage)){
+  addRow("storage",[D.labels[k],...[r.projections,r.group_data,r.embedding,r.output_head,
+     r.other+r.headers,r.safetensors].map(x=>(x/2**20).toFixed(2))]);
+}
+for(const k of Object.keys(D.budget)){
+  const option=el("option",D.labels[k]+(k==="32-bf16"?"（仅估算）":""));
+  option.value=k;
+  option.selected=k==="72-awq";
+  $("profile").append(option);
+}
+$("longMemo").textContent=D.documents.filter(d=>d.window===d.probe).map(d=>
+  D.labels[d.profile]+" 的服务窗口为 "+d.window+"，KV 预算 "+d.kv_mib+" MiB，长文实验峰值 "+
+  d.visit_peak_gib.toFixed(2)+" GiB。").join(" ");
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>speed(b.dataset.mode)));
+$("deadline").addEventListener("input",deadlines);
+$("fast").addEventListener("click",()=>{$("deadline").value=200;deadlines()});
+$("default").addEventListener("click",()=>{$("deadline").value=500;deadlines()});
+for(const id of ["profile","slots","length"])$(id).addEventListener("change",capacity);
+for(const [i,opt] of D.comparisons.entries()){
+  const label=(opt.bank==="hold"?"留出复验":"初筛")+"　"+D.labels[opt.left]+" → "+D.labels[opt.right];
+  const option=el("option",label);option.value=String(i);
+  option.selected=D.validation ? opt.bank==="hold" : opt.left==="32-g8"&&opt.right==="32-g4";
+  $("contrastKey").append(option);
+}
+for(const id of ["problem","change","contrastKey","visitNo"])$(id).addEventListener("change",()=>examples());
+$("prev").addEventListener("click",()=>examples(-1));
+$("next").addEventListener("click",()=>examples(1));
+
+function bitTile(){
+  const example=D.packing.example,grid=$("tileGrid");
+  const order=[0,2,4,6,1,3,5,7];
+  const glyph=v=>v.toString(16).toUpperCase();
+  function choose(col){
+    const slot=order.indexOf(col);
+    const values=example.input.map(word=>(word>>>(slot*4))&15);
+    const word=values.reduce((acc,val,i)=>acc+val*2**(4*i),0);
+    if(word!==example.output[col])throw new Error("tile mismatch");
+    grid.querySelectorAll("button").forEach((n,i)=>n.setAttribute("aria-pressed",String(i===slot)));
+    grid.querySelectorAll("span").forEach((n,i)=>n.classList.toggle("picked",i%8===slot));
+    $("tileExplain").textContent="列号 "+col+" 对应输入字的槽位 "+slot+"（从 0 开始）。每行右移 "+(4*slot)+" 位，再取低 4 位。";
+    $("tileOut").replaceChildren(...values.map(v=>el("span",glyph(v))));
+    $("tileHex").textContent="0x"+glyph(word).padStart(8,"0");
+  }
+  for(const col of order){
+    const b=el("button","C"+col);
+    b.type="button";b.setAttribute("aria-label","选择列号 "+col);
+    b.addEventListener("click",()=>choose(col));grid.append(b);
+  }
+  for(const word of example.input){
+    for(let i=0;i<8;i++)grid.append(el("span",glyph((word>>>(4*i))&15)));
+  }
+  choose(3);
+  const openLayout=()=>{if(location.hash==="#layout")$("layout").open=true};
+  openLayout();window.addEventListener("hashchange",openLayout);
+}
+if(D.packing)bitTile();
+function timeline(which){
+  if(!D.packing)return;
+  const a=D.packing.visits["A"+which],b=D.packing.visits["B"+which];
+  const frame=$("timeline"),ns="http://www.w3.org/2000/svg";
+  frame.replaceChildren();
+  const graph=document.createElementNS(ns,"svg");
+  const W=Math.max(Math.floor(frame.getBoundingClientRect().width),250),H=W<500?206:248;
+  graph.setAttribute("viewBox","0 0 "+W+" "+H);
+  graph.setAttribute("role","img");
+  graph.setAttribute("aria-label","第 "+which+" 对。从加载开始至测量完成的显存采样。");
+  graph.style.width="100%";
+  const xmax=Math.ceil(Math.max(a.samples.at(-1)[0],b.samples.at(-1)[0])/10)*10;
+  const X=t=>34+t/xmax*(W-51),Y=v=>H-30-v/24*(H-49);
+  function add(tag,attrs,text=""){
+    const n=document.createElementNS(ns,tag);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+    if(text)n.textContent=text;
+    graph.append(n);return n;
+  }
+  function label(x,y,txt,align="end",color="#486371"){
+    add("text",{x,y,"font-size":12,fill:color,"text-anchor":align},txt);
+  }
+  for(const y of [0,6,12,18,24]){
+    add("line",{x1:X(0),x2:X(xmax),y1:Y(y),y2:Y(y),stroke:"#d8e4e7"});
+    label(X(0)-8,Y(y)+4,String(y));
+  }
+  for(let t=0;t<=xmax;t+=(W<500?20:10))label(X(t),H-10,t+"s","middle");
+  for(const [r,col] of [[a,"#aa501e"],[b,"#007d6e"]]){
+    const series=r.samples.filter(p=>p[0]>=0);
+    const line=add("polyline",{points:series.map(([s,v])=>X(s).toFixed(2)+","+Y(v).toFixed(2)).join(" "),
+        fill:"none",stroke:col,"stroke-width":2,"stroke-linejoin":"round"});
+    if(r===a)line.setAttribute("stroke-dasharray","6 2");
+    const peak=series.reduce((p,q)=>p[1]>q[1]?p:q);
+    const pt=add("circle",{cx:X(peak[0]),cy:Y(peak[1]),r:4.5,fill:col,stroke:"white","stroke-width":1});
+    const title=document.createElementNS(ns,"title");
+    title.textContent=peak[0].toFixed(2)+" s · "+peak[1].toFixed(2)+" GiB";
+    pt.append(title);
+  }
+  frame.append(graph);
+  $("pairCaption").textContent="第 "+which+" 对的整卡峰值从 "+a.peak.toFixed(2)+" 降至 "+b.peak.toFixed(2)+
+    " GiB。服务就绪后两组最高分别为 "+a.serving_peak.toFixed(2)+" 和 "+b.serving_peak.toFixed(2)+" GiB。";
+  document.querySelectorAll("[data-pair]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.pair===which)));
+}
+if(D.packing){
+  let active="1";
+  document.querySelectorAll("[data-pair]").forEach(b=>b.addEventListener("click",()=>{
+    active=b.dataset.pair;timeline(active);
+  }));
+  window.addEventListener("resize",()=>timeline(active));
+  timeline(active);
+}
+
+speed("batch");
+deadlines();
+capacity();
+examples();
+</script>
+</body>
+</html>

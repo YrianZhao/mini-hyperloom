@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom ｜ 五档模型对照</title>
+<style>
+:root{--ink:#143143;--dark:#0b293a;--muted:#496370;--edge:#d2dfe2;--paper:#f4f7f7;--a:#607e92;--b:#006e63;--c:#a55320;--soft:#e7f4f0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd,ul{margin:0}h1,h2,h3{letter-spacing:-.025em;line-height:1.34}
+a{color:var(--b);text-underline-offset:4px}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d57b31;outline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+main,.shell,footer{width:min(1140px,100% - 68px);margin:auto}
+header{background:var(--dark);color:#fff}
+nav,.flex,.hero,.numbers,.controls,.tagline,.linkrow,.legend,.choice,.sectionTitle,footer{display:flex;align-items:center;gap:18px}
+nav,.hero,.sectionTitle,footer{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #345362}
+.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:640;letter-spacing:-.014em}
+.brand svg{color:#7ce0c6}
+nav a{color:#dbebee;font-size:14px;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:32px 0 34px;gap:28px}
+h1{font-size:clamp(25px,2.9vw,37px);margin:6px 0 10px}
+.hero p{font-size:14px;color:#c4d6df}
+.kicker,.index{font:600 12px/1.25 var(--mono);letter-spacing:.09em}
+.kicker{color:#8ce4cc}
+.numbers{gap:0;flex-shrink:0}
+.numbers>div{padding:0 22px;border-left:1px solid #3d5a6a}
+.numbers>div:last-child{padding-right:0}
+.numbers dt{font-size:12px;color:#c4d6df}
+.numbers dd{font-size:26px;line-height:1.38;font-weight:630;margin-top:5px}
+.numbers small{font-size:13px;font-weight:400}
+.index{color:var(--b);margin-right:10px}
+.sectionTitle{margin:30px 0 13px;flex-wrap:wrap;gap:10px}
+h2{font-size:22px}h3{font-size:18px}
+small,.note,.sectionTitle p,.foot{color:var(--muted);font-size:13px}
+.card{border:1px solid var(--edge);border-radius:14px;background:white;min-width:0;overflow:hidden}
+.controls{flex-wrap:wrap;gap:14px;padding:18px 22px;border-bottom:1px solid var(--edge)}
+.choice{padding:3px;border-radius:9px;gap:1px;background:#edf2f3}
+.choice button{background:none;border:0;color:var(--muted);font-size:14px;padding:6px 13px;border-radius:7px;font-weight:540}
+.choice button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #1c344e1c}
+select{border:1px solid #cbdadd;border-radius:7px;background:white;padding:7px 26px 7px 10px;font-size:14px}
+label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+select{color:var(--ink)}
+#trend{margin-left:auto}
+.legend{padding:16px 22px 8px;gap:20px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.key{display:inline-flex;gap:7px;align-items:center}.key:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--a)}
+.key.b:before{background:var(--b)}.key.c:before{background:var(--c)}
+#chart{padding:0 12px 4px}
+.barRow{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 86px;gap:16px;width:100%;padding:12px 14px;margin:3px 0;background:white;align-items:center;text-align:left;border:1px solid transparent;border-radius:9px}
+.barRow:hover{background:#f5f9fa}.barRow[aria-pressed=true]{background:#f2f8f8;border-color:#c2dbd9}
+.size{font-size:17px;font-weight:640}
+.bars{display:grid;gap:6px;min-width:0}
+.measure{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:center;gap:14px;text-align:right;font-size:13px;line-height:1.1}
+.measure>span{display:block;height:9px;background:#edf2f3;border-radius:3px;overflow:hidden}
+.measure i{display:block;height:100%;min-width:1px;background:var(--a);border-radius:3px}
+.measure i.b{background:var(--b)}.measure i.c{background:var(--c)}
+.ratio{text-align:right;font-size:18px;font-weight:630}.ratio small{font-size:11px;display:block;font-weight:430}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;font-size:13px;font-weight:570;border-radius:6px;white-space:nowrap}
+.pass{color:#085b50;background:#ddf2e9}.fail{color:#87401a;background:#ffeddf}
+.caption{border-top:1px solid var(--edge);padding:13px 22px;background:#fbfdfd;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;gap:16px}
+.pad{padding:20px 22px}
+.pad>p{margin:9px 0 15px;color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-spacing:0;border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:11px 14px;border-bottom:1px solid #e2eaed}
+th{font-size:12px;color:var(--muted);font-weight:540;background:#f2f6f7}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border:0}tbody td:first-child{font-weight:570}
+.pad th,.pad td{padding:9px 10px}
+.pad td:first-child,.pad th:first-child{padding-left:8px}
+.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.paired>div{background:#eff5f6;padding:12px 15px;border-radius:9px}
+.paired strong{display:block;font-size:22px;font-weight:600}
+.callout{border-left:3px solid #dc925b;padding:12px 14px;background:#fff8f1;color:#714022;font-size:14px;overflow-wrap:anywhere}
+.callout.ok{border-color:var(--b);background:var(--soft);color:#15564f}
+.callout ul{padding-left:17px;margin-top:4px}
+#scope{margin-top:13px;line-height:1.7}
+#answer{background:#f3f6f7;padding:14px;border-radius:10px;min-height:96px}
+.sample{overflow-wrap:anywhere;font-size:14px;margin:9px 0}
+.replies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.replies span{display:block;font-size:12px;color:var(--muted)}
+.replies strong{font:540 15px/1.56 var(--mono);overflow-wrap:anywhere}
+#sampleTitle{margin-bottom:11px;font-size:13px;color:var(--muted)}
+#change{max-width:100%;width:100%;margin-top:12px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}details p{margin-top:10px}
+footer{border-top:1px solid var(--edge);padding:24px 0 34px;margin-top:30px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.linkrow{flex-wrap:wrap;gap:16px}
+[hidden]{display:none!important}
+@media(max-width:1000px){
+.grid{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column;gap:20px}
+.numbers>div:first-child{border:none;padding-left:0}
+#trend{margin-left:0}
+}
+@media(max-width:720px){
+main,.shell,footer{width:calc(100% - 30px)}
+h2{font-size:20px}h3{font-size:17px}
+.hero{padding:22px 0}.hero p{font-size:13px}.brand{font-size:16px}.numbers{width:100%;justify-content:space-between}
+.numbers>div{padding:0 12px}.numbers dd{font-size:21px}.numbers small,.numbers dt{font-size:11px}
+.sectionTitle{margin-top:23px}
+nav .linkrow a:nth-child(2){display:none}
+.pad,.controls{padding:15px}.controls{gap:12px}.choice{width:100%}.choice button{flex:1;padding:6px 3px;font-size:13px}
+.legend{padding:12px 14px 7px;gap:10px}
+#chart{padding:0 7px 5px}.barRow{grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;padding:9px 10px}
+.size,.ratio{font-size:16px}.ratio small{display:none}
+.bars{order:4;grid-column:1/-1}.measure{grid-template-columns:1fr 64px;gap:8px;font-size:12px}.measure>span{height:8px}
+.badge{font-size:12px;padding:2px 7px}.caption{padding:12px 14px}
+.pad th,.pad td{padding:9px 7px}
+#trend{display:none}
+.linkrow{gap:9px}
+}
+@media print{
+body{background:white;font-size:12px}header{color:black;background:none}.hero p,nav a,.kicker,.numbers dt,.brand svg{color:var(--ink)}
+main,.shell,footer{width:100%}.controls,footer,nav .linkrow{display:none}.scroll{overflow:visible}
+.card,.barRow,table{break-inside:avoid}th,td{padding:6px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+#viewQ{font-size:13px}
+#jsonSample{margin:12px 0 16px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+#jsonSample pre,.command{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:13px/1.65 var(--mono);margin:0}
+#jsonSample>div{background:#f2f6f7;border-radius:8px;padding:10px 12px;min-width:0}
+#jsonSample small{display:block;margin-bottom:5px}
+.command{background:var(--dark);color:#e9f8f7;border-radius:8px;padding:12px 16px;margin:12px 0 4px}
+#planning .choice{width:fit-content;flex-wrap:wrap}
+#planning .choice button{white-space:nowrap}
+#policySummary{margin:13px 0}
+#planning .scroll{max-height:330px;margin-top:14px}
+#planning thead th{position:sticky;top:0}
+#policyRows td:last-child{text-align:left;white-space:normal;min-width:168px;font-size:13px}
+#policyRows tr.chosen td{background:#e4f4f0;color:#005d55}
+@media(max-width:600px){#planning .choice{width:100%}#planning .choice button{flex-basis:45%}#jsonSample{grid-template-columns:1fr}}
+#budgetGroup{width:fit-content;flex-wrap:wrap}
+#budgetGroup button{white-space:nowrap}
+#serviceFilters{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin:15px 0 0;font-size:14px}
+#serviceFilters label{display:inline-flex;align-items:center;gap:8px}
+#serviceFilters input{accent-color:var(--b);width:17px;height:17px;cursor:pointer}
+#curveBars .flags{font-size:12.5px;color:var(--muted);grid-column:2/-1;line-height:1.4;margin-top:-5px}
+#curveBars .best{color:var(--b);font-weight:650}
+#curveBars .out .net{background:#8a6560}
+#curveBars .out .flags{color:#845239}
+#curveSummary{font-size:15px;font-weight:570;color:var(--b);margin:13px 0}
+.costRow{display:grid;grid-template-columns:54px minmax(0,1fr) 72px 78px;align-items:center;gap:12px;margin:14px 0}
+.costRow>span{height:13px;background:#edf2f4;display:block;border-radius:4px;position:relative}
+.costRow i{height:100%;background:#075f60;display:block;border-radius:4px}
+.costRow strong,.costRow small{text-align:right}
+.costRow .raw{position:absolute;top:0;left:0;background:#b7ccd6}
+.costRow .net{position:absolute;top:0;left:0}
+@media(max-width:500px){.costRow{grid-template-columns:41px minmax(0,1fr) 60px 65px;gap:8px}.costRow strong{font-size:13px}.costRow small{font-size:12px}}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+.hero p{text-wrap:pretty}
+@media(max-width:640px){
+  .scroll th,.scroll td{padding:10px 9px}
+  .scroll td{font-size:13px}
+  .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .scroll:before{content:"左右滑动查看完整表格　↔";display:block;position:sticky;left:0;background:#f4f8f9;color:#455d6b;text-align:right;font-size:11px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <nav>
+      <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 20V11M9 20V4M15 20V8M21 20V2"/></svg>Mini-Hyperloom</div>
+      <div class="linkrow"><a href="../../index.html">项目首页</a><a href="#evidence">原始数据</a><a href="../../output/pdf/mini-hyperloom-scale.pdf">报告 PDF</a></div>
+    </nav>
+    <div class="hero">
+      <div>
+        <span class="kicker">QWEN2.5-INSTRUCT　/　0.5B → 14B</span>
+        <h1>模型变大，原来的优化还有效吗？</h1>
+        <p>单张 RTX 4090 48 GB　·　vLLM 0.20.2　·　BF16　·　1 GiB KV 缓存</p>
+        <div class="linkrow" style="margin-top:13px"><a href="#planning" style="color:#9be7d5">预算筛选 ↓</a><a href="#replication" style="color:#9be7d5">跨机复验 ↓</a><a href="#serviceCurve" style="color:#9be7d5">五档工单吞吐 ↓</a></div>
+      </div>
+      <dl class="numbers">
+        <div><dt>定长主测启动</dt><dd>@@STARTS@@ <small>轮</small></dd></div>
+        <div><dt>完成计时请求</dt><dd>@@TIMED@@</dd></div>
+        <div><dt>整卡采样峰值</dt><dd>@@PEAK@@ <small>GiB</small></dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+<main>
+  <noscript><p class="card pad">浏览器关闭了脚本，可直接查看下方主负载表和逐轮 CSV。</p></noscript>
+  <div id="interactive" hidden>
+    <div class="sectionTitle">
+      <h2><span class="index">01</span>五档模型的同卡对照</h2>
+      <p>选中模型行，查看下方两次复验与逐题结果。</p>
+    </div>
+    <section class="card" aria-label="吞吐与延迟对比">
+      <div class="controls">
+        <div class="choice" role="group" aria-label="优化方式">
+          <button data-g="B" aria-pressed="true">B　解码阶段开图</button>
+          <button data-g="C" aria-pressed="false">C　序列上限 16</button>
+        </div>
+        <label>负载<select id="load">
+          <option value="main">主负载 · C16 / 128</option><option value="c8">并发减半 · C8 / 128</option>
+          <option value="long">输入加倍 · C16 / 256</option><option value="mixed">中英混合 · C16</option>
+        </select></label>
+        <label>指标<select id="metric">
+          <option value="tps">输出吞吐</option><option value="ttft_ms">P95 首段等待</option>
+          <option value="tpot_ms">P95 后续单 token</option><option value="e2e_ms">P95 端到端</option>
+          <option value="mean_queue_ms">服务端平均排队</option>
+        </select></label><span class="note" id="trend"></span>
+      </div>
+      <div class="legend">
+        <span class="key">A　关图、默认调度</span><span id="legend" class="key b"></span>
+        <span class="note" id="units"></span>
+      </div>
+      <div id="chart" role="group" aria-label="选择要查看的模型"></div>
+      <div class="caption" id="caption"></div>
+    </section>
+
+    <div class="sectionTitle">
+      <h2><span class="index">02</span><span id="title"></span></h2>
+      <p>每档三轮基线，再按 A₁ → B₁ → C₁ → C₂ → B₂ → A₂ 复验。</p>
+    </div>
+    <div class="grid" aria-live="polite">
+      <section class="card pad">
+        <h3 id="pairTitle"></h3>
+        <p id="baseline"></p>
+        <div class="scroll">
+          <table aria-label="两组配对的吞吐和延迟">
+            <thead><tr><th>轮次</th><th>tok/s</th><th>首段 P95</th><th>后续 P95</th><th>峰值 GiB</th></tr></thead>
+            <tbody id="pairTable"></tbody>
+          </table>
+        </div>
+        <div class="paired" id="pairs"></div>
+      </section>
+      <section class="card pad">
+        <div class="sectionTitle" style="margin:0"><h3>是否满足全部条件</h3><span id="decision"></span></div>
+        <p id="checks"></p>
+        <div class="callout" id="reasons"></div>
+        <div class="note" id="scope"></div>
+      </section>
+    </div>
+
+    <div class="sectionTitle">
+      <h2><span class="index">03</span>格式合格，数字也对了吗？</h2>
+      <p>每格为第一次 / 第二次答对的题数。每套 32 题。</p>
+    </div>
+    <div class="grid">
+      <section class="card pad">
+        <div class="sectionTitle" style="margin:0"><h3 id="qualityTitle"></h3><label>评分<select id="viewQ"><option value="">严格匹配</option><option value="_value">只核对数字</option></select></label></div>
+        <p>质量请求允许自然停止，单独记录普通生成与正则约束生成。错题示例只比较约束生成。</p>
+        <div class="scroll">
+          <table aria-label="严格匹配题数">
+            <thead id="qualityHead"></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p id="qualityNote"></p>
+        <small>A1 实际输出　·　JSON 提取题 #20</small>
+        <div id="jsonSample"></div>
+        <a href="answers.csv">打开逐题答案 CSV ↗</a>
+      </section>
+      <section class="card pad">
+        <h3>同一题，两种配置</h3>
+        <p id="delta"></p>
+        <div id="answer"></div>
+        <select aria-label="选择出错的题目" id="change"></select>
+      </section>
+    </div>
+  </div>
+
+  <div id="planning" hidden>
+    <div class="sectionTitle">
+      <h2><span class="index">04</span>给定预算，哪些配置值得复测？</h2>
+      <p>仅查看主负载。选择示例预算，查看每项未通过的条件。</p>
+    </div>
+    <section class="card pad">
+      <div class="choice" role="group" aria-label="筛选示例预算" id="presets"></div>
+      <p id="policySummary"></p>
+      <div id="selection" class="callout"></div>
+      <div class="scroll">
+        <table aria-label="预算筛选结果">
+          <thead><tr><th>配置</th><th>台数</th><th>峰值 GiB</th><th>最低 tok/s</th><th>首段 ms</th><th>后续 ms</th><th>最低严格匹配</th><th style="text-align:left">筛选状态</th></tr></thead>
+          <tbody id="policyRows"></tbody>
+        </table>
+      </div>
+      <p>筛选使用全部可用机器在两轮复验中测到的最差值。A 仅检查绝对条件，B、C 还须通过相对 A 的原实验验收。多项达标时先选显存占用最低的一项。数字来自已有测试，候选需另做独立验证。</p>
+      <pre class="command" id="cmd"></pre>
+    </section>
+  </div>
+  <div class="sectionTitle" id="evidence">
+    <h2><span class="index">05</span>主负载与原始证据</h2>
+    <p>并发 16　·　输入 128　·　输出 32　·　每组计时 128 条</p>
+  </div>
+  <section class="card">
+    <div class="scroll">
+      <table aria-label="主负载汇总">
+        <thead><tr><th>模型</th><th>A tok/s</th><th>B tok/s</th><th>C tok/s</th><th>B/A</th><th>C 增益</th><th>峰值 GiB</th><th>B 验收</th><th>C 验收</th></tr></thead>
+        <tbody>@@TABLE@@</tbody>
+      </table>
+    </div>
+    <div class="caption">A 省略两项调度参数，读回 256 条序列与 2,048 个 token 的预算。B 只改解码图模式，C 只把序列上限降至 16。三组均关闭 torch.compile，所有倍率都对照 A。显存为九次启动期间整卡采样的最高值。</div>
+  </section>
+  <details class="card pad">
+    <summary>如何读结果与复查原始记录</summary>
+    <p>四种负载均以 HTTP 闭环请求维持并发，预热 16 条后计时。先分别计算两轮的指标，再取均值。配对倍率单独计算，先求每一对的候选吞吐除以 A 吞吐，再求算术平均。两次复验只能描述观察到的波动。</p>
+    <p>每一对的主负载都要更快，配对平均增益须超过保留基线样本变异系数的两倍，最低门槛 0.6%。三次基线都归档。估计噪声时，离中位数最远的一次相对偏差达到 5% 且不小于另两次变异系数的 4 倍时，仅排除该次。每一对的其他负载吞吐均须达到 A 的 95%。每种负载的首段 P95 和后续单 token P95 分别最多增加 15%、10%。</p>
+    <p>质量部分逐题比较约束生成结果。各组至少答对 50%，且不得丢失 A 答对的题。普通生成另列。吞吐测量使用固定输出长度，不带正则。通过只表示满足这组验收条件，真实业务需要单独验收。</p>
+    <p>首段时间由客户端收到首个非空文本的时间估计。后续单 token 时间取最后与首个非空文本之差除以 31。服务端排队取直方图区间增量。采样显存包含启动与预热，短时尖峰可能漏采。</p>
+    <p class="linkrow">逐轮 JSONL
+      <a href="0.5/rounds.jsonl">0.5B</a><a href="1.5/rounds.jsonl">1.5B</a><a href="3/rounds.jsonl">3B</a>
+      <a href="7/rounds.jsonl">7B</a><a href="14/rounds.jsonl">14B</a>
+    </p>
+  </details>
+  <div class="sectionTitle" id="replication">
+    <h2><span class="index">06</span>换一台服务器还能复现吗？</h2>
+    <p>第二张卡额外完成 18 轮、6,912 条计时请求，单独统计。</p>
+  </div>
+  <section class="card">
+    <div class="scroll">
+      <table aria-label="第二张卡独立复验">
+        <thead><tr><th>模型</th><th>候选</th><th>主机 1 的 A</th><th>主机 1 倍率与验收</th><th>主机 2 的 A</th><th>主机 2 倍率与验收</th><th>跨机结论</th></tr></thead>
+        <tbody>@@REPLICA@@</tbody>
+      </table>
+    </div>
+    <div class="caption">两台服务器各自跑完九轮，均为单卡推理。A 列是本机主负载两轮吞吐均值，单位 tok/s。各候选除以本机对照，只有两边都通过全套验收才视为跨机复现。<a href="../rtx4090-replica/across_devices.csv">查看全部负载</a>　<a href="../rtx4090-replica/comparisons.csv">第二台逐对结果</a>　<a href="../rtx4090-replica/answers.csv">第二台逐题答案</a></div>
+  </section>
+<div class="sectionTitle" id="serviceCurve">
+    <h2><span class="index">07</span>自动执行策略下，哪档每秒按时答对最多？</h2>
+    <p>另做 10 轮，5,120 条计时请求。与上面的定长压测分开计算。</p>
+  </div>
+  <section class="card">
+    <div class="pad">
+      <p>主机 1 逐档运行同一批 512 条双语工单，每档两轮。并发 16，允许自然结束。各档均实际读回 FULL_AND_PIECEWISE。点击不同时间预算，查看结果对延迟上限的敏感度。</p>
+      <div id="curveView" hidden>
+        <div id="budgetGroup" class="choice" role="group" aria-label="工单延迟上限"></div>
+        <div id="serviceFilters">
+          <label>每轮最低答对率
+            <select id="accuracyFloor"><option value="0">不限</option><option value="85">85%</option><option value="95">95%</option><option value="99">99%</option></select>
+          </label>
+          <label><input id="requireP95" type="checkbox">两轮 P95 都不能超过所选时限</label>
+        </div>
+        <div id="curveSummary" aria-live="polite"></div>
+        <div class="legend" style="padding:0"><span class="key b">按时答对 / 秒</span><span class="key">总请求 / 秒</span><span>最右列为准确率</span></div>
+        <div id="curveBars"></div>
+        <p>只在本机并发 16 的五档观测中比较。按两轮每秒按时答对数的均值排名，排除均值为零的档位。图中保留未达标的数据，右侧为两轮合计答对率。<a href="../rtx4090-curve/selection.csv">48 组条件与排除原因</a></p>
+      </div>
+    </div>
+    <div class="scroll">
+      <table aria-label="主机一工单基准">
+       <thead><tr><th>模型</th><th>答对率</th><th>超时条数</th><th>总条数/s</th><th>P95 ms</th><th>D1 有效/s</th><th>D2 有效/s</th><th>有效均值/s</th><th>峰值 GiB</th></tr></thead>
+       <tbody>@@CURVETABLE@@</tbody>
+      </table>
+    </div>
+    <div class="caption">表格始终使用 200 ms 预设目标，每档 1,024 次响应，超时条数为两轮之和。有效吞吐为每秒正确且按时返回的工单数。1.5B 在第二台独立比较了三种执行路径，数据不混用。<a href="../rtx4090-goodput/report.html">三种执行路径</a>　<a href="../rtx4090-curve/summary.csv">汇总 CSV</a>　<a href="../rtx4090-curve/requests.csv">原始响应明细</a>　<a href="../rtx4090-concurrency/report.html">7B 并发调优 →</a></div>
+  </section>
+</main>
+<footer>
+  <span>Mini-Hyperloom　/　共享 GPU 上的推理调优</span>
+  <div class="linkrow">
+    <a href="measurements.csv">逐轮数据</a><a href="sensitivity.csv">保留三轮的影响</a><a href="comparisons.csv">配对结果</a><a href="answers.csv">逐题答案</a>
+    <a href="../../docs/scaling.md">实验方法</a><a href="../../index.html">返回首页</a>
+  </div>
+</footer>
+<script id="curves" type="application/json">@@CURVES@@</script>
+<script id="serviceOptions" type="application/json">@@OPTIONS@@</script>
+<script id="plans" type="application/json">@@POLICIES@@</script>
+<script id="series" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("series").textContent);
+const $=id=>document.getElementById(id);
+const names={main:"主负载",c8:"并发减半",long:"输入加倍",mixed:"中英混合",test:"原工单和 JSON",fresh:"五位工单",unseen:"双语六位工单"};
+const titles={B:"解码阶段开图",C:"序列上限降至 16"};
+const format=(v,p=2)=>v.toLocaleString("en-US",{minimumFractionDigits:p,maximumFractionDigits:p});
+const sign=n=>(n>0?"+":"")+format(n)+"%";
+const make=(tag,cls,text)=>{
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==undefined)n.textContent=text;
+  return n;
+};
+function line(dest,tag,items){
+  const row=make("tr");
+  for(const value of items)row.append(make(tag,"",value));
+  $(dest).append(row);
+}
+function badge(ok){return make("span","badge "+(ok?"pass":"fail"),ok?"通过":"未通过")}
+function changeMessage(code){
+  const [round,name,reason]=code.split(":");
+  if(name==="within_noise")return "主负载配对平均增益未超过噪声门槛";
+  const labels={ttft_p95:"首段 P95 增幅超过 15%",tpot_p95:"后续 P95 增幅超过 10%",throughput:name==="main"?"吞吐未超过 A":"吞吐低于 A 的 95%",strict_below_floor:"至少一组答对不足一半"};
+  const what=reason?.includes("_miss=")?"新增错题 "+reason.split("=")[1].split(",").length+" 道":labels[reason];
+  return what?round+" · "+names[name]+" · "+what:code;
+}
+function groupMessages(list){
+  const keep=list.filter(x=>!x.includes(":value_miss=")||!list.includes(x.replace(":value_miss=",":strict_miss=")));
+  return [...new Set(keep.map(changeMessage))];
+}
+let selected=0,group="B";
+function chart(){
+  const field=$("metric").value,load=$("load").value,isSpeed=field==="tps";
+  const keys=["A",group];
+  const val=(d,k)=>d.arms[k].loads[load][field];
+  const max=Math.max(1,...data.flatMap(d=>keys.map(k=>val(d,k))));
+  $("legend").className="key "+group.toLowerCase();
+  $("legend").textContent=group+"　"+titles[group];
+  $("trend").textContent=isSpeed?"↑ 越高越好":"↓ 越低越好";
+  $("units").textContent=(isSpeed?"tok/s":"ms")+"　·　两轮均值";
+  $("chart").replaceChildren();
+  data.forEach((d,i)=>{
+    const result=d.contrasts[group],a=val(d,"A"),b=val(d,group);
+    const row=make("button","barRow");
+    row.type="button";
+    row.setAttribute("aria-pressed",String(i===selected));
+    row.setAttribute("aria-label",d.size+"B，A "+format(a)+"，"+group+" "+format(b)+"，综合验收"+(result.passed?"通过":"未通过"));
+    row.append(make("span","size",d.size+"B"));
+    const bars=make("span","bars");
+    for(const k of keys){
+      const strip=make("span","measure");
+      const track=make("span"),fill=make("i",k.toLowerCase());
+      fill.style.width=100*val(d,k)/max+"%";
+      track.append(fill);
+      strip.append(track,document.createTextNode(format(val(d,k),field==="mean_queue_ms"?3:2)));
+      bars.append(strip);
+    }
+    const ratio=make("span","ratio",isSpeed?format(1+result.gain_pct[load]/100,3)+"×":a>0?sign(100*(b/a-1)):"—");
+    ratio.append(make("small","",isSpeed?"配对倍率":"相对 A 的变化"));
+    row.append(bars,ratio,badge(result.passed));
+    row.addEventListener("click",()=>{
+      selected=i;
+      Array.from($("chart").children).forEach((n,j)=>n.setAttribute("aria-pressed",String(i===j)));
+      detail();
+    });
+    $("chart").append(row);
+  });
+  $("caption").textContent=(isSpeed?"条形为两轮吞吐的均值，倍率为两对吞吐比的均值，两者可能略有差异。":"条形为两次独立测量的均值，变化率由这两个均值计算。")+"右侧为综合验收，切换指标不会改变结论。所有请求固定输出 32 个 token。";
+}
+function detail(){
+  const d=data[selected],load=$("load").value,r=d.contrasts[group],k=d.arms[group];
+  $("title").textContent=d.size+"B　·　"+titles[group]+" vs A";
+  $("pairTitle").textContent=names[load]+"的两组对照";
+  $("baseline").textContent="主负载校准吞吐 "+d.cal.map(x=>format(x,1)).join("、")+" tok/s，增益门槛 "+format(d.noise)+"%。"+(d.baseline.length===3?"":("估计波动时按规则排除 "+format(d.cal.find(x=>!d.baseline.includes(x)),1)+"，保留全部三次时门槛为 "+format(d.unfiltered)+"%。"))+"表中延迟单位为 ms。";
+  $("pairTable").replaceChildren();
+  for(const v of ["A1",group+"1",group+"2","A2"]){
+    const visit=d.visits[v],x=visit.loads[load];
+    line("pairTable","td",[v,format(x.tps),format(x.ttft_ms),format(x.tpot_ms),format(visit.peak/1024)]);
+  }
+  $("pairs").replaceChildren();
+  for(const p of r.pairs){
+    const cell=make("div");
+    cell.append(make("small","",p.b+" / "+p.a+"　吞吐倍率"),make("strong","",format(p.ratios[load],3)+"×"));
+    $("pairs").append(cell);
+  }
+  $("decision").replaceChildren(badge(r.passed));
+  $("checks").textContent="主负载配对增益 "+sign(r.gain_pct.main)+"。四组负载均检查吞吐和延迟，还要核对三套约束输出的逐题结果。";
+  const reasons=$("reasons");
+  reasons.className="callout"+(r.passed?" ok":"");
+  reasons.replaceChildren(make("strong","",r.passed?"本轮通过，可进入后续试验":"保留对照，未满足的条件"));
+  const errors=groupMessages(r.vetoes);
+  if(errors.length){
+    const list=make("ul");
+    for(const e of errors)list.append(make("li","",e));
+    reasons.append(list);
+  }else reasons.append(make("div","","两组均符合当前阈值，仅针对本模型与已测请求。"));
+  const dispatch=k.loads[load];
+  $("scope").textContent="该负载两轮共观测到 FULL "+format(dispatch.full,0)+" 步和 NONE "+format(dispatch.none,0)+" 步。每 token 的 BF16 KV 理论成本 "+d.kv_kib+" KiB。该模型九轮整卡采样峰值 "+format(d.peak/1024)+" GiB。";
+  showQuality(d,r);
+}
+function showQuality(d,r){
+  $("qualityTitle").textContent=d.size+"B 的逐组答对数";
+  $("qualityHead").replaceChildren();
+  line("qualityHead","th",["题集","A 普通",group+" 普通","A 约束",group+" 约束"]);
+  $("scores").replaceChildren();
+  for(const split of ["test","fresh","unseen"]){
+    const values=[];
+    for(const method of ["plain","quality"]){
+      for(const arm of ["A",group])values.push(d.arms[arm].scores[split][method+$("viewQ").value].join(" / "));
+    }
+    line("scores","td",[names[split],...values]);
+  }
+  $("qualityNote").textContent=r.plain_regressions.length?"普通生成也观察到新增错误，须单独复核。约束输出验收没有使用普通生成的分数。":"两对普通生成都没有新增错题。验收使用约束输出，仍须检查原有错误。";
+  $("jsonSample").replaceChildren();
+  for(const [title,v] of [["普通生成",d.format_example.free],["约束生成",d.format_example.constrained]]){
+    const box=make("div");
+    box.append(make("small","",title),make("pre","",v));
+    $("jsonSample").append(box);
+  }
+  const all=d.changes[group];
+  const count=code=>all.filter(x=>x.outcome===code).length;
+  $("delta").textContent="共比较 192 次，"+group+" 新错 "+count("lost")+" 次，纠正 "+count("fixed")+" 次，双方都错 "+count("both")+" 次。重复题按轮分别计数。";
+  const sel=$("change");
+  sel.replaceChildren();
+  sel.hidden=all.length===0;
+  const labels={lost:"候选新错",fixed:"候选纠正",both:"两组都错"};
+  for(const [i,q] of all.entries()){
+    const opt=make("option","",q.visit+" · "+names[q.split]+" #"+q.id+" · "+labels[q.outcome]);
+    opt.value=String(i);
+    sel.append(opt);
+  }
+  function example(){
+    $("answer").replaceChildren();
+    if(!all.length){
+      $("answer").append(make("strong","","两对约束输出均全部答对"),make("div","note","三套小型抽取题覆盖有限，不代表通用问答能力。"));
+      return;
+    }
+    const q=all[Number(sel.value)];
+    const p=make("div","sample",q.prompt),boxes=make("div","replies");
+    for(const [name,v] of [["目标编号",q.expected],["A"+q.visit[1],q.a],[q.visit,q.b]]){
+      const node=make("div");
+      node.append(make("span","",name),make("strong","",v));
+      boxes.append(node);
+    }
+    $("answer").append(make("strong","",labels[q.outcome]),p,boxes);
+  }
+  example();
+  sel.onchange=example;
+}
+function update(){chart();detail()}
+for(const b of document.querySelectorAll("[data-g]")){
+  b.addEventListener("click",()=>{
+    group=b.dataset.g;
+    for(const k of document.querySelectorAll("[data-g]"))k.setAttribute("aria-pressed",String(k===b));
+    update();
+  });
+}
+$("load").onchange=update;
+$("metric").onchange=chart;
+$("viewQ").onchange=()=>showQuality(data[selected],data[selected].contrasts[group]);
+const plans=JSON.parse($("plans").textContent);
+const blockerText={campaign_veto:"原验收未过",single_device_only:"缺少双机复验",memory:"超显存预算",throughput:"吞吐低",ttft:"首段慢",tpot:"后续慢",strict:"匹配率低"};
+function plan(index){
+  const p=plans[index],t=p.limits,chosen=p.selected;
+  Array.from($("presets").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+  $("policySummary").textContent="峰值 ≤ "+t.max_gib+" GiB　·　吞吐 ≥ "+t.min_tps+" tok/s　·　首段 P95 ≤ "+t.ttft_ms+" ms　·　后续 P95 ≤ "+t.tpot_ms+" ms　·　各套严格匹配 ≥ "+format(t.min_strict*100,0)+"%"+(t.replicated?"　·　要求双机验证":"");
+  $("selection").className="callout"+(chosen?" ok":"");
+  $("selection").textContent=chosen?"共 "+p.eligible+" 项符合要求，优先复测 "+chosen.size+"B · "+chosen.group+"。":"没有符合全部条件的配置。保留空结果，不自动放宽预算。";
+  $("policyRows").replaceChildren();
+  for(const row of p.profiles){
+    line("policyRows","td",[row.size+"B · "+row.group,row.devices,format(row.peak_gib),format(row.tps),format(row.ttft_ms),format(row.tpot_ms),format(row.strict*100)+"%",row.blockers.map(b=>blockerText[b]).join("、")||"符合"]);
+    if(chosen&&row.size===chosen.size&&row.group===chosen.group)$("policyRows").lastChild.className="chosen";
+  }
+  $("policyRows").closest(".scroll").scrollTop=0;
+  $("cmd").textContent="python3 -B -m mini_hyperloom.scale.select --max-gib "+t.max_gib+" --min-tps "+t.min_tps+" --ttft-ms "+t.ttft_ms+" --tpot-ms "+t.tpot_ms+" --min-strict "+t.min_strict+(t.replicated?" --replicated":"");
+}
+plans.forEach((p,i)=>{
+  const b=make("button","",p.title);
+  b.onclick=()=>plan(i);
+  $("presets").append(b);
+});
+plan(0);
+const curve=JSON.parse($("curves").textContent);
+const serviceOptions=JSON.parse($("serviceOptions").textContent);
+let budgetMillis=200;
+function setBudget(t){
+  budgetMillis=t;
+  const key="ms_"+t,max=Math.max(...curve.map(d=>d.rps));
+  const floor=Number($("accuracyFloor").value),requireP95=$("requireP95").checked;
+  const option=serviceOptions.find(o=>o.limit_ms===t&&o.min_accuracy_pct===floor&&o.require_p95===requireP95);
+  $("curveSummary").textContent=option.selected_b?
+      t+" ms 内，"+option.eligible+" 档满足条件。"+option.selected_b+"B 每秒按时答对 "+format(option.mean_goodput)+" 条，在这些档位中最高。":
+      t+" ms 内没有同时满足所选条件且按时答对过工单的档位。";
+  for(const button of $("budgetGroup").children)button.setAttribute("aria-pressed",String(Number(button.value)===t));
+  $("curveBars").replaceChildren();
+  for(const item of curve){
+    const row=make("div","costRow"),track=make("span");
+    const total=make("i","raw"),net=make("i","net");
+    total.style.width=(100*item.rps/max)+"%";net.style.width=(100*item[key]/max)+"%";
+    track.append(total,net);
+    row.append(make("b","",item.size+"B"),track,make("strong","",format(item[key])),make("small","",format(100*item.right/item.n)+"%"));
+    const status=option[item.size+"B"],won=option.selected_b===item.size;
+    const reasons={accuracy:"答对率不足",p95:"P95 超限",no_timely_correct:"没有按时答对"};
+    const label=status==="eligible"?(won?"优先复测":"满足条件"):status.split("+").map(k=>reasons[k]).join("、");
+    if(status!=="eligible")row.classList.add("out");
+    row.append(make("div","flags"+(won?" best":""),label+"　两轮最低答对率 "+format(item.min_accuracy*100)+"% · 最高 P95 "+format(item.worst_p95_ms,1)+" ms"));
+    $("curveBars").append(row);
+  }
+}
+for(const t of [50,100,150,200,250,400]){
+  const btn=make("button","",t+" ms");btn.value=t;
+  btn.onclick=()=>setBudget(t);$("budgetGroup").append(btn);
+}
+for (const id of ["accuracyFloor","requireP95"])$(id).addEventListener("change",()=>setBudget(budgetMillis));
+setBudget(200);
+$("curveView").hidden=false;
+$("planning").hidden=false;
+update();
+$("interactive").hidden=false;
+</script>
+</body>
+</html>

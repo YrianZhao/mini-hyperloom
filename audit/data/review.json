@@ -1,0 +1,592 @@
+{
+  "budget": {
+    "stock_mib": 43980.364219666,
+    "stop_mib": 43520,
+    "tiled_mib": 42798.364219666,
+    "windows": {
+      "32-awq": {
+        "approved": 4096,
+        "projected_mib": {
+          "1024": 23001.125,
+          "2048": 23065.125,
+          "4096": 23577.125
+        },
+        "stop_mib": 24576
+      },
+      "72-awq": {
+        "approved": 2048,
+        "projected_mib": {
+          "1024": 42693.125,
+          "2048": 42885.125,
+          "4096": 43525.125
+        },
+        "stop_mib": 43520
+      }
+    }
+  },
+  "counts": {
+    "batches": 433,
+    "diagnostics": 14,
+    "group_release_checks": 135,
+    "memory_samples": 18059,
+    "port_release_checks": 158,
+    "sensitivity_rows": 900,
+    "separate_quality": 11268,
+    "starts": 171,
+    "starts_with_memory_trace": 16,
+    "studies": 33,
+    "timed": 66856,
+    "timed_batches_with_deadline": 118,
+    "timed_labeled": 34280,
+    "timed_output_tokens": 1282224,
+    "unattributed_starts": 36,
+    "unique_labeled": 3712,
+    "unique_probes": 128,
+    "unique_timed": 3824,
+    "unique_timed_labeled": 3376,
+    "unique_warm": 272,
+    "warm_rows": 256,
+    "warmup": 7212
+  },
+  "decisions": {
+    "E01": {
+      "B": {
+        "gains": {
+          "holdout": 92.023724388,
+          "tune": 285.245885136
+        },
+        "main": 285.245885136,
+        "new_errors": 0,
+        "pairs": [
+          284.912431241,
+          285.579339031
+        ],
+        "passed": true,
+        "passed_all": true,
+        "threshold": 5.857613852,
+        "threshold_all": 5.857613852,
+        "vetoes": []
+      }
+    },
+    "E02": {
+      "B": {
+        "gains": {
+          "c8": 4.645240015,
+          "long": 0.320776859,
+          "main": 7.826317341,
+          "mixed": -0.112179553
+        },
+        "main": 7.826317341,
+        "new_errors": 1,
+        "pairs": [
+          6.967273757,
+          8.685360924
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 2.523074414,
+        "threshold_all": 2.523074414,
+        "vetoes": [
+          "B1:dev:strict_miss=5",
+          "B1:test:strict_below_floor",
+          "B2:test:strict_below_floor",
+          "B2:mixed:throughput"
+        ]
+      }
+    },
+    "E03": {
+      "B": {
+        "gains": {
+          "c8": 396.075228714,
+          "long": 328.338772264,
+          "main": 378.754261463,
+          "mixed": 351.628450637
+        },
+        "main": 378.754261463,
+        "new_errors": 6,
+        "pairs": [
+          365.01162172,
+          392.496901206
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 6.896992155,
+        "threshold_all": 6.896992155,
+        "vetoes": [
+          "B1:fresh:strict_miss=1,20,26",
+          "B1:fresh:value_miss=1,20,26",
+          "B2:fresh:strict_miss=2,6,8",
+          "B2:fresh:value_miss=2,6,8"
+        ]
+      }
+    },
+    "E04": {
+      "B": {
+        "gains": {
+          "c8": 433.810799447,
+          "long": 332.59805989,
+          "main": 375.147296947,
+          "mixed": 380.730000163
+        },
+        "main": 375.147296947,
+        "new_errors": 10,
+        "pairs": [
+          366.411036028,
+          383.883557867
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 10.753489135,
+        "threshold_all": 10.753489135,
+        "vetoes": [
+          "B1:fresh:strict_miss=2,8",
+          "B1:fresh:value_miss=2,8",
+          "B1:unseen:strict_miss=27",
+          "B1:unseen:value_miss=27",
+          "B2:fresh:strict_miss=2,4,6,8,20,26",
+          "B2:fresh:value_miss=2,4,6,8,20,26",
+          "B2:unseen:strict_miss=27",
+          "B2:unseen:value_miss=27"
+        ]
+      },
+      "C": {
+        "gains": {
+          "c8": 3.000901961,
+          "long": 1.374812074,
+          "main": -3.432516632,
+          "mixed": -4.094887547
+        },
+        "main": -3.432516632,
+        "new_errors": 2,
+        "pairs": [
+          -7.03100501,
+          0.165971746
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 10.753489135,
+        "threshold_all": 10.753489135,
+        "vetoes": [
+          "C1:fresh:strict_miss=1",
+          "C1:fresh:value_miss=1",
+          "C1:main:throughput",
+          "C2:fresh:strict_miss=20",
+          "C2:fresh:value_miss=20",
+          "C2:long:throughput",
+          "C2:long:ttft_p95",
+          "C2:long:tpot_p95",
+          "C2:mixed:throughput",
+          "C2:mixed:tpot_p95",
+          "main:within_noise"
+        ]
+      }
+    },
+    "E05": {
+      "B": {
+        "gains": {
+          "c8": 185.488418708,
+          "long": 150.225543577,
+          "main": 180.381039421,
+          "mixed": 182.004295211
+        },
+        "main": 180.381039421,
+        "new_errors": 0,
+        "pairs": [
+          179.642354552,
+          181.119724291
+        ],
+        "passed": true,
+        "passed_all": true,
+        "threshold": 2.084324617,
+        "threshold_all": 7.646067672,
+        "vetoes": []
+      },
+      "C": {
+        "gains": {
+          "c8": 0.236939826,
+          "long": -5.351671044,
+          "main": -0.627188302,
+          "mixed": -1.121015628
+        },
+        "main": -0.627188302,
+        "new_errors": 0,
+        "pairs": [
+          -1.968259189,
+          0.713882585
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 2.084324617,
+        "threshold_all": 7.646067672,
+        "vetoes": [
+          "C1:main:throughput",
+          "C2:long:throughput",
+          "C2:long:tpot_p95",
+          "C2:mixed:throughput",
+          "main:within_noise"
+        ]
+      }
+    },
+    "E06": {
+      "B": {
+        "gains": {
+          "c8": 110.292372472,
+          "long": 87.079327968,
+          "main": 103.047733793,
+          "mixed": 107.49664954
+        },
+        "main": 103.047733793,
+        "new_errors": 0,
+        "pairs": [
+          98.440884,
+          107.654583586
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 0.6,
+        "threshold_all": 10.166024644,
+        "vetoes": [
+          "B2:mixed:ttft_p95"
+        ]
+      },
+      "C": {
+        "gains": {
+          "c8": 0.261609169,
+          "long": 4.232896807,
+          "main": -1.925738966,
+          "mixed": 0.158094031
+        },
+        "main": -1.925738966,
+        "new_errors": 0,
+        "pairs": [
+          -1.747018953,
+          -2.104458979
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 0.6,
+        "threshold_all": 10.166024644,
+        "vetoes": [
+          "C1:main:throughput",
+          "C2:main:throughput",
+          "main:within_noise"
+        ]
+      }
+    },
+    "E07": {
+      "B": {
+        "gains": {
+          "c8": 6.332746151,
+          "long": 2.290969369,
+          "main": 7.926226477,
+          "mixed": 8.13081718
+        },
+        "main": 7.926226477,
+        "new_errors": 0,
+        "pairs": [
+          8.276413831,
+          7.576039123
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 9.130808407,
+        "threshold_all": 9.130808407,
+        "vetoes": [
+          "main:within_noise"
+        ]
+      },
+      "C": {
+        "gains": {
+          "c8": 1.234921213,
+          "long": -0.409824067,
+          "main": 5.924585912,
+          "mixed": 4.023203732
+        },
+        "main": 5.924585912,
+        "new_errors": 0,
+        "pairs": [
+          5.667749106,
+          6.181422718
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 9.130808407,
+        "threshold_all": 9.130808407,
+        "vetoes": [
+          "main:within_noise"
+        ]
+      }
+    },
+    "E08": {
+      "B": {
+        "gains": {
+          "c8": 1.004330437,
+          "long": 0.626630981,
+          "main": 1.106708821,
+          "mixed": 1.511767165
+        },
+        "main": 1.106708821,
+        "new_errors": 0,
+        "pairs": [
+          1.179998553,
+          1.033419088
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 4.046291874,
+        "threshold_all": 4.046291874,
+        "vetoes": [
+          "main:within_noise"
+        ]
+      },
+      "C": {
+        "gains": {
+          "c8": -0.319460555,
+          "long": -0.278983875,
+          "main": -0.005931177,
+          "mixed": 0.143567318
+        },
+        "main": -0.005931177,
+        "new_errors": 0,
+        "pairs": [
+          0.047950294,
+          -0.059812648
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 4.046291874,
+        "threshold_all": 4.046291874,
+        "vetoes": [
+          "C2:main:throughput",
+          "main:within_noise"
+        ]
+      }
+    },
+    "E09": {
+      "B": {
+        "gains": {
+          "c8": 182.642129476,
+          "long": 165.579057941,
+          "main": 180.545820627,
+          "mixed": 203.532319905
+        },
+        "main": 180.545820627,
+        "new_errors": 0,
+        "pairs": [
+          177.735805026,
+          183.355836229
+        ],
+        "passed": true,
+        "passed_all": true,
+        "threshold": 1.672954039,
+        "threshold_all": 1.672954039,
+        "vetoes": []
+      },
+      "C": {
+        "gains": {
+          "c8": -7.071665624,
+          "long": 2.769659576,
+          "main": -5.328009258,
+          "mixed": 7.541378639
+        },
+        "main": -5.328009258,
+        "new_errors": 0,
+        "pairs": [
+          -9.138049531,
+          -1.517968985
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 1.672954039,
+        "threshold_all": 1.672954039,
+        "vetoes": [
+          "C1:main:throughput",
+          "C1:main:ttft_p95",
+          "C1:main:tpot_p95",
+          "C1:c8:throughput",
+          "C1:c8:ttft_p95",
+          "C2:main:throughput",
+          "C2:c8:throughput",
+          "C2:c8:ttft_p95",
+          "C2:c8:tpot_p95",
+          "main:within_noise"
+        ]
+      }
+    },
+    "E10": {
+      "B": {
+        "gains": {
+          "c8": 9.223410878,
+          "long": 5.351254575,
+          "main": 11.148943209,
+          "mixed": 6.46523837
+        },
+        "main": 11.148943209,
+        "new_errors": 0,
+        "pairs": [
+          10.326448559,
+          11.97143786
+        ],
+        "passed": true,
+        "passed_all": true,
+        "threshold": 7.714146126,
+        "threshold_all": 7.714146126,
+        "vetoes": []
+      },
+      "C": {
+        "gains": {
+          "c8": 1.214189543,
+          "long": 0.819212867,
+          "main": 2.528777152,
+          "mixed": -0.283476272
+        },
+        "main": 2.528777152,
+        "new_errors": 0,
+        "pairs": [
+          2.642764021,
+          2.414790284
+        ],
+        "passed": false,
+        "passed_all": false,
+        "threshold": 7.714146126,
+        "threshold_all": 7.714146126,
+        "vetoes": [
+          "main:within_noise"
+        ]
+      }
+    },
+    "E16": {
+      "pairs": [
+        {
+          "hit_delta": 0.25643512,
+          "off": -0.003592032,
+          "on": 0.231213949,
+          "p95_delta": 0.387494421,
+          "passed": false
+        },
+        {
+          "hit_delta": 0.239509873,
+          "off": 0.005170536,
+          "on": 0.276768496,
+          "p95_delta": -0.25734846,
+          "passed": true
+        }
+      ],
+      "passed": false
+    },
+    "E17": {
+      "pairs": [
+        {
+          "hit_delta": 0.38407969,
+          "off": 0.003117242,
+          "on": 0.613701867,
+          "p95_delta": -0.232395153,
+          "passed": true
+        },
+        {
+          "hit_delta": 0.391043724,
+          "off": 0.003049779,
+          "on": 0.714984443,
+          "p95_delta": -0.295956176,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "E20": {
+      "pairs": [
+        {
+          "added": 44.717245713,
+          "new_errors": 0,
+          "p95_change": -0.60828487
+        },
+        {
+          "added": 44.864840205,
+          "new_errors": 0,
+          "p95_change": -0.296216208
+        }
+      ],
+      "passed": true,
+      "winner": "8"
+    },
+    "E21": {
+      "pairs": [
+        {
+          "added": 45.157838458,
+          "new_errors": 0,
+          "p95_change": -0.621534502
+        },
+        {
+          "added": 44.081765004,
+          "new_errors": 0,
+          "p95_change": -0.308898987
+        }
+      ],
+      "passed": true,
+      "winner": "8"
+    },
+    "E22": {
+      "screen_pass": null
+    },
+    "E23": {
+      "screen_pass": null
+    },
+    "E24": {
+      "screen_pass": null
+    },
+    "E25": {
+      "screen_pass": false
+    },
+    "E26": {
+      "screen_pass": false
+    },
+    "E29": {
+      "pairs": [
+        {
+          "fraction": 0.070885222,
+          "passed": true,
+          "saved_mib": 1576.0,
+          "tps_delta": -0.001481982
+        },
+        {
+          "fraction": 0.064678267,
+          "passed": true,
+          "saved_mib": 1438.0,
+          "tps_delta": 0.000197754
+        }
+      ],
+      "passed": true
+    },
+    "E30": {
+      "screen_pass": null
+    },
+    "E31": {
+      "confirmed": null,
+      "selected": null
+    },
+    "E32": {
+      "confirmed": 2,
+      "selected": 2
+    },
+    "E33": {
+      "observed_through": 16,
+      "pairs": [
+        {
+          "combined_delta_s": 1.090531,
+          "cut": 0.569079918,
+          "extra_warm_s": 1.098479,
+          "passed": true
+        },
+        {
+          "combined_delta_s": 1.090886,
+          "cut": 0.648000614,
+          "extra_warm_s": 1.078703,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  },
+  "schema": "mini-hyperloom-local-review-1",
+  "source_inventory": "8df4e6064e500dbb1d345c66e222ed002aed8e0308afca1d8ba295d54b98f61f"
+}

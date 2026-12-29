@@ -1,0 +1,1179 @@
+{
+  "contract": {
+    "environment_lock": "140afd16c51f8af083e45b257cc0817517994de22abfc01ded84782dab599363",
+    "schema": "mh-size-v1",
+    "size": "3",
+    "model": {
+      "repository": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "parameters": 3085938688,
+      "layers": 36,
+      "kv_heads": 2,
+      "head_size": 128,
+      "stop_mib": 14336,
+      "files": {
+        "config.json": {
+          "sha256": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+          "bytes": 661
+        },
+        "generation_config.json": {
+          "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+          "bytes": 242
+        },
+        "merges.txt": {
+          "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "bytes": 1671839
+        },
+        "model-00001-of-00002.safetensors": {
+          "sha256": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+          "bytes": 3968658944
+        },
+        "model-00002-of-00002.safetensors": {
+          "sha256": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+          "bytes": 2203268048
+        },
+        "model.safetensors.index.json": {
+          "sha256": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+          "bytes": 35581
+        },
+        "tokenizer.json": {
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "bytes": 7031645
+        },
+        "tokenizer_config.json": {
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "bytes": 7305
+        },
+        "vocab.json": {
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "bytes": 2776833
+        }
+      }
+    },
+    "versions": {
+      "vllm": "0.20.2",
+      "torch": "2.11.0",
+      "aiohttp": "3.14.5",
+      "transformers": "4.57.6"
+    },
+    "source": {
+      "spec.py": "35ced3ba39add24681a7bd056ec5678584aeac97b617a5d9026cf66c9420c5a7",
+      "worker.py": "47a40a83285075dc1ad07dfdac2c4b26252e57b6cb9b2d3d6b4bef57db70f119",
+      "guard.py": "a8795c0c050e30b4f439e7974a5c7d1ab61e0be1ada0fecbb36d7df3dc224833",
+      "search.py": "0c0e502354dd176bc64050f3da93dd6cdd28dbd88d5a3f36c9654034c5b456ad",
+      "serving/protocol.py": "44c6a3370c57561d93d8b0a9a9c11304dc2efc9c2c3887147a816b56036b65f3",
+      "serving/client.py": "a414432ba67620b8f411a2724b5f1268aa4bf8108a87f50454a4d27bbac32687",
+      "serving/server.py": "6b08f52e26234ce1bc925677cc314ad68413e7a62c34feb08649475d977e9a87",
+      "serving/launch.py": "1f46c7b2d0dfb9dfa625f2459064490f2ee465c0625fcad5eaad84bb32b7e067",
+      "serving/judge.py": "198a16fc153e9409342785b391b4c536b4d7fdf98bbc61aebbfb88f685751efa",
+      "serving/runner.py": "05fb6eeb8c79f8cfa479c719f71d0675c65a43937a8e701d2734be3c563cc551",
+      "gate/__init__.py": "7d5dec35320ff4eaff9099f2402009495cf57f5212fad371db41451101d31379",
+      "gate/accuracy.py": "c40d6af04fd5ab9840894c0e97b69aa1621e962124b143da003deba1a80af8bf",
+      "gate/decision.py": "ac973485b9523c11cc74b8921ea19c7e3f72a62a05ee5805fb32b1b632d9d1a6",
+      "gate/inferencex.py": "a726336e33a8c03ff4a87457650d94147a0a6269cbd350802da15c6da6ce9f65",
+      "gate/judgement.py": "8c0a912724243e9edceb44c6eab81b88bb70b85abaccd55d4d92a236258a279f",
+      "gate/math_utils.py": "bae5f8f63f3d0ff2ec8b50a5104205003d6314d657b76ca0d3ee2c96e94f73b1",
+      "scale/__main__.py": "08823af2d3c959fe33855d16b6bcd8ebf9e44ddcbc72b19c96d02898bab359c4",
+      "scale/models.py": "4182e3a188089f311a3a8a4befd415fab45334d43126b825b055ea8e51375ed3",
+      "scale/design.py": "3e9398f8f9634f701709fee9510b09ff4a8ec72a16ec4615a25848069bd05562",
+      "scale/judge.py": "c9ffea83cfc5b796f13e35745617227736e0f842f43031bfdd436814ec62dfc3",
+      "scale/runner.py": "d4024a1231647ec66e30592676a761e166accd76c8880c26f741534b254d0a31",
+      "scale/server.py": "ba33f1a893f1a9635dc10288197e5ea9287d34d7fc3507b0b4959a5534c52cfe",
+      "scale/guard.py": "940027d8a4557319d968162d6cc641716f6823bb60fe686943b5ad455a666643",
+      "graphs/design.py": "8143f0d4419c454d6877f892fd02ba22bc1ff39a84bccda199048639c1df8107",
+      "graphs/quality.py": "8be42ec46dcf8e558eea783d3a8e52add36fb8f6edd3d0a67cb492653aa2527d",
+      "graphs/run.py": "8a6e81748db882c45daf26783544067e75dc1c08922c36de67b7ea7b0449d19a",
+      "graphs/server.py": "fbe1e2fd8972699ead0609c36f75bf279a38cde68db414f302f6b5342ff548fe",
+      "__main__.py": "ba70f1684102bb482f86b76663bbc500dbb5ba349cfe09fdfcfee60bdaa2800a",
+      "__init__.py": "a3a8de5123ff4ba9e6d097d56d1b3a0a315407b01f57d943823cf13c8776ee44",
+      "scale/__init__.py": "32e542b89d8b51f369cc81e57ec4f0225a02e5ec6c09efd334527667455c01d9",
+      "scale/models.json": "84de3c9d507a57daa258f4ea5bbfefe260081f505009fd7344a700597a33ac23",
+      "scale/lifecycle.py": "8ad4d581375524ef74c293043374a64c829b3b71e8f82cdba361ae10a27d1dfd",
+      "serving/__init__.py": "7e3059e01cf5de83b30ae58ddc1ed6e67aac992097ef1cfc175246c547d72b32",
+      "graphs/__init__.py": "60b17ee303392b0d2748e2861aae0ac70a4df71b3387e69606766c11bae39abb"
+    },
+    "loads": {
+      "main": {
+        "concurrency": 16,
+        "input_tokens": 128,
+        "requests": 128,
+        "warmup": 16,
+        "hash": "99accbc89c9f017bd918d5ac0b5d17b384d2fc8c8e9d1f51b6a5b59c9260c170",
+        "warmup_hash": "85e4676fbea193cb2b593af8c3f81623d805ff0d93d3b75a10a2e268fa3eb32f"
+      },
+      "c8": {
+        "concurrency": 8,
+        "input_tokens": 128,
+        "requests": 128,
+        "warmup": 16,
+        "hash": "99accbc89c9f017bd918d5ac0b5d17b384d2fc8c8e9d1f51b6a5b59c9260c170",
+        "warmup_hash": "85e4676fbea193cb2b593af8c3f81623d805ff0d93d3b75a10a2e268fa3eb32f"
+      },
+      "long": {
+        "concurrency": 16,
+        "input_tokens": 256,
+        "requests": 128,
+        "warmup": 16,
+        "hash": "7366d410d7c4074e8d6f721bb776fd7a94a6ab901bc6c1462b3e914beba33cfa",
+        "warmup_hash": "8b8a3bb196283c34233901340460c851362d86a7bea95cd6e5fe68074865729c"
+      },
+      "mixed": {
+        "concurrency": 16,
+        "input_tokens": null,
+        "requests": 128,
+        "warmup": 16,
+        "hash": "49276d71500ba94418351acea772a5f833729814f4553a065dbc09c3de4c2e4f",
+        "warmup_hash": "08b5e19237afb83f927525b210ea4af144f47a9e423ac3bc2076883896c0834e"
+      }
+    },
+    "sample_columns": [
+      "id",
+      "prompt_tokens",
+      "completion_tokens",
+      "submit_us",
+      "first_content_us",
+      "last_content_us",
+      "stream_end_us"
+    ],
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 32,
+      "ignore_eos": true,
+      "stream": true
+    },
+    "quality": {
+      "calibration": [
+        {
+          "kind": "ticket",
+          "target": "300",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 300 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "437",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 437 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "574",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 574 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "711",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 711 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "848",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 848 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "384",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 384 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "521",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 521 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "658",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 658 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "795",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 795 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "331",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 331 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "468",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 468 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "605",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 605 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "742",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 742 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "879",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 879 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "415",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 415 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "552",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 552 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "689",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 689 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "826",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 826 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "362",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 362 is open."
+        },
+        {
+          "kind": "ticket",
+          "target": "499",
+          "prompt": "Return only the ticket number from this text, without punctuation. Text: Ticket 499 is open."
+        },
+        {
+          "kind": "json",
+          "target": "2100",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2100 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2129",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2129 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2158",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2158 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2187",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2187 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2216",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2216 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2245",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2245 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2274",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2274 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2303",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2303 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2332",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2332 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2361",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2361 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2390",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2390 was shipped."
+        },
+        {
+          "kind": "json",
+          "target": "2419",
+          "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Item ID 2419 was shipped."
+        }
+      ],
+      "final": {
+        "test": [
+          {
+            "kind": "ticket",
+            "target": "1100",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1100 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1117",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1117 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1134",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1134 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1151",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1151 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1168",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1168 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1185",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1185 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1202",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1202 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1219",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1219 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1236",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1236 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1253",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1253 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1270",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1270 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1287",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1287 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1304",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1304 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1321",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1321 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1338",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1338 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1355",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1355 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1372",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1372 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1389",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1389 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1406",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1406 was closed."
+          },
+          {
+            "kind": "ticket",
+            "target": "1423",
+            "prompt": "Read the support note and output just its ticket number. Note: ticket 1423 was closed."
+          },
+          {
+            "kind": "json",
+            "target": "4400",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4400 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4429",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4429 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4458",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4458 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4487",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4487 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4516",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4516 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4545",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4545 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4574",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4574 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4603",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4603 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4632",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4632 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4661",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4661 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4690",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4690 was received."
+          },
+          {
+            "kind": "json",
+            "target": "4719",
+            "prompt": "Extract the ID. Return only JSON like {\"id\":\"123\"} with a string value. Order with ID 4719 was received."
+          }
+        ],
+        "fresh": [
+          {
+            "kind": "ticket",
+            "target": "57113",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 57113 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "57250",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 88790 opened ticket 57250."
+          },
+          {
+            "kind": "ticket",
+            "target": "57387",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 57387 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "57524",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 88328 opened ticket 57524."
+          },
+          {
+            "kind": "ticket",
+            "target": "57661",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 57661 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "57798",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 87866 opened ticket 57798."
+          },
+          {
+            "kind": "ticket",
+            "target": "57935",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 57935 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "58072",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 87404 opened ticket 58072."
+          },
+          {
+            "kind": "ticket",
+            "target": "58209",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 58209 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "58346",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 86942 opened ticket 58346."
+          },
+          {
+            "kind": "ticket",
+            "target": "58483",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 58483 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "58620",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 86480 opened ticket 58620."
+          },
+          {
+            "kind": "ticket",
+            "target": "58757",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 58757 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "58894",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 86018 opened ticket 58894."
+          },
+          {
+            "kind": "ticket",
+            "target": "59031",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 59031 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "59168",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 85556 opened ticket 59168."
+          },
+          {
+            "kind": "ticket",
+            "target": "59305",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 59305 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "59442",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 85094 opened ticket 59442."
+          },
+          {
+            "kind": "ticket",
+            "target": "59579",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 59579 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "59716",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 84632 opened ticket 59716."
+          },
+          {
+            "kind": "ticket",
+            "target": "59853",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 59853 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "59990",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 84170 opened ticket 59990."
+          },
+          {
+            "kind": "ticket",
+            "target": "60127",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 60127 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "60264",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 83708 opened ticket 60264."
+          },
+          {
+            "kind": "ticket",
+            "target": "60401",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 60401 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "60538",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 83246 opened ticket 60538."
+          },
+          {
+            "kind": "ticket",
+            "target": "60675",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 60675 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "60812",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 82784 opened ticket 60812."
+          },
+          {
+            "kind": "ticket",
+            "target": "60949",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 60949 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "61086",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 82322 opened ticket 61086."
+          },
+          {
+            "kind": "ticket",
+            "target": "61223",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Ticket 61223 is pending."
+          },
+          {
+            "kind": "ticket",
+            "target": "61360",
+            "prompt": "Output only the digits of the ticket ID in the note. Note: Account 81860 opened ticket 61360."
+          }
+        ],
+        "unseen": [
+          {
+            "kind": "ticket",
+            "target": "936279",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 954941\uff0c\u5de5\u5355\u7f16\u53f7 936279\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "839493",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 230528, Support ticket ID 839493."
+          },
+          {
+            "kind": "ticket",
+            "target": "172479",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 172479\uff0c\u5ba2\u6237\u7f16\u53f7 708159\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "485360",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 485360, Customer ID 225360."
+          },
+          {
+            "kind": "ticket",
+            "target": "986153",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 958378\uff0c\u5de5\u5355\u7f16\u53f7 986153\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "334339",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 921530, Support ticket ID 334339."
+          },
+          {
+            "kind": "ticket",
+            "target": "393290",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 393290\uff0c\u5ba2\u6237\u7f16\u53f7 530826\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "364089",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 364089, Customer ID 198635."
+          },
+          {
+            "kind": "ticket",
+            "target": "793158",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 346797\uff0c\u5de5\u5355\u7f16\u53f7 793158\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "786095",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 424487, Support ticket ID 786095."
+          },
+          {
+            "kind": "ticket",
+            "target": "519386",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 519386\uff0c\u5ba2\u6237\u7f16\u53f7 339162\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "745223",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 745223, Customer ID 666012."
+          },
+          {
+            "kind": "ticket",
+            "target": "505401",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 952388\uff0c\u5de5\u5355\u7f16\u53f7 505401\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "907223",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 217946, Support ticket ID 907223."
+          },
+          {
+            "kind": "ticket",
+            "target": "373215",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 373215\uff0c\u5ba2\u6237\u7f16\u53f7 795889\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "307027",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 307027, Customer ID 532938."
+          },
+          {
+            "kind": "ticket",
+            "target": "449567",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 907065\uff0c\u5de5\u5355\u7f16\u53f7 449567\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "574153",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 580910, Support ticket ID 574153."
+          },
+          {
+            "kind": "ticket",
+            "target": "277001",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 277001\uff0c\u5ba2\u6237\u7f16\u53f7 168667\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "609009",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 609009, Customer ID 633986."
+          },
+          {
+            "kind": "ticket",
+            "target": "201540",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 607156\uff0c\u5de5\u5355\u7f16\u53f7 201540\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "960685",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 467516, Support ticket ID 960685."
+          },
+          {
+            "kind": "ticket",
+            "target": "649834",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 649834\uff0c\u5ba2\u6237\u7f16\u53f7 119664\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "844450",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 844450, Customer ID 351594."
+          },
+          {
+            "kind": "ticket",
+            "target": "997786",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 383895\uff0c\u5de5\u5355\u7f16\u53f7 997786\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "685876",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 537387, Support ticket ID 685876."
+          },
+          {
+            "kind": "ticket",
+            "target": "967762",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 967762\uff0c\u5ba2\u6237\u7f16\u53f7 686714\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "241302",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 241302, Customer ID 353597."
+          },
+          {
+            "kind": "ticket",
+            "target": "435217",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5ba2\u6237\u7f16\u53f7 455233\uff0c\u5de5\u5355\u7f16\u53f7 435217\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "320270",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Customer ID 886969, Support ticket ID 320270."
+          },
+          {
+            "kind": "ticket",
+            "target": "823889",
+            "prompt": "\u4ece\u4e0b\u5217\u5ba2\u670d\u8bb0\u5f55\u4e2d\u63d0\u53d6\u5de5\u5355\u7f16\u53f7\u3002\u53ea\u8f93\u51fa\u5de5\u5355\u7f16\u53f7\u7684\u6570\u5b57\u3002\u5de5\u5355\u7f16\u53f7 823889\uff0c\u5ba2\u6237\u7f16\u53f7 651759\u3002"
+          },
+          {
+            "kind": "ticket",
+            "target": "731679",
+            "prompt": "Extract the support ticket ID. Reply with digits only. Support ticket ID 731679, Customer ID 598408."
+          }
+        ]
+      },
+      "regex": {
+        "ticket": "[0-9]{1,8}",
+        "json": "\\{\"id\":\"[0-9]{1,8}\"\\}"
+      },
+      "order": {
+        "cal1": [
+          "plain",
+          "structured"
+        ],
+        "cal2": [
+          "structured",
+          "plain"
+        ],
+        "cal3": [
+          "plain",
+          "structured"
+        ],
+        "A1": [
+          "plain",
+          "structured"
+        ],
+        "B1": [
+          "plain",
+          "structured"
+        ],
+        "C1": [
+          "plain",
+          "structured"
+        ],
+        "C2": [
+          "structured",
+          "plain"
+        ],
+        "B2": [
+          "structured",
+          "plain"
+        ],
+        "A2": [
+          "structured",
+          "plain"
+        ]
+      },
+      "concurrency": 16,
+      "stop_at_eos": true,
+      "max_tokens": 32
+    },
+    "arms": {
+      "A": [
+        "--worker-cls",
+        "mini_hyperloom.scale.lifecycle.SingleCardWorker",
+        "--served-model-name",
+        "mini-qwen",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "512",
+        "--gpu-memory-utilization",
+        "0.12",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--no-enable-prefix-caching",
+        "--enable-chunked-prefill",
+        "--tensor-parallel-size",
+        "1",
+        "--seed",
+        "17",
+        "--load-format",
+        "safetensors",
+        "--generation-config",
+        "vllm",
+        "--disable-uvicorn-access-log",
+        "--no-enable-log-requests",
+        "--cudagraph-metrics",
+        "--compilation-config",
+        "{\"mode\":0,\"cudagraph_mode\":\"NONE\",\"cudagraph_capture_sizes\":[1,2,4,8,16]}"
+      ],
+      "B": [
+        "--worker-cls",
+        "mini_hyperloom.scale.lifecycle.SingleCardWorker",
+        "--served-model-name",
+        "mini-qwen",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "512",
+        "--gpu-memory-utilization",
+        "0.12",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--no-enable-prefix-caching",
+        "--enable-chunked-prefill",
+        "--tensor-parallel-size",
+        "1",
+        "--seed",
+        "17",
+        "--load-format",
+        "safetensors",
+        "--generation-config",
+        "vllm",
+        "--disable-uvicorn-access-log",
+        "--no-enable-log-requests",
+        "--cudagraph-metrics",
+        "--compilation-config",
+        "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8,16]}"
+      ],
+      "C": [
+        "--worker-cls",
+        "mini_hyperloom.scale.lifecycle.SingleCardWorker",
+        "--served-model-name",
+        "mini-qwen",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "512",
+        "--gpu-memory-utilization",
+        "0.12",
+        "--kv-cache-memory-bytes",
+        "1073741824",
+        "--no-enable-prefix-caching",
+        "--enable-chunked-prefill",
+        "--tensor-parallel-size",
+        "1",
+        "--seed",
+        "17",
+        "--load-format",
+        "safetensors",
+        "--generation-config",
+        "vllm",
+        "--disable-uvicorn-access-log",
+        "--no-enable-log-requests",
+        "--cudagraph-metrics",
+        "--compilation-config",
+        "{\"mode\":0,\"cudagraph_mode\":\"NONE\",\"cudagraph_capture_sizes\":[1,2,4,8,16]}",
+        "--max-num-seqs",
+        "16"
+      ]
+    },
+    "order": [
+      "cal1",
+      "cal2",
+      "cal3",
+      "A1",
+      "B1",
+      "C1",
+      "C2",
+      "B2",
+      "A2"
+    ],
+    "limits": {
+      "holdout": 0.95,
+      "ttft": 1.15,
+      "tpot": 1.1,
+      "strict": 0.5,
+      "request_s": 35,
+      "round_s": 420,
+      "max_preemptions": 0,
+      "stop_mib": 14336
+    },
+    "science": "Two prespecified comparisons B/A and C/A. No searching the holdouts.",
+    "quality_gate": "Structured answers for each item and split. Free-generation scores are reported separately."
+  },
+  "mode": "scale",
+  "start": "2026-12-27T11:58:39.094663+00:00",
+  "versions": {
+    "vllm": "0.20.2",
+    "torch": "2.11.0",
+    "aiohttp": "3.14.5",
+    "transformers": "4.57.6"
+  },
+  "environment": {
+    "agent-detector": "2.0.0",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "annotated-doc": "0.0.6",
+    "annotated-types": "0.8.0",
+    "anthropic": "2.25.0",
+    "anyio": "4.16.0",
+    "apache-tvm-ffi": "0.1.9",
+    "astor": "0.8.1",
+    "async-timeout": "5.0.1",
+    "attrs": "26.1.0",
+    "backports-strenum": "1.3.1",
+    "blake3": "1.0.10",
+    "cachetools": "7.3.6",
+    "cbor2": "6.3.0",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "compressed-tensors": "0.15.0.1",
+    "cryptography": "51.0.1",
+    "cuda-bindings": "13.4.4",
+    "cuda-pathfinder": "1.8.3",
+    "cuda-tile": "1.7.0",
+    "cuda-toolkit": "13.0.2",
+    "depyf": "0.20.0",
+    "detect-installer": "0.2.1",
+    "dill": "0.4.1",
+    "diskcache": "5.6.3",
+    "dnspython": "2.8.0",
+    "docstring-parser": "0.18.0",
+    "einops": "0.8.2",
+    "email-validator": "2.4.0",
+    "exceptiongroup": "1.3.2",
+    "fastapi": "0.162.5",
+    "fastapi-cli": "0.0.33",
+    "fastapi-cloud-cli": "0.28.0",
+    "fastar": "0.12.0",
+    "fastsafetensors": "0.5.0",
+    "filelock": "4.1.0",
+    "flashinfer-cubin": "0.6.8.post1",
+    "flashinfer-python": "0.6.8.post1",
+    "frozenlist": "1.8.0",
+    "fsspec": "2026.9.0",
+    "gguf": "0.19.0",
+    "googleapis-common-protos": "1.76.0",
+    "grpcio": "1.86.1",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore": "1.0.9",
+    "httpcore2": "2.14.0",
+    "httptools": "0.9.0",
+    "httpx": "0.29.0",
+    "httpx2": "2.14.0",
+    "huggingface-hub": "0.36.2",
+    "idna": "3.22",
+    "ijson": "3.6.0",
+    "interegular": "0.3.3",
+    "jinja2": "3.1.6",
+    "jiter": "0.18.0",
+    "jmespath": "1.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "lark": "1.2.2",
+    "llguidance": "1.3.0",
+    "llvmlite": "0.47.0",
+    "lm-format-enforcer": "0.11.3",
+    "loguru": "0.8.0",
+    "markdown-it-py": "4.4.0",
+    "markupsafe": "3.0.4",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "mdurl": "0.1.2",
+    "mistral-common": "1.12.0",
+    "ml-dtypes": "0.7.0",
+    "model-hosting-container-standards": "0.1.17",
+    "mpmath": "1.3.0",
+    "msgspec": "0.23.0",
+    "multidict": "7.1.0",
+    "networkx": "3.4.2",
+    "ninja": "1.13.2",
+    "numba": "0.65.0",
+    "numpy": "2.2.6",
+    "nvidia-cublas": "13.1.0.3",
+    "nvidia-cuda-cupti": "13.0.85",
+    "nvidia-cuda-nvrtc": "13.0.88",
+    "nvidia-cuda-runtime": "13.0.96",
+    "nvidia-cudnn-cu13": "9.19.0.56",
+    "nvidia-cudnn-frontend": "1.18.0",
+    "nvidia-cufft": "12.0.0.61",
+    "nvidia-cufile": "1.15.1.6",
+    "nvidia-curand": "10.4.0.35",
+    "nvidia-cusolver": "12.0.4.66",
+    "nvidia-cusparse": "12.6.3.3",
+    "nvidia-cusparselt-cu13": "0.8.0",
+    "nvidia-cutlass-dsl": "4.9.0",
+    "nvidia-cutlass-dsl-libs-base": "4.9.0",
+    "nvidia-cutlass-dsl-libs-core": "4.9.0",
+    "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+    "nvidia-ml-py": "13.620.70",
+    "nvidia-nccl-cu13": "2.28.9",
+    "nvidia-nvjitlink": "13.0.88",
+    "nvidia-nvshmem-cu13": "3.4.5",
+    "nvidia-nvtx": "13.0.85",
+    "openai": "3.76.1",
+    "openai-harmony": "0.0.8",
+    "opencv-python-headless": "5.1.0.95",
+    "opentelemetry-api": "1.46.2",
+    "opentelemetry-exporter-http-transport": "0.67b2",
+    "opentelemetry-exporter-otlp": "1.46.2",
+    "opentelemetry-exporter-otlp-common": "0.67b2",
+    "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+    "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+    "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+    "opentelemetry-proto": "1.46.2",
+    "opentelemetry-sdk": "1.46.2",
+    "opentelemetry-semantic-conventions": "0.67b2",
+    "opentelemetry-semantic-conventions-ai": "0.5.1",
+    "outlines-core": "0.2.14",
+    "packaging": "26.4",
+    "partial-json-parser": "0.2.1.1.post7",
+    "pillow": "12.3.0",
+    "prometheus-client": "0.27.0",
+    "prometheus-fastapi-instrumentator": "8.1.1",
+    "propcache": "0.5.4",
+    "protobuf": "7.37.1",
+    "psutil": "7.2.2",
+    "py-cpuinfo": "9.0.0",
+    "pybase64": "1.5.4",
+    "pycountry": "26.2.16",
+    "pycparser": "3.11",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pydantic-extra-types": "2.11.1",
+    "pydantic-settings": "2.15.0",
+    "pygments": "2.21.1",
+    "pyjwt": "2.15.1",
+    "python-dotenv": "1.2.5",
+    "python-json-logger": "4.2.0",
+    "python-multipart": "0.0.32",
+    "pyyaml": "6.0.5",
+    "pyzmq": "27.3.0",
+    "quack-kernels": "0.6.5",
+    "referencing": "0.37.0",
+    "regex": "2026.9.29",
+    "requests": "2.34.2",
+    "rich": "15.0.0",
+    "rich-toolkit": "0.20.6",
+    "rignore": "0.8.1",
+    "rpds-py": "0.30.0",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.3",
+    "sentry-sdk": "3.1.0",
+    "setproctitle": "1.3.8",
+    "setuptools": "81.0.0",
+    "shellingham": "1.5.4",
+    "sniffio": "1.3.1",
+    "sse-starlette": "3.5.1",
+    "starlette": "1.7.0",
+    "supervisor": "4.3.0",
+    "sympy": "1.14.0",
+    "tabulate": "0.10.0",
+    "tiktoken": "0.14.0",
+    "tilelang": "0.1.9",
+    "tokenizers": "0.22.2",
+    "tomli": "2.5.0",
+    "torch": "2.11.0",
+    "torch-c-dlpack-ext": "0.1.5",
+    "torchaudio": "2.11.0",
+    "torchvision": "0.26.0",
+    "tqdm": "4.70.2",
+    "transformers": "4.57.6",
+    "triton": "3.6.0",
+    "truststore": "0.10.5",
+    "typer": "0.29.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "urllib3": "2.8.1",
+    "uvicorn": "0.54.0",
+    "uvloop": "0.24.0",
+    "vllm": "0.20.2",
+    "watchfiles": "1.3.0",
+    "websockets": "16.1.1",
+    "xgrammar": "0.2.5.post1",
+    "yarl": "1.25.1",
+    "z3-solver": "4.15.4.0"
+  },
+  "python": "3.10.12",
+  "preflight": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    }
+  ],
+  "device_tag": "cd0b8e982bc0e200"
+}

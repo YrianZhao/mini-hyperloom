@@ -1,0 +1,250 @@
+{
+  "schema": "mh-pack-v1",
+  "campaign": "context-72",
+  "study": "72-awq",
+  "window": 2048,
+  "rounds": [
+    {
+      "tag": "L1",
+      "key": "72-awq",
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 2048,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 738197504,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 80,
+        "hidden_size": 8192,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 140,
+          "cache_layers": 80,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 80,
+            "gate_up_proj": 80,
+            "o_proj": 80,
+            "qkv_proj": 80
+          },
+          "zeros": true
+        }
+      },
+      "batches": {
+        "192": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 7,
+          "min_input": 152,
+          "max_input": 157,
+          "p50_ms": 492.7075,
+          "max_ms": 495.331,
+          "elapsed_us": 5872618
+        },
+        "1024": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 62,
+          "min_input": 977,
+          "max_input": 982,
+          "p50_ms": 1245.7395000000001,
+          "max_ms": 1247.72,
+          "elapsed_us": 14929483
+        },
+        "2048": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 130,
+          "min_input": 1997,
+          "max_input": 2002,
+          "p50_ms": 2206.3424999999997,
+          "max_ms": 2211.68,
+          "elapsed_us": 26458988
+        }
+      },
+      "peak_mib": 42123.125,
+      "wall_s": 111.601,
+      "sha256": "f8b9c75d1dc745323d41350b59f0cde9076a472189f966acb5ee73b98493b5a5",
+      "visit": "L1",
+      "impl": "triton",
+      "load_s": 18.750029,
+      "load_peak_mib": 41429.125,
+      "after_load_mib": 42123.125,
+      "serving_mib": 42123.125,
+      "allocated": 41669561344,
+      "reserved": 41913679872,
+      "end_allocated": 41669561344,
+      "end_reserved": 41913679872
+    },
+    {
+      "tag": "L2",
+      "key": "72-awq",
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 2048,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 738197504,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 80,
+        "hidden_size": 8192,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 140,
+          "cache_layers": 80,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 80,
+            "gate_up_proj": 80,
+            "o_proj": 80,
+            "qkv_proj": 80
+          },
+          "zeros": true
+        }
+      },
+      "batches": {
+        "2048": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 130,
+          "min_input": 1997,
+          "max_input": 2002,
+          "p50_ms": 2199.0495,
+          "max_ms": 2204.096,
+          "elapsed_us": 26321159
+        },
+        "1024": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 62,
+          "min_input": 977,
+          "max_input": 982,
+          "p50_ms": 1250.114,
+          "max_ms": 1251.624,
+          "elapsed_us": 14992070
+        },
+        "192": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 7,
+          "min_input": 152,
+          "max_input": 157,
+          "p50_ms": 495.4675,
+          "max_ms": 496.383,
+          "elapsed_us": 5937319
+        }
+      },
+      "peak_mib": 42011.125,
+      "wall_s": 113.243,
+      "sha256": "694b1926988341f66c4d8f961d932fbb21ee6e43f4cd6f11097bacc77a70ad01",
+      "visit": "L2",
+      "impl": "triton",
+      "load_s": 19.69391,
+      "load_peak_mib": 41429.125,
+      "after_load_mib": 42011.125,
+      "serving_mib": 42011.125,
+      "allocated": 41669561344,
+      "reserved": 41913679872,
+      "end_allocated": 41669561344,
+      "end_reserved": 41913679872
+    }
+  ],
+  "peak_mib": 42123.125,
+  "completed": 72,
+  "warmup": 12,
+  "output_tokens": 504
+}

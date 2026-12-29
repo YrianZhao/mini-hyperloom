@@ -1,0 +1,19 @@
+{
+  "source": "synthetic",
+  "root_tps": [990, 1000, 1010],
+  "root_scores": [0.90, 0.90, 0.90],
+  "trials": [
+    {"id":"edge",  "parent":1000, "first":[1020,0.90,0]},
+    {"id":"flash", "parent":1000, "first":[1100,0.90,0], "again":[990,0.90,0]},
+    {"id":"clean", "parent":1000, "first":[1040,0.90,0], "again":[1010,0.90,0]},
+    {"id":"leak",  "parent":1000, "first":[1060,0.90,1], "again":[1040,0.90,1]},
+    {"id":"split", "parent":1000, "first":[1060,0.90,0], "again":[1040,0.80,0]},
+    {"id":"bad",   "parent":1000, "first":[1060,0.80,0], "again":[1040,0.80,0]},
+    {"id":"new",   "parent":1050, "first":[1060,0.90,0]},
+    {"id":"wait",  "parent":1000, "first":[1060,null,0]}
+  ],
+  "final": {
+    "primary": 16,
+    "curves": {"integrated":{"4":700,"16":1080,"32":1160}, "single":{"4":780,"16":1050,"32":1130}}
+  }
+}

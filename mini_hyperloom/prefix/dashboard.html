@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom ｜ 前缀缓存与队列重排</title>
+<style>
+:root{--ink:#113244;--navy:#0b293a;--green:#006d61;--muted:#496372;--edge:#d4e0e2;--light:#f3f7f7;--orange:#ad5822}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:15px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dd,dl{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3vw,37px);margin:5px 0 10px}h2{font-size:21px;margin:28px 0 12px}
+h2 span,.upper{font:600 12px/1.3 ui-monospace,monospace;color:var(--green);letter-spacing:.06em;margin-right:11px}
+.upper{color:#83e4ce}
+p{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57b31;outline-offset:3px}
+header{background:var(--navy);color:white}
+header>div,main,footer{width:min(1090px,100% - 68px);margin:auto}
+nav,.hero,.set,dl,.links,footer{display:flex;align-items:center;gap:18px}
+nav,.hero,footer{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #3e596a}
+nav a{color:#e4eff3;text-decoration:none;font-size:14px}
+nav b{font-size:18px}nav a:hover{text-decoration:underline}
+.hero{padding:32px 0 34px}.hero p{font-size:14px;color:#c4d6df}
+dl>div{padding-left:18px;border-left:1px solid #436171}
+dt{color:#c4d6df;font-size:12px}
+dd{font-size:25px;font-weight:590;line-height:1.45}
+.card,article{background:white;border:1px solid var(--edge);border-radius:14px;min-width:0;overflow:hidden}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:12px 15px;border-bottom:1px solid var(--edge)}
+th{color:#496372;font-size:12px;font-weight:560;background:#edf3f3}
+td:first-child,th:first-child{text-align:left;font-weight:560}
+tbody tr:last-child td{border-bottom:0}.summary td:nth-child(4){color:var(--green);font-weight:640;background:#edf8f5}
+.caption{color:var(--muted);font-size:13px;padding:14px 20px;background:#fbfdfd;border-top:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pad{padding:20px 22px}
+.set{gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+button{font:inherit;font-size:13px;border:1px solid var(--edge);background:white;border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.bar{display:grid;grid-template-columns:24px 1fr 62px;gap:12px;align-items:center;margin:15px 0;text-align:right}
+.track{background:#edf2f4;height:14px;border-radius:4px;overflow:hidden}.track i{height:100%;display:block;background:#628499;border-radius:4px}
+.B i{background:var(--green)}.D i{background:var(--orange)}
+.panel{margin-top:18px}
+.pad p{font-size:14px;margin:8px 0 0}
+.code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+article{padding:16px 18px;font-size:14px}
+article p{margin-top:7px;overflow-wrap:anywhere}
+article p:last-child{color:var(--orange);font-size:13px}
+footer{flex-wrap:wrap;margin-top:28px;padding:19px 0 30px;border-top:1px solid var(--edge);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}dl>div:first-child{border:none;padding-left:0}}
+@media(max-width:640px){header>div,main,footer{width:calc(100% - 30px)}.examples{grid-template-columns:1fr}.hero{padding:22px 0}h2{font-size:19px}.pad{padding:16px}.links{gap:10px}nav b{font-size:16px}nav a{font-size:13px}dd{font-size:21px}.caption{padding:12px 15px}}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tag{display:flex;align-items:center;justify-content:space-between}
+.tag span{border-radius:5px;padding:3px 10px;font-size:13px;font-weight:600}
+.ok{background:#e4f4ef;color:var(--green)}
+.fail{background:#fff0e5;color:#9a4312}
+.bar{grid-template-columns:35px 1fr 62px;text-align:left}
+.bar b:last-child{text-align:right}.number{font-size:35px;font-weight:630;line-height:1.35;margin:16px 0 10px}.number small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+article p.why{color:var(--ink);line-height:1.75;padding-top:10px;border-top:1px solid var(--edge)}
+.orderHead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.orderHead h3{font-size:15px}.orderHead small{color:var(--muted)}
+.matrix{margin-top:10px;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.matrix span{border-radius:4px;display:flex;justify-content:center;align-items:center;height:28px;color:#133443;font:11px ui-monospace,monospace}
+.panel{margin-top:12px}summary{cursor:pointer;font-weight:600}details .scroll{margin-top:10px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){.links{gap:8px}nav{gap:8px}.matrix{gap:2px}.matrix span{font-size:9px;height:22px}.number{font-size:30px}dd{font-size:19px}dl{gap:12px}dl>div{padding-left:12px}.set{margin:8px 0 14px}}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+.hero p{text-wrap:pretty}
+@media(max-width:640px){
+  .scroll th,.scroll td{padding:10px 9px}
+  .scroll td{font-size:13px}
+  .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .scroll:before{content:"左右滑动查看完整表格　↔";display:block;position:sticky;left:0;background:#f4f8f9;color:#455d6b;text-align:right;font-size:11px;padding:5px 10px}
+}
+</style></head>
+<body>
+<header><div>
+<nav><b>Mini-Hyperloom</b><div class="links"><a href="../../index.html">项目首页</a><a href="../rtx4090-scale/report.html">五档模型</a></div></nav>
+<div class="hero">
+<div><div class="upper">3B ＋ 7B　/　离线批处理</div>
+<h1>只改发送顺序，<span style="white-space:nowrap">能省下多少预填充？</span></h1>
+<p>同样的 512 条合成工单，逐条保留原文。vLLM 自动选择编译和图策略。</p></div>
+<dl><div><dt>共享文档</dt><dd>128 份</dd></div><div><dt>独立启动</dt><dd>16 次</dd></div><div><dt>计时请求</dt><dd>8,192 条</dd></div></dl>
+</div></div></header>
+<main>
+<h2><span>01</span>先开缓存看效果，再关缓存看对照</h2>
+<div class="grid">$cards</div>
+<h2><span>02</span>队列里变了什么</h2>
+<div class="card pad"><p>每份文档对应四张工单。左侧按预先打乱的顺序发出，右侧每次取 16 份文档，轮流发出每份文档的下一张工单。等这批发完再换下一批。每格是一个文档编号，逐行阅读前 64 个发送位置。</p>
+<div id="controls" class="set"><button type="button" aria-pressed="true">第 1 对</button><button type="button" aria-pressed="false">第 2 对</button></div>
+<div class="grid" aria-live="polite" id="layout"></div>
+<p>相同编号表示可复用同一段输入。图中展示实际请求的发送顺序。缓存命中来自服务端计数，不能由相邻格子的颜色推断。</p></div>
+<h2><span>03</span>四种处理方式的结果</h2>
+<div class="card"><div class="scroll"><table class="summary"><thead><tr><th>模型与组别</th><th>缓存 · 队列</th><th>请求 / s</th><th>答对 / s</th><th>答对数</th><th>命中比例</th><th>每批秒数</th><th>请求 P95 ms</th></tr></thead><tbody>$rows</tbody></table></div>
+<div class="caption">速度和 P95 先逐轮计算再平均，答对数为两轮合计。答对吞吐的分母包含队列重排、全部响应和还原答案顺序。这里没有 200 ms 时限。命中比例为复用的前缀 token 除以全部输入 token。关缓存时没有查询，复用量为 0。</div></div>
+<h2><span>04</span>两对都要单独检查</h2>
+<div class="card"><div class="scroll"><table><thead><tr><th>模型 · 配对</th><th>开缓存增幅</th><th>关缓存增幅</th><th>增幅差 pp</th><th>命中增量 pp</th><th>P95 变化</th><th>新错</th><th>纠正</th></tr></thead><tbody>$pairs</tbody></table></div>
+<div class="caption">开缓存比较 G/R，关缓存比较 Y/X。增幅指每秒答对数的相对变化。pp 表示百分点。每对开缓存至少增益 5%，增幅比关缓存至少多 5 个百分点，命中比例至少提高 10 个百分点。请求 P95 最多增加 10%，开缓存两组答对率均需达到 95%，且不许新增错题。</div></div>
+<details class="card panel pad"><summary>查看 16 轮启动的原始指标</summary>
+<div class="scroll"><table><thead><tr><th>模型与轮次</th><th>答对 / s</th><th>答对 / 512</th><th>复用 / 输入 token</th><th>P95 ms</th><th>排队列 μs</th><th>还原 μs</th><th>采样 GiB</th></tr></thead><tbody>$visits</tbody></table></div></details>
+<div class="card pad panel"><h3>只适用于已备齐输入的批处理</h3>
+<p>请求 P95 从发出计到响应解析完成。排在队尾的工单从整批就绪到发出的等待不在其中。重排可能推迟个别工单，不能把结果外推到实时到达的用户请求。仅在同一批内比较，图策略实验与短工单实验独立。</p>
+<p>每档同卡，BF16，1 GiB KV，16 并发。所有工单分别计时，结构化输出自然停止。两对采用不同顺序种子。每轮新进程，先用另外 32 份文档预热。顺序为 R1 → G1 → X1 → Y1 → Y2 → X2 → G2 → R2。</p></div>
+</main>
+<footer><a href="measurements.csv">逐轮 CSV</a><a href="pairs.csv">配对 CSV</a><a href="requests.csv">逐请求 CSV</a><a href="3/rounds.jsonl">3B 原始记录</a><a href="7/rounds.jsonl">7B 原始记录</a><a href="../rtx4090-goodput/report.html">短工单实验 →</a></footer>
+<script>
+const data=$orders, controls=[...document.querySelectorAll("button")];
+function draw(pair){
+  const layout=document.getElementById("layout");
+  layout.replaceChildren();
+  for(const group of ["R","G"]){
+    const batch=data[group+pair], block=document.createElement("div");
+    const title=document.createElement("div");
+    title.className="orderHead";
+    const h=document.createElement("h3"), count=document.createElement("small");
+    h.textContent=group==="R"?"原始顺序":"按文档分组";
+    count.textContent=batch.count+" 份不同文档";
+    title.append(h,count);
+    const grid=document.createElement("div");
+    grid.className="matrix";
+    for (const [k,id] of batch.ids.entries()){
+      const dot=document.createElement("span");
+      dot.textContent=id;
+      dot.title="发送位置 "+(k+1)+"，文档 "+id;
+      dot.style.backgroundColor="hsl("+(id*137.5%360)+" 48% 84%)";
+      grid.appendChild(dot);
+    }
+    block.append(title,grid);layout.appendChild(block);
+  }
+  controls.forEach((b,i)=>b.setAttribute("aria-pressed",String(i+1===pair)));
+}
+controls.forEach((b,i)=>b.addEventListener("click",()=>draw(i+1)));
+draw(1);
+</script>
+</body></html>

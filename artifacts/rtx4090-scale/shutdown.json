@@ -1,0 +1,101 @@
+[
+  {
+    "format_smoke": [
+      "300",
+      "{\"id\":\"2419\"}"
+    ],
+    "ready_s": 38.5,
+    "effective": {
+      "max_num_seqs": 256,
+      "max_num_batched_tokens": 2048,
+      "max_model_len": 512,
+      "dtype": "torch.bfloat16",
+      "eager": false,
+      "tp": 1,
+      "kv_bytes": 1073741824,
+      "prefix": false,
+      "chunked": true,
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "layers": 24,
+      "hidden_size": 896,
+      "kv_heads": 2,
+      "mode": "FULL_DECODE_ONLY",
+      "compilation": 0,
+      "sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "counts": {
+      "NONE": 1,
+      "FULL": 31
+    },
+    "completed": 2,
+    "peak_mib": 3957.125,
+    "monitor_samples": 203,
+    "max_gpu_processes": 1,
+    "tag": "smoke",
+    "config": "B",
+    "shutdown_warning": true,
+    "size": "0.5",
+    "surface": "d67c6ab1f0a8b95ccf7a34b76130f3824352c6d469a0e20a925ef4d937bc854f",
+    "wall_s": 42.954,
+    "pre_mib": 1,
+    "post_mib": 1,
+    "port_released": true
+  },
+  {
+    "format_smoke": [
+      "300",
+      "{\"id\":\"2419\"}"
+    ],
+    "ready_s": 37.699,
+    "effective": {
+      "max_num_seqs": 256,
+      "max_num_batched_tokens": 2048,
+      "max_model_len": 512,
+      "dtype": "torch.bfloat16",
+      "eager": false,
+      "tp": 1,
+      "kv_bytes": 1073741824,
+      "prefix": false,
+      "chunked": true,
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "layers": 24,
+      "hidden_size": 896,
+      "kv_heads": 2,
+      "mode": "FULL_DECODE_ONLY",
+      "compilation": 0,
+      "sizes": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "counts": {
+      "NONE": 2,
+      "FULL": 31
+    },
+    "completed": 2,
+    "peak_mib": 3957.125,
+    "monitor_samples": 200,
+    "max_gpu_processes": 1,
+    "tag": "smoke",
+    "config": "B",
+    "shutdown_warning": false,
+    "group_released": true,
+    "size": "0.5",
+    "surface": "aadadb7f17a69f707b4a62834289166916e4f8aab2232fc8b69b01bf71e24ba4",
+    "wall_s": 42.203,
+    "pre_mib": 1,
+    "post_mib": 1,
+    "port_released": true
+  }
+]

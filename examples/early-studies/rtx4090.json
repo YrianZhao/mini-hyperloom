@@ -1,0 +1,81 @@
+{
+  "source": "gpu_microbench",
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "order": "ABABA",
+  "warmup": 20,
+  "rounds": 100,
+  "shape": [
+    4,
+    8,
+    1,
+    1024,
+    64
+  ],
+  "unit": "single-query rows/s",
+  "seed": 20261225,
+  "dtype": "float16",
+  "root_tps": [
+    55392.08620148303,
+    55938.42204934374,
+    55439.25552353189
+  ],
+  "root_scores": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "raw": {
+    "A": [
+      {
+        "ms_total": 7.221248149871826,
+        "queries_per_s": 55392.08620148303,
+        "score": 1.0,
+        "max_abs_error": 0.00010779872536659241
+      },
+      {
+        "ms_total": 7.150720119476318,
+        "queries_per_s": 55938.42204934374,
+        "score": 1.0,
+        "max_abs_error": 0.00010779872536659241
+      },
+      {
+        "ms_total": 7.215104103088379,
+        "queries_per_s": 55439.25552353189,
+        "score": 1.0,
+        "max_abs_error": 0.00010779872536659241
+      }
+    ],
+    "B": [
+      {
+        "ms_total": 3.076064109802246,
+        "queries_per_s": 130036.30149493704,
+        "score": 1.0,
+        "max_abs_error": 6.73532485961914e-05
+      },
+      {
+        "ms_total": 3.023871898651123,
+        "queries_per_s": 132280.73589308807,
+        "score": 1.0,
+        "max_abs_error": 6.73532485961914e-05
+      }
+    ]
+  },
+  "trials": [
+    {
+      "id": "sdpa",
+      "parent": "root",
+      "first": [
+        130036.30149493704,
+        1.0,
+        0
+      ],
+      "again": [
+        132280.73589308807,
+        1.0,
+        0
+      ]
+    }
+  ]
+}

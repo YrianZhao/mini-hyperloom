@@ -1,0 +1,20 @@
+{
+  "source": "gpu_microbench",
+  "kept": [
+    55392.08620148303,
+    55938.42204934374,
+    55439.25552353189
+  ],
+  "bar_pct": 1.0891565525449651,
+  "trials": [
+    {
+      "id": "sdpa",
+      "first": "needs_confirm",
+      "verdict": "improved",
+      "gain_pct": 135.9394,
+      "refused": [],
+      "accuracy": "passed",
+      "action": "commit"
+    }
+  ]
+}

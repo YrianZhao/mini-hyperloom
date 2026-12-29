@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Hyperloom ｜ 解码图与格式约束实验</title>
+<style>
+$theme
+.fail{color:#974014}.fixed{color:#006b65}
+header{background:#112941}.stats b{font-size:24px}.factor td:nth-child(2){width:53%}.factor tr:first-child i{background:#7896a7}.factor tr:last-child i{background:#007d72}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><svg width="33" height="26" viewBox="0 0 33 26" aria-hidden="true"><path d="M1 21L10 5H16L7 21H1ZM12 21L21 5H27L18 21H12Z" fill="#74dfc9"/><path d="M23 21L29 10L32 15L29 21Z" fill="#fff"/></svg>Mini-Hyperloom</div><span>CUDA / $date</span></div>
+<div class="intro"><div><span class="kicker">CUDA GRAPH　/　单卡对照实验</span><h1>$verdict</h1>
+<p>相对手动关图，主负载的配对吞吐倍率为 $ratio 倍。$overview</p></div>
+<dl><div><dt>设备</dt><dd>$device</dd></div><div><dt>模型</dt><dd>Qwen2.5-0.5B-Instruct</dd></div><div><dt>两组默认调度</dt><dd>$default</dd></div><div><dt>图捕获规模</dt><dd>1 / 2 / 4 / 8 / 16</dd></div></dl></div>
+<div class="stats"><div><small>独立服务冷启</small><b>$trials</b><span>轮</span></div><div><small>计时请求完成数</small><b>$completed</b><span>/ $timed</span></div><div><small>质量请求，含重复题</small><b>$quality</b><span>条</span></div><div><small>各轮墙钟时间合计</small><b>$time</b><span>分钟</span></div></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="报告章节"><a href="#effect">吞吐与显存</a><a href="#loads">四类负载</a><a href="#dispatch">执行证据</a><a href="#quality">格式约束</a><a href="#items">逐题核验</a>$http_link</nav>
+<section id="effect"><span class="ix">01　/　执行方式</span><h2>同一组调度参数，解码时复用计算图</h2>
+<p>并发 16、输入 128、输出 32 个 token 时，平均吞吐从 $speed_a 变为 $speed_b tok/s，配对倍率为 <b>$ratio 倍</b>。仅计算流式请求的处理时间。每组峰值取两轮整卡采样的最大值，包含启动、预热和答题阶段。</p>
+<div class="scroll"><table class="factor"><thead><tr><th>执行方式</th><th>平均输出吞吐<small>tok/s</small></th><th>整卡峰值<small>GiB</small></th></tr></thead><tbody>$bars</tbody></table></div>
+<aside><b>比较边界</b><p>A 关闭计算图，B 仅对符合条件的解码批次使用整图。两组都显式关闭 torch.compile，使用 BF16、256 MiB KV 缓存。vLLM 在其他设置下也可能自行启用计算图，不能把这里的倍率当成相对开箱配置的增益。</p></aside></section>
+<section id="loads"><span class="ix">02　/　交错复验</span><h2>加速能否覆盖其他负载？</h2>
+<p>先关闭图冷启三次，吞吐分别为 $baseline tok/s。按离散程度计算的门槛为 $threshold%。然后按 A1、B1、B2、A2 顺序启动四个独立进程，各自完成四种负载。</p>
+<div class="tabs" aria-label="切换请求负载">$tabs</div>
+$panels
+<p class="note">主负载两对吞吐均须提高，平均增幅须过门槛。其他负载每对最多下降 5%。每对的首段等待与后续 token 耗时 P95 增幅上限为 15% 和 10%，检查约束输出的逐题差异。</p>
+<details><summary>查看原始裁决原因</summary><code>$vetoes</code></details>
+</section>
+<section id="dispatch"><span class="ix">03　/　运行证据</span><h2>哪些步骤实际走了计算图？</h2>
+<p>计时段前后读取引擎上报的调度统计。整图步数来自运行时 FULL 模式，常规步数来自 NONE 模式。每格合并相同配置两轮的计数，分母为观测到的调度步数。预热和答题均不计入。</p>
+$counts
+<p class="note">仅对合适形状的纯解码批次复用图。常规步骤包含预填充和不适合图的批次。此计数不代表 GPU 时间占比。若 B 的整图步数为零，验证器将拒绝这次比较。</p></section>
+<section id="quality"><span class="ix">04　/　独立的输出约束实验</span><h2>$answer</h2>
+<p>这部分重新发送质量题。对照组与实验组分别在同一进程内比较自由生成与正则约束。只规定数字或 JSON 的外形，答案值必须由模型自己提取。上面的流式计时请求均未使用正则约束。</p>
+$scores
+<p class="note">每个数字代表 32 题中的正确题数。斜线两侧依次为同组第 1、2 轮。原失败题集已经用于定位问题，新增检查题使用全新编号，半数还包含一个无关账号。严格分检查输出格式和内容，数值分只看是否提取出唯一正确编号。</p>
+$case
+<p>原失败题集整批完成耗时，四轮均值为无约束 $plain_time ms、有约束 $regex_time ms。生成长度和语法准备都可能改变，不能用这两个值估计纯语法执行成本。</p>
+<details><summary>查看格式约束的原始裁决</summary><code>$quality_vetoes</code></details>
+</section>
+<section id="items"><span class="ix">05　/　逐题核验</span><h2>总分相近，错的是同一批题吗？</h2>
+<p>只对比两组都带格式约束时的新增检查题。下表列出一组答对、另一组答错的样本。题号从 0 开始，正则只规定数字格式。观察到的差异不能单独证明是图模式导致了错误。</p>
+$changes
+$example_question
+<p><b>事后复查　相同配置再跑一次会怎样？</b></p>
+<p>仅比较带约束的新题。在关图组 A1 与 A2 之间，有 $a_flips 道题的对错发生变化。解码图组 B1 与 B2 之间有 $b_flips 道。两轮 A 都答对、两轮 B 都答错的有 $lost_both 道，反过来有 $fixed_both 道。</p>
+<p class="note">同组复验的答题先后顺序也有变化。这里描述重复测量的波动，无法单独归因。原先约定的逐对验收继续生效。</p>
+</section>
+<footer><a href="manifest.json">实验清单</a><a href="summary.json">完整裁决</a><a href="rounds.jsonl">原始记录</a><a href="measurements.csv">逐轮数据表</a><a href="answers.csv">逐题对照表</a><p>vLLM 0.20.2　/　同机 HTTP 流式接口　/　闭环并发。后续 token 耗时按首末非空文本间隔除以（生成数 − 1）估算。时延和收益仅代表本次模型、硬件、配置与负载。</p>
+<span class="mono">PROTOCOL　$expt</span></footer>
+</main><script>
+$tabs_script
+</script></body></html>

@@ -1,0 +1,17 @@
+size_b,arm,workload,primary_gain_pct,replica_gain_pct,both_positive,both_negative,pass_primary,pass_replica,pass_both,errors_primary,errors_replica
+1.5,B,main,180.381039421,180.545820627,True,False,True,True,True,,
+1.5,B,c8,185.488418708,182.642129476,True,False,True,True,True,,
+1.5,B,long,150.225543577,165.579057941,True,False,True,True,True,,
+1.5,B,mixed,182.004295211,203.532319905,True,False,True,True,True,,
+1.5,C,main,-0.627188302,-5.328009258,False,True,False,False,False,C1:main:throughput | C2:long:throughput | C2:long:tpot_p95 | C2:mixed:throughput | main:within_noise,C1:main:throughput | C1:main:ttft_p95 | C1:main:tpot_p95 | C1:c8:throughput | C1:c8:ttft_p95 | C2:main:throughput | C2:c8:throughput | C2:c8:ttft_p95 | C2:c8:tpot_p95 | main:within_noise
+1.5,C,c8,0.236939826,-7.071665624,False,False,False,False,False,C1:main:throughput | C2:long:throughput | C2:long:tpot_p95 | C2:mixed:throughput | main:within_noise,C1:main:throughput | C1:main:ttft_p95 | C1:main:tpot_p95 | C1:c8:throughput | C1:c8:ttft_p95 | C2:main:throughput | C2:c8:throughput | C2:c8:ttft_p95 | C2:c8:tpot_p95 | main:within_noise
+1.5,C,long,-5.351671044,2.769659576,False,False,False,False,False,C1:main:throughput | C2:long:throughput | C2:long:tpot_p95 | C2:mixed:throughput | main:within_noise,C1:main:throughput | C1:main:ttft_p95 | C1:main:tpot_p95 | C1:c8:throughput | C1:c8:ttft_p95 | C2:main:throughput | C2:c8:throughput | C2:c8:ttft_p95 | C2:c8:tpot_p95 | main:within_noise
+1.5,C,mixed,-1.121015628,7.541378639,False,False,False,False,False,C1:main:throughput | C2:long:throughput | C2:long:tpot_p95 | C2:mixed:throughput | main:within_noise,C1:main:throughput | C1:main:ttft_p95 | C1:main:tpot_p95 | C1:c8:throughput | C1:c8:ttft_p95 | C2:main:throughput | C2:c8:throughput | C2:c8:ttft_p95 | C2:c8:tpot_p95 | main:within_noise
+7,B,main,7.926226477,11.148943209,True,False,False,True,False,main:within_noise,
+7,B,c8,6.332746151,9.223410878,True,False,False,True,False,main:within_noise,
+7,B,long,2.290969369,5.351254575,True,False,False,True,False,main:within_noise,
+7,B,mixed,8.130817180,6.465238370,True,False,False,True,False,main:within_noise,
+7,C,main,5.924585912,2.528777152,True,False,False,False,False,main:within_noise,main:within_noise
+7,C,c8,1.234921213,1.214189543,True,False,False,False,False,main:within_noise,main:within_noise
+7,C,long,-0.409824067,0.819212867,False,False,False,False,False,main:within_noise,main:within_noise
+7,C,mixed,4.023203732,-0.283476272,False,False,False,False,False,main:within_noise,main:within_noise

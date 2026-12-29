@@ -1,0 +1,73 @@
+{
+  "counts": {
+    "bias/F16": 192,
+    "g_idx/I32": 448,
+    "lm_head.weight/F16": 1,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 448,
+    "qzeros/I32": 448,
+    "scales/F16": 448,
+    "weight/F16": 129
+  },
+  "headers": {
+    "model-00001-of-00009.safetensors": {
+      "bytes": 17888,
+      "count": 160,
+      "sha256": "634c678f25c5fecfcbd6d236a3edad194528366d353ea4a95c454dff13faac08"
+    },
+    "model-00002-of-00009.safetensors": {
+      "bytes": 29648,
+      "count": 264,
+      "sha256": "41b0b4b7a354c2613e0e924c2e6382e66a8a8e8d60878069d345f9a0a2ac5936"
+    },
+    "model-00003-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "f5b7222e142cefb3d591ff699d7789a4d73ce6fb19165dfdf1c39bc1fad951e2"
+    },
+    "model-00004-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "b5b7db74fdc69775954cde6aea1a59949f77c0acce32398b73fadd813462b403"
+    },
+    "model-00005-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "f00f99bf3d25d4db8e7aa59240a68f24bf96da301c5e345f4b1fa0988a9e52eb"
+    },
+    "model-00006-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "164782ae62320dba55e6951bb56d7a4eec19f10c0b1d44b1c6610138a00f0a5d"
+    },
+    "model-00007-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "a9fc74d2640803ff88903d39e9062db63bb8e630836b8f035f041262ae22abca"
+    },
+    "model-00008-of-00009.safetensors": {
+      "bytes": 29848,
+      "count": 264,
+      "sha256": "2ef1056866feb2ab6a1e2daaa0496c876a5152641ed0fafe90d1ad6506ab019d"
+    },
+    "model-00009-of-00009.safetensors": {
+      "bytes": 12024,
+      "count": 107,
+      "sha256": "003136fbc8bb96b348cea6e73dbf56723908459bbae505753a8261e9bc49bc15"
+    }
+  },
+  "key": "32-g8",
+  "revision": "eddc13f573fd3648cc8a4741fdf1b70e8d6fc5c1",
+  "sizes": {
+    "bias/F16": 917504,
+    "g_idx/I32": 14942208,
+    "lm_head.weight/F16": 1557135360,
+    "model.embed_tokens.weight/F16": 1557135360,
+    "projection.qweight/I32": 31205621760,
+    "qzeros/I32": 243793920,
+    "scales/F16": 487587840,
+    "weight/F16": 1320960
+  },
+  "tie_embeddings": false,
+  "vocab_size": 152064
+}

@@ -1,0 +1,15 @@
+﻿aux,category,case,start_cn,device,observations,unit,note,wall_s,peak_mib,post_mib,group_released,port_released,raw
+X01,关停排障,0.5B · 修复前,,,2,回复,有退出警告，已归还端口,42.954,3957.125,1,,True,artifacts/rtx4090-scale/shutdown.json
+X02,关停排障,0.5B · 修复后,,,2,回复,无退出警告，进程组与端口均已释放,42.203,3957.125,1,True,True,artifacts/rtx4090-scale/shutdown.json
+X03,量化预检,0.5-awq,2026-12-27T22:45:44.520142+08:00,主机 1,4,请求,2 条定长、2 条工单，只记完成数,40.891,2181.125,1,True,True,artifacts/rtx4090-quant/preflight/0.5-awq/rounds.jsonl
+X04,量化预检,0.5-g8,2026-12-27T22:46:48.568606+08:00,主机 1,4,请求,2 条定长、2 条工单，只记完成数,41.618,2403.125,1,True,True,artifacts/rtx4090-quant/preflight/0.5-g8/rounds.jsonl
+X05,分块重排比对,proof-32,2026-12-27T23:12:22.594381+08:00,主机 1,256,真实投影,另有 4 个小形状。每项两种张量比对均一致,25.294,3543.125,1,True,,artifacts/rtx4090-quant/proof-32/proof.json
+X06,分块重排比对,proof-72,2026-12-28T01:55:52.622987+08:00,主机 1,320,真实投影,另有 4 个小形状。每项两种张量比对均一致,57.416,5287.125,1,True,,artifacts/rtx4090-quant/proof-72/proof.json
+X07,权重头部核算,0.5-awq,,,1,分片,"张量与头部共 730,652,248 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/0.5-awq.json
+X08,权重头部核算,0.5-g8,,,1,分片,"张量与头部共 639,695,016 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/0.5-g8.json
+X09,权重头部核算,14-awq,,,3,分片,"张量与头部共 9,980,170,584 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/14-awq.json
+X10,权重头部核算,14-fp16,,,8,分片,"张量与头部共 29,540,134,000 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/14-fp16.json
+X11,权重头部核算,32-awq,,,5,分片,"张量与头部共 19,328,993,904 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/32-awq.json
+X12,权重头部核算,32-g4,,,5,分片,"张量与头部共 19,343,984,816 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/32-g4.json
+X13,权重头部核算,32-g8,,,9,分片,"张量与头部共 35,068,693,560 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/32-g8.json
+X14,权重头部核算,72-awq,,,11,分片,"张量与头部共 41,595,756,104 字节，与固定文件目录一致",,,,,,artifacts/rtx4090-quant/storage/72-awq.json

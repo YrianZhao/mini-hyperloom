@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom ｜ 7B 客户端并发搜索</title>
+<style>
+:root{--ink:#113244;--navy:#0b293a;--green:#006d61;--muted:#496372;--edge:#d4e0e2;--light:#f3f7f7;--orange:#ad5822}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:15px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dd,dl{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3vw,37px);margin:5px 0 10px}h2{font-size:21px;margin:28px 0 12px}
+h2 span,.upper{font:600 12px/1.3 ui-monospace,monospace;color:var(--green);letter-spacing:.06em;margin-right:11px}
+.upper{color:#83e4ce}
+p{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57b31;outline-offset:3px}
+header{background:var(--navy);color:white}
+header>div,main,footer{width:min(1090px,100% - 68px);margin:auto}
+nav,.hero,.set,dl,.links,footer{display:flex;align-items:center;gap:18px}
+nav,.hero,footer{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #3e596a}
+nav a{color:#e4eff3;text-decoration:none;font-size:14px}
+nav b{font-size:18px}nav a:hover{text-decoration:underline}
+.hero{padding:32px 0 34px}.hero p{font-size:14px;color:#c4d6df}
+dl>div{padding-left:18px;border-left:1px solid #436171}
+dt{color:#c4d6df;font-size:12px}
+dd{font-size:25px;font-weight:590;line-height:1.45}
+.card,article{background:white;border:1px solid var(--edge);border-radius:14px;min-width:0;overflow:hidden}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:12px 15px;border-bottom:1px solid var(--edge)}
+th{color:#496372;font-size:12px;font-weight:560;background:#edf3f3}
+td:first-child,th:first-child{text-align:left;font-weight:560}
+tbody tr:last-child td{border-bottom:0}.summary td:nth-child(4){color:var(--green);font-weight:640;background:#edf8f5}
+.caption{color:var(--muted);font-size:13px;padding:14px 20px;background:#fbfdfd;border-top:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pad{padding:20px 22px}
+.set{gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+button{font:inherit;font-size:13px;border:1px solid var(--edge);background:white;border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.bar{display:grid;grid-template-columns:24px 1fr 62px;gap:12px;align-items:center;margin:15px 0;text-align:right}
+.track{background:#edf2f4;height:14px;border-radius:4px;overflow:hidden}.track i{height:100%;display:block;background:#628499;border-radius:4px}
+.B i{background:var(--green)}.D i{background:var(--orange)}
+.panel{margin-top:18px}
+.pad p{font-size:14px;margin:8px 0 0}
+.code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+article{padding:16px 18px;font-size:14px}
+article p{margin-top:7px;overflow-wrap:anywhere}
+article p:last-child{color:var(--orange);font-size:13px}
+footer{flex-wrap:wrap;margin-top:28px;padding:19px 0 30px;border-top:1px solid var(--edge);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}dl>div:first-child{border:none;padding-left:0}}
+@media(max-width:640px){header>div,main,footer{width:calc(100% - 30px)}.examples{grid-template-columns:1fr}.hero{padding:22px 0}h2{font-size:19px}.pad{padding:16px}.links{gap:10px}nav b{font-size:16px}nav a{font-size:13px}dd{font-size:21px}.caption{padding:12px 15px}}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.single{font-size:34px;font-weight:650;letter-spacing:-.03em;line-height:1.4;margin-top:6px}
+.single small{font-size:14px;font-weight:500;margin-left:8px}
+.compare .card:nth-child(2){background:#e7f4ee;color:var(--green)}
+.bar{grid-template-columns:68px 1fr 60px;text-align:left}.bar b{text-align:right}
+h3+div.bar{margin-top:22px}.diff{font-weight:650;color:var(--green)}
+summary{cursor:pointer;font-weight:650}
+details .scroll{margin-top:12px}
+@media(max-width:560px){nav{gap:6px}.links{gap:9px}.single{font-size:26px}.single small{font-size:12px;margin-left:4px}.compare{gap:10px}.compare .pad{padding:12px}.compare h3{font-size:14px}dl{gap:12px}dl>div{padding-left:12px}details{margin-top:12px}}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+.hero p{text-wrap:pretty}
+@media(max-width:640px){
+  .scroll th,.scroll td{padding:10px 9px}
+  .scroll td{font-size:13px}
+  .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .scroll:before{content:"左右滑动查看完整表格　↔";display:block;position:sticky;left:0;background:#f4f8f9;color:#455d6b;text-align:right;font-size:11px;padding:5px 10px}
+}
+</style></head>
+<body>
+<header><div>
+<nav><b>Mini-Hyperloom</b><div class="links"><a href="${up}../index.html">项目首页</a><a href="${up}rtx4090-scale/report.html#serviceCurve">五档工单</a></div></nav>
+<div class="hero"><div><div class="upper">QWEN2.5-7B-INSTRUCT　/　客户端并发搜索</div>
+<h1>把并发调低，<span style="white-space:nowrap">按时答对的会更多吗？</span></h1>
+<p>主机 $host　·　RTX 4090 48 GB　·　BF16　·　vLLM 自动选择编译与图策略</p></div>
+<dl><div><dt>独立服务</dt><dd>4 次</dd></div><div><dt>计时工单</dt><dd>3,584 条</dd></div><div><dt>目标</dt><dd>200 ms</dd></div></dl>
+</div></div></header>
+<main>
+<h2><span>01</span>主机 $host 的留出工单每秒按时答对数</h2>
+<div class="compare">
+<div class="card pad"><h3>原设置　并发 16</h3><div class="single">$a<small>条 / s</small></div></div>
+<div class="card pad"><h3>候选　并发 $pick</h3><div class="single">$b<small>条 / s</small></div></div>
+</div>
+<div class="card panel"><div class="scroll"><table><thead><tr><th>并发</th><th>请求 / s</th><th>按时答对 / s</th><th>整请求 P95 ms</th><th>答对 / 总数</th><th>超过 200 ms</th><th>按时答对</th></tr></thead><tbody>$summary</tbody></table></div>
+<div class="caption"><span class="diff">$state　每秒按时答对数变化 $diff</span>　$reasons。两轮速度和 P95 分别取平均，答对与超时数按两轮合计。原设置可能有接近零的有效吞吐，这里用绝对差。</div></div>
+<div class="card panel pad"><h3>相同题目，换一台机器从头搜索</h3>
+<div class="scroll"><table><thead><tr><th>独立运行</th><th>选中并发</th><th>按时答对 / s</th><th>每秒增加</th><th>P95 均值 ms</th><th>按时答对 / 1,024</th><th>复验</th></tr></thead><tbody>$across</tbody></table></div>
+<p>$common 各行只比较本机的并发 16 和本机选出的候选。两台复用同一题库，先测主机 2，再回到主机 1 复验。</p>
+<div class="links"><a href="$other_link">查看主机 $other_host 的全部批次 →</a><a href="$join_link">两台逐项对照 CSV</a></div></div>
+<h2><span>02</span>选参只看搜索集</h2>
+<div class="card"><div class="scroll"><table><thead><tr><th>客户端并发</th><th>最低准确率</th><th>最低按时答对 / s</th><th>最慢 P95 ms</th><th>决定</th></tr></thead><tbody>$search</tbody></table></div>
+<div class="caption">搜索 S1 依次测试 16、8、4，S2 反序，每小组 256 条。备选 8 和 4 优先选两轮都达到 98% 准确率者，再选两轮中较低的有效吞吐更高者。平局时依次选最慢 P95 更低、并发更低者。</div></div>
+<h2><span>03</span>换一批编号，颠倒顺序再测</h2>
+<div class="card"><div class="scroll"><table><thead><tr><th>轮次</th><th>按时答对变化 / s</th><th>总吞吐变化</th><th>新增错题</th><th>纠正</th><th>该对约束</th></tr></thead><tbody>$pairs</tbody></table></div>
+<div class="caption">H1 先基线后候选，H2 先候选后基线，分别使用独立服务。每组 512 张未参与选择的工单。候选须在搜索集的最差轮超过原设置，且两次留出对照都每秒多按时答对至少 5 条、P95 不高于 200 ms、正确率至少 98% 且下降不超过 1 个百分点。逐题新错单列。</div></div>
+<div class="card panel pad"><h3>如果放宽时间限制</h3><p>下方仅重算留出记录。其他时间预算不改变正式验收或重新选参。</p>
+<div id="budget" role="group" aria-label="延迟预算" class="set"></div><div id="bars" aria-live="polite"></div><p id="note"></p>
+<p id="heldCheck" aria-live="polite"></p></div>
+<details class="card pad panel" open><summary>10 个计时批次与顺序</summary><div class="scroll"><table><thead><tr><th>启动 · 次序</th><th>并发</th><th>请求 / s</th><th>按时答对 / s</th><th>P95 ms</th><th>答对 / 总数</th><th>超时</th><th>按时答对</th><th>总秒数</th></tr></thead><tbody>$visits</tbody></table></div></details>
+<div class="card panel pad"><h3>这里限制的是客户端在途请求数</h3>
+<p>每次收到回复才补下一个请求。所有实验保持服务端序列上限 256，固定 1 GiB KV，关闭前缀缓存。本实验来自第一台 7B 的延迟观察。两台均重建自己的基线，搜索集和留出集用不同的新编号，沿用同一批题型。</p>
+<p>搜索时并发 $pick 两轮中较高的 P95 为 $search_p95 ms。选参先看较低的每秒按时答对数。进入终验后才要求两轮 P95 都达标。两轮通过仍不足以证明长期稳定。</p>
+<p>每个小组先预热 32 条。计时包含请求发出到收到完整回答的时间。闭环实验降低并发也会改变压力，无法回答固定外部到达率下的最大容量，不能用于承诺线上响应时间。</p></div>
+</main>
+<footer><div class="links"><a href="measurements.csv">批次 CSV</a><a href="requests.csv">逐请求 CSV</a><a href="rounds.jsonl">原始记录</a></div><a href="${up}rtx4090-prefix/report.html">离线重排实验 →</a></footer>
+<script>
+const data=$curves, heldP95=$held_p95, chooser=document.getElementById("budget"), bars=document.getElementById("bars");
+const max=Math.max(1,...Object.values(data).flatMap(row=>Object.values(row)));
+for(const key of Object.keys(data)){
+ const el=document.createElement("button");el.type="button";el.textContent=key+" ms";
+ el.dataset.ms=key;el.onclick=()=>paint(key);chooser.appendChild(el);
+}
+function paint(key){
+ for(const el of chooser.children)el.setAttribute("aria-pressed",String(el.dataset.ms===key));
+ bars.replaceChildren();
+ for(const c of ["16","$pick"]){
+  const v=data[key][c],row=document.createElement("div"),track=document.createElement("div"), fill=document.createElement("i"), label=document.createElement("span"),n=document.createElement("b");
+  row.className="bar";track.className="track";
+  label.textContent="并发 "+c;n.textContent=v.toFixed(2);
+  fill.style.width=(100*v/max)+"%";
+  if(c!=="16")fill.style.background="var(--green)";
+  track.appendChild(fill);row.append(label,track,n);bars.appendChild(row);
+ }
+ const strict=["16","$pick"].map(c=>{
+   const misses=heldP95[c].flatMap((p,i)=>p>Number(key)?["H"+(i+1)]:[]);
+   return "并发 "+c+" 的 P95 "+(misses.length?misses.join("、")+" 超限":"两轮均达标");
+ });
+ document.querySelector("#note").textContent=key+" ms 内每秒答对的工单数。"+(key==="200"?"当前为预设目标。":"当前为敏感性分析。");
+ document.querySelector("#heldCheck").textContent=strict.join("，")+"。";
+}
+paint("200");
+</script></body></html>

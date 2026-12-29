@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mini-Hyperloom ｜ 单卡推理服务实验</title>
+<style>
+$theme
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand"><svg width="33" height="26" viewBox="0 0 33 26" aria-hidden="true"><path d="M1 21L10 5H16L7 21H1ZM12 21L21 5H27L18 21H12Z" fill="#74dfc9"/><path d="M23 21L29 10L32 15L29 21Z" fill="#fff"/></svg>Mini-Hyperloom</div><span>HTTP / $date</span></div>
+<div class="intro"><div><span class="kicker">vLLM　/　单卡推理实验</span><h1>$verdict</h1><p>$reason</p></div>
+<dl><div><dt>设备</dt><dd>$device　$memory GB</dd></div><div><dt>模型</dt><dd>Qwen2.5-0.5B-Instruct</dd></div><div><dt>同约束默认调度</dt><dd>$default</dd></div><div><dt>执行设置</dt><dd>BF16　Eager　KV 256 MiB</dd></div></dl></div>
+<div class="stats"><div><small>独立服务冷启</small><b>$trials</b><span>轮</span></div><div><small>计时请求完成数</small><b>$completed</b><span>/ $timed</span></div><div><small>整卡采样峰值</small><b>$peak</b><span>GiB</span></div><div><small>各轮墙钟时间合计</small><b>$wall</b><span>分钟</span></div></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="报告章节"><a href="#compare">复验结果</a><a href="#scope">参数影响</a><a href="#queue">请求时间线</a><a href="#selection">配置筛选</a><a href="#correctness">输出质量</a><a href="measurements.csv" download>下载 CSV ↓</a></nav>
+<section id="compare"><span class="ix">01　/　$mode</span><h2>同样的请求，换一组参数能快多少？</h2>
+<p>四轮均重新启动服务并预热。A 沿用 vLLM 自动选择的调度参数，B 显式指定 $challenger。下方展示两轮平均吞吐和逐轮实测值。</p>
+<div class="tabs" aria-label="切换请求负载">$tabs</div>
+$panels
+<p class="note">配对时按 B1 对 A1、B2 对 A2 分别计算吞吐变化，再取算术平均。主负载每对都要提速，均值要超过 $threshold%。其他负载每对最多下降 5%。</p>
+<details><summary>查看延迟限制与全部裁决原因</summary><p>每对、每种负载的首段等待 P95 最多增长 15%，后续 token 耗时 P95 最多增长 10%。请求须完整，逐题不能新增错误。诊断组即使达标，也不会覆盖已锁定的选择。</p><code>$vetoes</code></details>
+</section>
+<section id="scope"><span class="ix">02　/　双因素对照</span><h2>序列上限与每步 token 预算</h2>
+<p>固定并发 16、输入 128、输出 32 个 token。预算为 512 时，序列上限从 4 调到 16，吞吐变为原来的 <b>$factor_gain 倍</b>，服务端平均排队时间从 $queue_a ms 变为 $queue_b ms。这里的起点是手动限流配置。</p>
+$factor_table
+<p class="note">每格取正序首测和反序复测的均值。P95 先按轮次计算，再对两次结果取平均。反序数据只供分析。平均排队时间使用服务端等待时长直方图的增量。</p></section>
+<section id="queue"><span class="ix">03　/　首批请求</span><h2>等待发生在请求的哪个阶段？</h2>
+<p>展示两种配置首测的前 16 条请求。横轴从各轮客户端计时起点开始，使用相同刻度。橙色包含客户端、传输、排队和首段计算时间。</p>
+<div class="key"><span>提交至首段文本</span><span>首段至响应结束</span></div>
+<div class="timeline">$timeline</div>
+<p class="note">纵轴为请求编号，横轴单位为秒。悬停可查看单次等待与总时长。这里只展示首批请求，整轮统计覆盖全部 128 条。</p></section>
+<section id="selection"><span class="ix">04　/　选参记录</span><h2>哪些候选值得再测？</h2>
+<p>默认调度三次吞吐依次为 $baseline tok/s。按上游离群规则处理后，参考吞吐为 $reference tok/s。取 0.6% 与两倍样本相对标准差的较大值，得到本轮门槛 <b>$threshold%</b>。</p>
+$selected
+<p class="note">超过门槛才启动新进程复测。基线与选参轮累计 $search 分钟。每轮严格匹配题共 32 道。小样本波动门槛用于筛选，不能解释为统计显著性。</p></section>
+<section id="correctness"><span class="ix">05　/　输出质量</span><h2>取值正确，格式也符合约定吗？</h2>
+<p>编号题只允许回答数字，结构化题要求只含指定字符串字段的 JSON。数值分数检查回答是否仅含一个正确编号。两种口径都逐题比较，防止总分相同却丢掉原本答对的题。</p>
+$quality_scores
+$case
+<p class="note">全场共 $quality 次质量请求，包含重复题。选参和未见集合各 32 题，分别含 20 道编号题和 12 道结构化题。这是小范围回归测试，不能代表通用模型能力。</p>
+</section>
+<footer><a href="manifest.json">实验清单</a><a href="summary.json">完整裁决</a><a href="rounds.jsonl">逐请求记录</a><a href="measurements.csv">数据表</a>$engine_link$graph_link
+<p>$runtime</p><p>同机回环 HTTP，闭环并发。吞吐按实际输出 token 总数除以该轮客户端计时跨度计算。后续 token 时间按首末非空文本间隔除以（生成数 − 1）估算。指标受分块、客户端和测试负载影响。所有数据来自一次单卡实验。</p>
+<span class="mono">PROTOCOL　$expt</span></footer>
+</main>
+<script>
+$tabs_script
+</script>
+</body></html>

@@ -1,0 +1,449 @@
+{
+  "schema": "mh-quant-v1",
+  "study": "32-awq",
+  "rounds": [
+    {
+      "key": "32-awq",
+      "tag": "S1",
+      "batches": {
+        "serial": {
+          "n": 16,
+          "elapsed_us": 12631816,
+          "output_tokens": 512,
+          "peak_concurrency": 1,
+          "tps": 40.53257267205286,
+          "rps": 1.2666428960016518,
+          "p95_ms": 791.783,
+          "queue_ms": 0.016817604773677886,
+          "full": 496,
+          "ttft_ms": 66.993,
+          "tpot_ms": 23.403967741935485
+        },
+        "batch": {
+          "n": 64,
+          "elapsed_us": 9473693,
+          "output_tokens": 2048,
+          "peak_concurrency": 8,
+          "tps": 216.1775772130256,
+          "rps": 6.75554928790705,
+          "p95_ms": 1194.888,
+          "queue_ms": 0.022952113795327023,
+          "full": 248,
+          "ttft_ms": 450.193,
+          "tpot_ms": 34.72125806451613
+        },
+        "route": {
+          "n": 128,
+          "elapsed_us": 7869726,
+          "output_tokens": 896,
+          "peak_concurrency": 8,
+          "tps": 113.85402744644477,
+          "rps": 16.264861063777825,
+          "p95_ms": 509.367,
+          "queue_ms": 0.3623196917033056,
+          "full": 112,
+          "n_right": 128,
+          "wrong": [],
+          "late": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "on_time": 80,
+          "accuracy": 1.0,
+          "goodput": 10.16553816486114,
+          "groups": {
+            "en-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 17
+            },
+            "zh-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 20
+            },
+            "en-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 26
+            },
+            "zh-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 17
+            }
+          }
+        },
+        "stock": {
+          "n": 64,
+          "elapsed_us": 3034735,
+          "output_tokens": 448,
+          "peak_concurrency": 8,
+          "tps": 147.62409238368423,
+          "rps": 21.089156054812033,
+          "p95_ms": 384.45,
+          "queue_ms": 0.03120672408840619,
+          "full": 56,
+          "n_right": 34,
+          "wrong": [
+            3,
+            5,
+            6,
+            7,
+            12,
+            15,
+            16,
+            18,
+            20,
+            22,
+            23,
+            24,
+            27,
+            28,
+            32,
+            34,
+            35,
+            36,
+            37,
+            40,
+            41,
+            46,
+            47,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            62
+          ],
+          "late": [],
+          "on_time": 34,
+          "accuracy": 0.53125,
+          "goodput": 11.203614154118894,
+          "groups": {
+            "en-return": {
+              "n": 16,
+              "right": 3,
+              "timely_right": 3
+            },
+            "zh-ship": {
+              "n": 16,
+              "right": 14,
+              "timely_right": 14
+            },
+            "en-ship": {
+              "n": 16,
+              "right": 8,
+              "timely_right": 8
+            },
+            "zh-return": {
+              "n": 16,
+              "right": 9,
+              "timely_right": 9
+            }
+          }
+        }
+      },
+      "sha256": "6bf5d4a729ba6460dedc29493d2db7a400d0a1e7f547bad3b0abdd69ce139146",
+      "peak_mib": 22233.125,
+      "wall_s": 93.513,
+      "ready_s": 51.105,
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 192,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 536870912,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 128,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": true
+        }
+      },
+      "post_mib": 1
+    },
+    {
+      "key": "32-awq",
+      "tag": "S2",
+      "batches": {
+        "stock": {
+          "n": 64,
+          "elapsed_us": 3089447,
+          "output_tokens": 448,
+          "peak_concurrency": 8,
+          "tps": 145.00977035696033,
+          "rps": 20.71568147956576,
+          "p95_ms": 390.446,
+          "queue_ms": 0.016890655388124287,
+          "full": 55,
+          "n_right": 34,
+          "wrong": [
+            3,
+            5,
+            6,
+            7,
+            12,
+            15,
+            16,
+            18,
+            20,
+            22,
+            23,
+            24,
+            27,
+            28,
+            32,
+            34,
+            35,
+            36,
+            37,
+            40,
+            41,
+            46,
+            47,
+            52,
+            53,
+            55,
+            56,
+            58,
+            59,
+            62
+          ],
+          "late": [],
+          "on_time": 34,
+          "accuracy": 0.53125,
+          "goodput": 11.00520578601931,
+          "groups": {
+            "en-return": {
+              "n": 16,
+              "right": 3,
+              "timely_right": 3
+            },
+            "zh-ship": {
+              "n": 16,
+              "right": 14,
+              "timely_right": 14
+            },
+            "en-ship": {
+              "n": 16,
+              "right": 8,
+              "timely_right": 8
+            },
+            "zh-return": {
+              "n": 16,
+              "right": 9,
+              "timely_right": 9
+            }
+          }
+        },
+        "route": {
+          "n": 128,
+          "elapsed_us": 7601722,
+          "output_tokens": 896,
+          "peak_concurrency": 8,
+          "tps": 117.86803042784253,
+          "rps": 16.83829006112036,
+          "p95_ms": 486.631,
+          "queue_ms": 0.0316230198222911,
+          "full": 112,
+          "n_right": 128,
+          "wrong": [],
+          "late": [],
+          "on_time": 128,
+          "accuracy": 1.0,
+          "goodput": 16.83829006112036,
+          "groups": {
+            "en-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 32
+            },
+            "zh-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 32
+            },
+            "en-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 32
+            },
+            "zh-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 32
+            }
+          }
+        },
+        "batch": {
+          "n": 64,
+          "elapsed_us": 9478847,
+          "output_tokens": 2048,
+          "peak_concurrency": 8,
+          "tps": 216.0600334618757,
+          "rps": 6.751876045683615,
+          "p95_ms": 1194.084,
+          "queue_ms": 0.022589734726352617,
+          "full": 248,
+          "ttft_ms": 449.363,
+          "tpot_ms": 34.69261290322581
+        },
+        "serial": {
+          "n": 16,
+          "elapsed_us": 12635090,
+          "output_tokens": 512,
+          "peak_concurrency": 1,
+          "tps": 40.522069886324516,
+          "rps": 1.2663146839476411,
+          "p95_ms": 790.741,
+          "queue_ms": 0.013670462067238986,
+          "full": 496,
+          "ttft_ms": 65.497,
+          "tpot_ms": 23.416032258064515
+        }
+      },
+      "sha256": "11de02c5b38cd7e5509e629a11748039c05d8cda194d326aefbd57669fbf9550",
+      "peak_mib": 22233.125,
+      "wall_s": 86.305,
+      "ready_s": 44.081,
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 192,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 536870912,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 128,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": true
+        }
+      },
+      "post_mib": 1
+    }
+  ],
+  "peak_mib": 22233.125,
+  "completed": 544,
+  "warmup": 68,
+  "output_tokens": 7808
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom · 单卡调优报告</title>
+<style>
+*{box-sizing:border-box}
+body{color:#122f38;background:#f3f5f5;margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94vw);margin:auto;padding:24px 0 36px}
+header,.work,.stats,.bars,.title{display:flex;align-items:center;gap:16px;justify-content:space-between}
+header{color:#3e5861;font-size:13px;margin:0 2px 17px}
+header b{color:#152f38;font-size:18px;letter-spacing:-.3px}
+header b:before{content:"";display:inline-block;background:repeating-linear-gradient(90deg,#117e71 0 4px,transparent 4px 7px);width:26px;height:17px;vertical-align:-2px;margin-right:9px;transform:skew(-14deg)}
+section,details{border:1px solid #d7e0e0;background:white;border-radius:14px;margin-bottom:16px;padding:22px 28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;letter-spacing:-.6px;line-height:1.4}
+h2{font-size:20px}
+h3{font-size:14px;margin-bottom:14px}
+p,small,footer{font-size:13px;color:#526a72}
+small{font-weight:400}
+.overview{background:#112f37;color:#fff;border-color:#112f37}
+.overview p,.overview small{color:#bdd3d7}
+.overview h1+p{margin:5px 0 0}
+.status{border:1px solid #406269;padding:8px 16px;border-radius:10px;text-align:right;white-space:nowrap;font-size:13px}
+.status b,.gain{font:bold 27px/1.25 ui-monospace,monospace;display:block}
+.ok{color:#96efd6}
+.warn{color:#ffd596}
+.stats{border-top:1px solid #36535b;margin-top:20px;padding-top:16px}
+.stats div{flex:1}
+.stats b{display:block;font-size:22px;font-weight:600}
+p a{color:#085e6a}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;color:#45616b;padding:6px 14px;font-size:14px;border-radius:8px}
+#main:checked~.title label[for=main],#other:checked~.title label[for=other]{background:#113941;color:white}
+input:focus-visible#main~.title label[for=main],input:focus-visible#other~.title label[for=other]{outline:3px solid #e39236}
+#main:checked~.other,#other:checked~.main{display:none}
+.work{margin:18px 0}
+.gain{text-align:right;color:#007665}
+.gain small{display:block;font-family:sans-serif}
+article{flex:1;min-width:0;border:1px solid #dae4e5;border-radius:10px;padding:16px 14px}
+.bar{display:grid;grid-template-columns:14px 1fr 74px;font-size:14px;gap:8px;align-items:center;margin-top:8px}
+.bar strong{text-align:right}
+.bar span{display:block;height:10px;background:currentColor;border-radius:2px}
+.bar i{background:#eef3f3}
+.A{color:#60728d}
+.B{color:#007666}
+.note{margin-top:14px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap;text-align:left;margin-top:12px}
+td,th{padding:10px 14px 10px 0;border-top:1px solid #e3eaea}
+td:last-child{padding-right:0}
+th{color:#50656d;font-size:13px;font-weight:500}
+td:nth-child(2){font-family:ui-monospace,monospace;font-weight:600}
+summary{font-weight:600;cursor:pointer}
+footer{margin:10px 4px}
+@media(max-width:800px){.bars,.title{align-items:stretch;flex-direction:column;gap:10px}section,details{padding:16px}header{font-size:12px;flex-wrap:wrap;gap:4px}main{padding-top:14px}h1{font-size:clamp(18px,5.15vw,23px);text-wrap:balance}.stats{display:grid;grid-template-columns:1fr 1fr}.stats b{font-size:19px}.status{text-align:left}.work{flex-wrap:wrap;gap:6px}.gain{text-align:left}.gain small{display:inline;margin-left:6px}article{padding:12px}.title label{padding:5px 12px}h3{margin-bottom:4px}.note{overflow-wrap:anywhere}}
+@media print{.main,.other{display:block!important}label,details{display:none}section{break-inside:avoid}.overview,.overview p,.overview small,.status{background:white;color:#132f38}}
+</style>
+<main>
+<header><b>Mini-Hyperloom</b><span>$date　 /　$gpu　 /　vLLM $version</span></header>
+<section class="overview">
+<div class="title"><div><h1>Qwen2.5-0.5B-Instruct <span style="white-space:nowrap">单卡调优</span></h1>
+<p>引擎内推理　·　BF16　·　Eager　·　KV 缓存 256 MiB　·　关闭前缀复用</p></div>
+<div class="status $verdict_class">$status<b>$config</b></div></div>
+<div class="stats">
+<div><small>独立引擎进程</small><b>$count 轮</b></div><div><small>有效计时请求</small><b>$completed</b></div>
+<div><small>编号严格匹配范围</small><b>$quality/20</b></div><div><small>整卡采样峰值</small><b>$peak GiB</b></div>
+</div></section>
+<section>
+<input id="main" name="load" type="radio" checked><input id="other" name="load" type="radio">
+<div class="title"><h2>独立复验</h2><div><label for="main">主负载</label><label for="other">留出负载</label></div></div>
+<div class="main">$tune</div><div class="other">$holdout</div>
+<p class="note"><b class="A">A　$root 保守基线</b>　　 <b class="B">B　$locked 锁定配置</b>　 ·　增幅按两组 B/A 的算术平均计算。首个 token 等待包含排队时间。</p>
+<p class="note">终验结果　$veto</p>
+</section>
+<section><h2>选参记录</h2>
+<p>配置依次写出 max_num_seqs 和 max_num_batched_tokens。三轮基线确定噪声门槛 $noise%，首个 token 等待 P95 上限 $limit ms。</p>
+<div class="scroll"><table><thead><tr><th>顺序</th><th>配置</th><th>较保守基线</th><th>上游建议</th><th>本地验收</th><th>判断依据</th></tr></thead><tbody>$trials</tbody></table></div>
+$evidence
+</section>
+<details><summary>展开逐轮测量与复测数据</summary>
+<div class="scroll"><table><thead><tr><th>轮次</th><th>配置</th><th>负载</th><th>tok/s</th><th>TTFT P95 · ms</th><th>TPOT P95 · ms</th><th>有效请求</th><th>编号匹配</th></tr></thead><tbody>$rows</tbody></table></div>
+</details>
+<footer>实验边界　固定长度合成 token 流量，计时不含分词、HTTP 和冷启动。编号提取仅作质量冒烟。结果限于所测配置与负载，不能推断相对 vLLM 默认值或线上服务的提升。</footer>
+</main></html>

@@ -1,0 +1,81 @@
+{
+  "counts": {
+    "bias/F16": 240,
+    "lm_head.weight/F16": 1,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 560,
+    "qzeros/I32": 560,
+    "scales/F16": 560,
+    "weight/F16": 161
+  },
+  "headers": {
+    "model-00001-of-00011.safetensors": {
+      "bytes": 10600,
+      "count": 94,
+      "sha256": "9e93c0700d3f1669edb646bd1abb91fc0254d373f52fe3e519ab8d317dddf41e"
+    },
+    "model-00002-of-00011.safetensors": {
+      "bytes": 24208,
+      "count": 214,
+      "sha256": "d53a50b51a4da34bcbc93eb959a7bb6689dd4a77f05414ce1ab35fb31b47ff63"
+    },
+    "model-00003-of-00011.safetensors": {
+      "bytes": 26336,
+      "count": 231,
+      "sha256": "c374d6607c9f6cb8c2b7dbdb7ab71a3374ee066dfee640ba1775851b55a72999"
+    },
+    "model-00004-of-00011.safetensors": {
+      "bytes": 26336,
+      "count": 231,
+      "sha256": "da27db1f6266f40ffec686885cd7dfb9c159587df761f72258146489af9a0d22"
+    },
+    "model-00005-of-00011.safetensors": {
+      "bytes": 24384,
+      "count": 214,
+      "sha256": "2093ec68dfb0329685141f786a4bcbfe64d5aa01abe4b7999c9f1a81d00bbc54"
+    },
+    "model-00006-of-00011.safetensors": {
+      "bytes": 26336,
+      "count": 231,
+      "sha256": "c0f8f96a58f6ce9ee998a8514eb28707f4bbd7976f8ceb84e02919b024239444"
+    },
+    "model-00007-of-00011.safetensors": {
+      "bytes": 26336,
+      "count": 231,
+      "sha256": "5e1fb0bf09f562879b1c59cfb09483db0389f77db06d04e28a13034beaeb8a1a"
+    },
+    "model-00008-of-00011.safetensors": {
+      "bytes": 24384,
+      "count": 214,
+      "sha256": "99776b27e206f05b66dbe9ee91966d820b00337c927224e0fea3d3e8b574cd02"
+    },
+    "model-00009-of-00011.safetensors": {
+      "bytes": 26336,
+      "count": 231,
+      "sha256": "849a720105464d9dcf08b0fc11320b208d336dc67b676ff13728d43ed946cf32"
+    },
+    "model-00010-of-00011.safetensors": {
+      "bytes": 21744,
+      "count": 191,
+      "sha256": "42f1bffe22ea7dafe3ce29a6c98b47f1eb39e7926c3bed2e53021fd60ccebc28"
+    },
+    "model-00011-of-00011.safetensors": {
+      "bytes": 128,
+      "count": 1,
+      "sha256": "ee7a43ea84263222f2efa07024507153cdd93958c23015c590a2d3ef651d4f24"
+    }
+  },
+  "key": "72-awq",
+  "revision": "698703eae6604af048a3d2f509995dc302088217",
+  "sizes": {
+    "bias/F16": 1638400,
+    "lm_head.weight/F16": 2491416576,
+    "model.embed_tokens.weight/F16": 2491416576,
+    "projection.qweight/I32": 35232153600,
+    "qzeros/I32": 275251200,
+    "scales/F16": 1101004800,
+    "weight/F16": 2637824
+  },
+  "tie_embeddings": false,
+  "vocab_size": 152064
+}

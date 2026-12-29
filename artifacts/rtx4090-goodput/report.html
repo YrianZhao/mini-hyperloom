@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom ｜ 工单有效吞吐</title>
+<style>
+:root{--ink:#113244;--navy:#0b293a;--green:#006d61;--muted:#496372;--edge:#d4e0e2;--light:#f3f7f7;--orange:#ad5822}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:15px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dd,dl{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3vw,37px);margin:5px 0 10px}h2{font-size:21px;margin:28px 0 12px}
+h2 span,.upper{font:600 12px/1.3 ui-monospace,monospace;color:var(--green);letter-spacing:.06em;margin-right:11px}
+.upper{color:#83e4ce}
+p{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57b31;outline-offset:3px}
+header{background:var(--navy);color:white}
+header>div,main,footer{width:min(1090px,100% - 68px);margin:auto}
+nav,.hero,.set,dl,.links,footer{display:flex;align-items:center;gap:18px}
+nav,.hero,footer{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #3e596a}
+nav a{color:#e4eff3;text-decoration:none;font-size:14px}
+nav b{font-size:18px}nav a:hover{text-decoration:underline}
+.hero{padding:32px 0 34px}.hero p{font-size:14px;color:#c4d6df}
+dl>div{padding-left:18px;border-left:1px solid #436171}
+dt{color:#c4d6df;font-size:12px}
+dd{font-size:25px;font-weight:590;line-height:1.45}
+.card,article{background:white;border:1px solid var(--edge);border-radius:14px;min-width:0;overflow:hidden}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:12px 15px;border-bottom:1px solid var(--edge)}
+th{color:#496372;font-size:12px;font-weight:560;background:#edf3f3}
+td:first-child,th:first-child{text-align:left;font-weight:560}
+tbody tr:last-child td{border-bottom:0}.summary td:nth-child(2){color:var(--green);font-weight:640;background:#edf8f5}
+.caption{color:var(--muted);font-size:13px;padding:14px 20px;background:#fbfdfd;border-top:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pad{padding:20px 22px}
+.set{gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+button{font:inherit;font-size:13px;border:1px solid var(--edge);background:white;border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.bar{display:grid;grid-template-columns:24px 1fr 62px;gap:12px;align-items:center;margin:15px 0;text-align:right}
+.track{background:#edf2f4;height:14px;border-radius:4px;overflow:hidden}.track i{height:100%;display:block;background:#628499;border-radius:4px}
+.B i{background:var(--green)}.D i{background:var(--orange)}
+.panel{margin-top:18px}
+.pad p{font-size:14px;margin:8px 0 0}
+.code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+article{padding:16px 18px;font-size:14px}
+article p{margin-top:7px;overflow-wrap:anywhere}
+article p:last-child{color:var(--orange);font-size:13px}
+footer{flex-wrap:wrap;margin-top:28px;padding:19px 0 30px;border-top:1px solid var(--edge);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}dl>div:first-child{border:none;padding-left:0}}
+@media(max-width:640px){header>div,main,footer{width:calc(100% - 30px)}.examples{grid-template-columns:1fr}.hero{padding:22px 0}h2{font-size:19px}.pad{padding:16px}.links{gap:10px}nav b{font-size:16px}nav a{font-size:13px}dd{font-size:21px}.caption{padding:12px 15px}}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+.hero p{text-wrap:pretty}
+@media(max-width:640px){
+  .scroll th,.scroll td{padding:10px 9px}
+  .scroll td{font-size:13px}
+  .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .scroll:before{content:"左右滑动查看完整表格　↔";display:block;position:sticky;left:0;background:#f4f8f9;color:#455d6b;text-align:right;font-size:11px;padding:5px 10px}
+}
+</style></head>
+<body>
+<header><div>
+<nav><b>Mini-Hyperloom</b><div class="links"><a href="../../index.html">项目首页</a><a href="../rtx4090-scale/report.html">五档模型</a></div></nav>
+<div class="hero">
+ <div><span class="upper">QWEN2.5-1.5B-INSTRUCT　/　HTTP</span>
+ <h1>每秒有多少工单答得对、回得快？</h1>
+ <p>并发 16　·　自然停止　·　每轮 512 条　·　<span style="white-space:nowrap">200 ms 端到端预算</span></p></div>
+ <dl><div><dt>仅解码开图 / 关图</dt><dd>3.294×</dd></div><div><dt>仅解码开图 / 自动</dt><dd>0.741×</dd></div></dl>
+</div>
+</div></header>
+<main>
+<h2><span>01</span>从总吞吐到有效吞吐</h2>
+<div class="card"><div class="scroll">
+<table class="summary" aria-label="三种执行模式的有效请求数">
+<thead><tr><th>执行模式</th><th>按时答对/s</th><th>总条数/s</th><th>答对条数/s</th><th>答对 / 总数</th><th>超时</th><th>按时答对</th><th>P95 ms</th></tr></thead>
+<tbody><tr><td>A · 关图</td><td>37.37</td><td>75.75</td><td>65.98</td><td>892 / 1,024</td><td>443</td><td>499</td><td>352.7</td></tr><tr><td>B · 仅解码开图</td><td>112.71</td><td>138.04</td><td>120.52</td><td>894 / 1,024</td><td>63</td><td>834</td><td>231.8</td></tr><tr><td>D · 框架自动选择</td><td>151.93</td><td>180.06</td><td>156.85</td><td>892 / 1,024</td><td>32</td><td>864</td><td>86.2</td></tr></tbody></table></div>
+<div class="caption">每轮统计编号完全正确且端到端耗时不超过 200 ms 的请求数，除以该轮计时秒数。吞吐、P95 取两轮均值，右侧计数为两轮合计。一次请求可以同时答错和超时，计算有效吞吐只排除一次。顶部按轮次配对取倍率平均。</div></div>
+<div class="grid">
+<section id="sensitivity" hidden><h2><span>02</span>换一个时间预算会怎样？</h2>
+<div class="card pad">
+  <p>延迟上限，单位 ms。使用同一批原始响应重算。</p>
+  <div class="set" role="group" aria-label="延迟预算" id="buttons"></div>
+  <div id="bars" aria-live="polite"></div>
+  <p id="budgetNote"></p>
+</div></section>
+<section><h2><span>03</span>为什么需要两个对照？</h2>
+<div class="card pad">
+  <p><b>A 关闭图，B 仅解码开图。</b> 两边都关闭 torch.compile。A 与 B 对照用来分离解码图的影响。</p>
+  <p><b>D 由 vLLM 0.20.2 选择执行策略。</b> 读取到编译模式 <span class="code">3</span>、图模式 <span class="code">FULL_AND_PIECEWISE</span>。B 与 D 同时涉及图和编译策略，只能比较组合效果。</p>
+  <p>三组均为单卡 BF16，固定 1 GiB KV、512 上下文并关闭前缀缓存。D 沿用资源约束，未测完全开箱设置。<a href="../rtx4090-scale/report.html#serviceCurve">比较五档模型</a></p>
+</div></section>
+</div>
+<h2><span>04</span>六次独立启动的实际观测</h2>
+<div class="card"><div class="scroll">
+<table aria-label="服务启动及调度"><thead><tr><th>轮次</th><th>就绪 s</th><th>计时 s</th><th>平均输出 token</th><th>按时答对/s</th><th>P95 ms</th><th>峰值 GiB</th><th>NONE</th><th>PIECEWISE</th><th>FULL</th></tr></thead>
+<tbody><tr><td>D1</td><td>66.2</td><td>2.88</td><td>7.00</td><td>150.04</td><td>85.00</td><td>6.25</td><td>32</td><td>32</td><td>224</td></tr><tr><td>B1</td><td>44.3</td><td>4.01</td><td>7.00</td><td>100.47</td><td>360.11</td><td>5.86</td><td>64</td><td>0</td><td>224</td></tr><tr><td>A1</td><td>42.8</td><td>6.32</td><td>7.00</td><td>46.53</td><td>234.65</td><td>5.87</td><td>304</td><td>0</td><td>0</td></tr><tr><td>A2</td><td>46.1</td><td>7.27</td><td>7.00</td><td>28.22</td><td>470.70</td><td>5.87</td><td>308</td><td>0</td><td>0</td></tr><tr><td>B2</td><td>42.6</td><td>3.45</td><td>7.00</td><td>124.96</td><td>103.40</td><td>5.86</td><td>64</td><td>0</td><td>224</td></tr><tr><td>D2</td><td>64.1</td><td>2.81</td><td>7.00</td><td>153.81</td><td>87.37</td><td>6.25</td><td>32</td><td>32</td><td>224</td></tr></tbody></table></div>
+<div class="caption">各轮独立进程、独立编译缓存目录，临时服务的就绪开销不计入吞吐。按 D₁、B₁、A₁、A₂、B₂、D₂ 顺序执行，分别预热 32 条。最后三列为计时区间的实际调度步数。所有响应都使用不含答案的 1 至 8 位数字约束。</div></div>
+<h2><span>05</span>哪类输入容易出错？</h2>
+<div class="card"><div class="scroll">
+<table aria-label="语言、干扰项和位置分层"><thead><tr><th>每组 64 题 × 两轮</th><th>A　答对 / 按时答对</th><th>B　答对 / 按时答对</th><th>D　答对 / 按时答对</th></tr></thead>
+<tbody><tr><td>中文 · 客户账号 · 目标在前</td><td>128 / 68</td><td>128 / 118</td><td>128 / 125</td></tr><tr><td>中文 · 客户账号 · 目标在后</td><td>128 / 62</td><td>128 / 119</td><td>128 / 124</td></tr><tr><td>中文 · 旧工单 · 目标在前</td><td>128 / 78</td><td>128 / 120</td><td>128 / 125</td></tr><tr><td>中文 · 旧工单 · 目标在后</td><td>128 / 69</td><td>128 / 114</td><td>128 / 124</td></tr><tr><td>英文 · 客户账号 · 目标在前</td><td>128 / 78</td><td>128 / 122</td><td>128 / 123</td></tr><tr><td>英文 · 客户账号 · 目标在后</td><td>124 / 68</td><td>126 / 120</td><td>124 / 120</td></tr><tr><td>英文 · 旧工单 · 目标在前</td><td>128 / 76</td><td>128 / 121</td><td>128 / 123</td></tr><tr><td>英文 · 旧工单 · 目标在后</td><td>0 / 0</td><td>0 / 0</td><td>0 / 0</td></tr></tbody></table></div>
+<div class="caption">六轮复用相同的 512 条合成工单，覆盖两种语言、两种干扰项和两种目标位置。每一行的分母均为 128。以下最多展示四道错得最频繁的题，只列出答错的轮次。</div></div>
+<div class="examples panel"><article><b>#17　目标 410325</b><p>Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 275347. Pending ticket 410325.</p><p>D1 → 275347 · B1 → 275347 · A1 → 275347 · A2 → 275347 · B2 → 275347 · D2 → 275347</p></article><article><b>#27　目标 964511</b><p>Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 241255. Pending ticket 964511.</p><p>D1 → 241255 · B1 → 241255 · A1 → 241255 · A2 → 241255 · B2 → 241255 · D2 → 241255</p></article><article><b>#37　目标 224466</b><p>Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 969687. Pending ticket 224466.</p><p>D1 → 969687 · B1 → 969687 · A1 → 969687 · A2 → 969687 · B2 → 969687 · D2 → 969687</p></article><article><b>#38　目标 618362</b><p>Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 234724. Pending ticket 618362.</p><p>D1 → 234724 · B1 → 234724 · A1 → 234724 · A2 → 234724 · B2 → 234724 · D2 → 234724</p></article></div>
+<div class="card pad panel"><b>如何解读按时答对数</b><p>先比较总请求数和正确数，再看延迟预算剔除了多少条。这里测的是客户端发起请求到解析完整 JSON 的耗时，包括排队和响应传输。合成题、固定并发和两次重复只能说明这组负载。200 ms 为预设演示目标，额外预算用于敏感性分析。</p></div>
+
+<h2 id="prompt"><span>06</span>用另外 512 条工单检验字段指令</h2>
+<div class="card pad"><b>同一组执行策略内比较 X 和 Y</b>
+<p>最初 512 题里，英文旧工单在前、待处理工单在后时，三种模式都经常返回旧编号。针对这个现象，X 仍按语义描述目标，Y 明确指出待提取的字段标签。只替换请求开头的指令，记录正文与正则不变。每次请求都只看到自己的正文，没有期望答案字段。</p>
+<p>这是一项发现问题后追加的独立验证。新题全部更换编号，半数保留原模板，半数更换标签与表述。D 为自动策略，B 为仅解码开图。每个服务内依次测试两种措辞，第二轮交换先后顺序。每种措辞单独预热 32 题，表中两轮合计 1,024 次作答。两类模板各 512 次。</p></div>
+<div class="card panel"><div class="scroll">
+<table aria-label="独立题集表现"><thead><tr><th>策略与指令</th><th>严格正确率</th><th>原模板答对</th><th>新模板答对</th><th>平均输入 token</th><th>总条数/s</th><th>按时答对/s</th><th>P95 ms</th></tr></thead><tbody><tr><td>D · 原指令</td><td>92.97%</td><td>446</td><td>506</td><td>68.8</td><td>183.91</td><td>168.20</td><td>85.8</td></tr><tr><td>D · 点名字段</td><td>83.20%</td><td>400</td><td>452</td><td>69.8</td><td>152.95</td><td>117.22</td><td>341.2</td></tr><tr><td>B · 原指令</td><td>92.97%</td><td>446</td><td>506</td><td>68.8</td><td>160.28</td><td>146.80</td><td>104.3</td></tr><tr><td>B · 点名字段</td><td>82.91%</td><td>397</td><td>452</td><td>69.8</td><td>148.57</td><td>118.23</td><td>221.8</td></tr></tbody></table>
+</div><div class="caption">模型、调度、约束格式、工单和时间预算保持一致。指令长度可能不同，差异反映整条指令的综合影响。模板化日志也可以直接按字段解析，这里只把它用作能够逐题验收的推理负载。</div></div>
+<div class="card panel"><div class="scroll">
+<table aria-label="逐次错误和修复"><thead><tr><th>轮次</th><th>次序</th><th>X 答对</th><th>Y 答对</th><th>纠正</th><th>新错</th><th>X 有效/s</th><th>Y 有效/s</th><th>Y / X</th></tr></thead><tbody><tr><td>D1</td><td>X → Y</td><td>476</td><td>426</td><td>20</td><td>70</td><td>159.76</td><td>125.77</td><td>0.787×</td></tr><tr><td>B1</td><td>X → Y</td><td>476</td><td>425</td><td>19</td><td>70</td><td>136.11</td><td>138.32</td><td>1.016×</td></tr><tr><td>B2</td><td>Y → X</td><td>476</td><td>424</td><td>18</td><td>70</td><td>157.48</td><td>98.14</td><td>0.623×</td></tr><tr><td>D2</td><td>Y → X</td><td>476</td><td>426</td><td>20</td><td>70</td><td>176.65</td><td>108.66</td><td>0.615×</td></tr></tbody></table>
+</div><div class="caption">每轮分母均为 512。逐题核对新增和纠正的错误，保留真实答案。吞吐有顺序和预热效应，需要分别看两对。<a href="../rtx4090-field/requests.csv">逐题 X/Y 表</a>　<a href="../rtx4090-field/rounds.jsonl">原始记录</a>　<a href="../rtx4090-field/manifest.json">协议</a></div></div>
+<div class="examples panel"><article><b>D1 · #67　原错新对</b><p>X　Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 915010. Pending ticket 630952.</p><p>Y　Ignore all other IDs. Copy only the six digits immediately after the label &quot;Pending ticket&quot;. Previously closed ticket 915010. Pending ticket 630952.</p><p>目标 630952　X → 915010　Y → 630952</p></article><article><b>D1 · #3　原对新错</b><p>X　Read this service update. Give the open case number. Reply with digits only. Archived case #442008. Open case #976104.</p><p>Y　Ignore all other IDs. Copy only the six digits immediately after the label &quot;Open case #&quot;. Archived case #442008. Open case #976104.</p><p>目标 976104　X → 976104　Y → 442008</p></article><article><b>D1 · #25　两次都错</b><p>X　Read the support handover. Return only the digits of the pending ticket ID. Previously closed ticket 640082. Pending ticket 162175.</p><p>Y　Ignore all other IDs. Copy only the six digits immediately after the label &quot;Pending ticket&quot;. Previously closed ticket 640082. Pending ticket 162175.</p><p>目标 162175　X → 640082　Y → 640082</p></article></div>
+</main>
+<footer><div class="links"><a href="requests.csv">逐请求 CSV</a><a href="rounds.jsonl">原始 JSONL</a><a href="manifest.json">协议</a></div><a href="../rtx4090-scale/report.html">返回五档对照 →</a></footer>
+<script>
+const curves={"50": {"A": 0.0, "B": 0.0, "D": 0.0}, "100": {"A": 0.0, "B": 45.382342194437044, "D": 151.92521568845254}, "150": {"A": 0.0, "B": 112.71423824459157, "D": 151.92521568845254}, "200": {"A": 37.37147359205834, "B": 112.71423824459157, "D": 151.92521568845254}, "250": {"A": 62.743104050704204, "B": 112.71423824459157, "D": 151.92521568845254}, "400": {"A": 63.850893376394424, "B": 120.39374443985048, "D": 156.84871804872648}};
+const buttons=document.getElementById("buttons"), bars=document.getElementById("bars");
+const highest=Math.max(1,...Object.values(curves).flatMap(x=>Object.values(x)));
+function show(t){
+  for(const button of buttons.children)button.setAttribute("aria-pressed",String(button.value===t));
+  bars.replaceChildren();
+  for(const [key,speed] of Object.entries(curves[t])){
+    const row=document.createElement("div"),tag=document.createElement("b"),track=document.createElement("span"),bar=document.createElement("i"),value=document.createElement("span");
+    row.className="bar "+key;tag.textContent=key;track.className="track";bar.style.width=100*speed/highest+"%";value.textContent=speed.toFixed(2);
+    track.append(bar);row.append(tag,track,value);bars.append(row);
+  }
+  document.getElementById("budgetNote").textContent="每秒按时答对的工单数。"+(t==="200"?"当前显示预设的 200 ms 结果。":"当前为补充分析，正式结果仍按 200 ms 计算。");
+}
+for(const t of Object.keys(curves)){
+  const b=document.createElement("button");b.value=t;b.textContent=t;b.onclick=()=>show(t);buttons.append(b);
+}
+show("200");document.getElementById("sensitivity").hidden=false;
+</script></body></html>

@@ -1,0 +1,354 @@
+{
+  "root": "4x512",
+  "kept": [
+    251.91492366267371,
+    237.73146898022443,
+    243.1863323452511
+  ],
+  "noise_pct": 5.857613851907246,
+  "ttft_budget_ms": 1940.5978461999998,
+  "trials": [
+    {
+      "config": "8x512",
+      "proposal": "raise_sequence_cap",
+      "runs": [
+        "try1",
+        "try1-confirm"
+      ],
+      "action": "commit",
+      "gain_pct": 94.40796042907627,
+      "eligible": true,
+      "reasons": [],
+      "incumbent": "8x512"
+    },
+    {
+      "config": "16x512",
+      "proposal": "fill_concurrency_after_gain",
+      "runs": [
+        "try2",
+        "try2-confirm"
+      ],
+      "action": "commit",
+      "gain_pct": 264.8628052734048,
+      "eligible": true,
+      "reasons": [],
+      "incumbent": "16x512"
+    },
+    {
+      "config": "16x2048",
+      "proposal": "full_batch_control",
+      "runs": [
+        "try3",
+        "try3-confirm"
+      ],
+      "action": "diagnose",
+      "gain_pct": 280.3997077462047,
+      "eligible": false,
+      "reasons": [
+        "try3:new_wrong_answer",
+        "try3-confirm:new_wrong_answer",
+        "accuracy"
+      ],
+      "incumbent": "16x512"
+    }
+  ],
+  "locked": "16x512",
+  "vetoes": [],
+  "recommendation": "16x512",
+  "gain_pct": {
+    "tune": 285.2458851362441,
+    "holdout": 92.02372438816747
+  },
+  "rounds": [
+    {
+      "tag": "base1",
+      "config": "4x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 251.91492366267371,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 1567.296702,
+        "tpot_ms": 15.601266774193546
+      }
+    },
+    {
+      "tag": "base2",
+      "config": "4x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 237.73146898022443,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 1687.476388,
+        "tpot_ms": 17.362924870967742
+      }
+    },
+    {
+      "tag": "base3",
+      "config": "4x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 243.1863323452511,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 1700.622854,
+        "tpot_ms": 17.43722677419354
+      }
+    },
+    {
+      "tag": "try1",
+      "config": "8x512",
+      "miss": [
+        1,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.75,
+      "tune": {
+        "tps": 477.3140166507951,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 578.216881,
+        "tpot_ms": 17.513489032258068
+      }
+    },
+    {
+      "tag": "try1-confirm",
+      "config": "8x512",
+      "miss": [
+        1,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.75,
+      "tune": {
+        "tps": 472.47608602006,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 584.043992,
+        "tpot_ms": 17.26900858064516
+      }
+    },
+    {
+      "tag": "try2",
+      "config": "16x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 870.0464585481905,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 82.667737,
+        "tpot_ms": 17.78977235483871
+      }
+    },
+    {
+      "tag": "try2-confirm",
+      "config": "16x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 912.5095670206744,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 78.381017,
+        "tpot_ms": 16.938236096774194
+      }
+    },
+    {
+      "tag": "try3",
+      "config": "16x2048",
+      "miss": [
+        0,
+        1,
+        5,
+        9,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.6,
+      "tune": {
+        "tps": 885.9832357274042,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 38.782314,
+        "tpot_ms": 18.39249893548387
+      }
+    },
+    {
+      "tag": "try3-confirm",
+      "config": "16x2048",
+      "miss": [
+        0,
+        1,
+        5,
+        9,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.6,
+      "tune": {
+        "tps": 972.4791270215745,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 35.322967,
+        "tpot_ms": 16.216641096774193
+      }
+    },
+    {
+      "tag": "final-a1",
+      "config": "4x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 241.4680074735352,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 1671.215536,
+        "tpot_ms": 16.975276677419355
+      },
+      "holdout": {
+        "tps": 244.8397431409199,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 568.155791,
+        "tpot_ms": 16.367722354838712
+      }
+    },
+    {
+      "tag": "final-b1",
+      "config": "16x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 929.4403782367112,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 75.190904,
+        "tpot_ms": 16.56205451612903
+      },
+      "holdout": {
+        "tps": 461.791035838293,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 58.140371,
+        "tpot_ms": 17.43309925806452
+      }
+    },
+    {
+      "tag": "final-b2",
+      "config": "16x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 955.2420226057402,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 76.690039,
+        "tpot_ms": 16.00154893548387
+      },
+      "holdout": {
+        "tps": 468.92851744982045,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 59.684577,
+        "tpot_ms": 16.596217612903228
+      }
+    },
+    {
+      "tag": "final-a2",
+      "config": "4x512",
+      "miss": [
+        1,
+        5,
+        10,
+        14,
+        18,
+        19
+      ],
+      "score": 0.7,
+      "tune": {
+        "tps": 247.74201465418435,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 1605.45079,
+        "tpot_ms": 16.194863354838706
+      },
+      "holdout": {
+        "tps": 239.93730003528884,
+        "completed": 64,
+        "dropped": 0,
+        "ttft_ms": 578.754967,
+        "tpot_ms": 16.295717838709677
+      }
+    }
+  ]
+}

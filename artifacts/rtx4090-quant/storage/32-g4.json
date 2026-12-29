@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "bias/F16": 192,
+    "g_idx/I32": 448,
+    "lm_head.weight/F16": 1,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 448,
+    "qzeros/I32": 448,
+    "scales/F16": 448,
+    "weight/F16": 129
+  },
+  "headers": {
+    "model-00001-of-00005.safetensors": {
+      "bytes": 35776,
+      "count": 321,
+      "sha256": "d6421e808a052df730196babbdb4f49989abecc530dfa34abddddb978a7ebdef"
+    },
+    "model-00002-of-00005.safetensors": {
+      "bytes": 59008,
+      "count": 524,
+      "sha256": "ea4731ff65f11312a38760d1d331aac7f933c2b657ce4381e7317405c88b998e"
+    },
+    "model-00003-of-00005.safetensors": {
+      "bytes": 56664,
+      "count": 503,
+      "sha256": "a17e3038596fe53bab51848d3f5f85edb4512dd352f1e09846a4f5cce4fdca0e"
+    },
+    "model-00004-of-00005.safetensors": {
+      "bytes": 59040,
+      "count": 524,
+      "sha256": "35fd2f6f05595d42ed56d7903c8a8b46c5d454e1eaa4e400f281c3194e5ae4c6"
+    },
+    "model-00005-of-00005.safetensors": {
+      "bytes": 27256,
+      "count": 243,
+      "sha256": "45fec2ce9af8e8a2d885ea574622c53ad66e3010572850b0a969cc63c3b732df"
+    }
+  },
+  "key": "32-g4",
+  "revision": "c83e67dfb2664f5039fd4cd99e206799e27dd800",
+  "sizes": {
+    "bias/F16": 917504,
+    "g_idx/I32": 14942208,
+    "lm_head.weight/F16": 1557135360,
+    "model.embed_tokens.weight/F16": 1557135360,
+    "projection.qweight/I32": 15602810880,
+    "qzeros/I32": 121896960,
+    "scales/F16": 487587840,
+    "weight/F16": 1320960
+  },
+  "tie_embeddings": false,
+  "vocab_size": 152064
+}

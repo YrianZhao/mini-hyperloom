@@ -1,0 +1,263 @@
+{
+  "schema": "mh-document-v1",
+  "study": "context-32",
+  "window": 4096,
+  "rounds": [
+    {
+      "tag": "L1",
+      "key": "32-awq",
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 4096,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 1140850688,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 272,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": true
+        }
+      },
+      "batches": {
+        "192": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 7,
+          "min_input": 152,
+          "max_input": 157,
+          "p50_ms": 245.219,
+          "max_ms": 246.575,
+          "elapsed_us": 2925894
+        },
+        "1024": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 62,
+          "min_input": 977,
+          "max_input": 982,
+          "p50_ms": 576.533,
+          "max_ms": 579.476,
+          "elapsed_us": 6909189
+        },
+        "2048": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 130,
+          "min_input": 1997,
+          "max_input": 2002,
+          "p50_ms": 1010.4055,
+          "max_ms": 1012.843,
+          "elapsed_us": 12116661
+        },
+        "4096": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 267,
+          "min_input": 4052,
+          "max_input": 4057,
+          "p50_ms": 1921.06,
+          "max_ms": 1923.335,
+          "elapsed_us": 23034759
+        }
+      },
+      "peak_mib": 22233.125,
+      "wall_s": 102.339,
+      "sha256": "56ca4de9f149e3abdc8f21aeb45017638dfea7459f52af5553bd0194c1029019"
+    },
+    {
+      "tag": "L2",
+      "key": "32-awq",
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 4096,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 1140850688,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "awq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 272,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "AWQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": true
+        }
+      },
+      "batches": {
+        "4096": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 267,
+          "min_input": 4052,
+          "max_input": 4057,
+          "p50_ms": 1912.4270000000001,
+          "max_ms": 1916.681,
+          "elapsed_us": 22914241
+        },
+        "2048": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 130,
+          "min_input": 1997,
+          "max_input": 2002,
+          "p50_ms": 1013.8779999999999,
+          "max_ms": 1017.773,
+          "elapsed_us": 12168660
+        },
+        "1024": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 62,
+          "min_input": 977,
+          "max_input": 982,
+          "p50_ms": 582.9485,
+          "max_ms": 584.053,
+          "elapsed_us": 6983386
+        },
+        "192": {
+          "n": 12,
+          "right": 12,
+          "wrong": [],
+          "positions": {
+            "start": 4,
+            "middle": 4,
+            "end": 4
+          },
+          "output_tokens": 84,
+          "document_rows": 7,
+          "min_input": 152,
+          "max_input": 157,
+          "p50_ms": 246.13049999999998,
+          "max_ms": 249.382,
+          "elapsed_us": 2948056
+        }
+      },
+      "peak_mib": 22233.125,
+      "wall_s": 101.498,
+      "sha256": "035e1d692ae6028f3e15629318f9d145bd926ac037b42d7cff4f84433ffd3079"
+    }
+  ],
+  "peak_mib": 22233.125,
+  "completed": 96,
+  "warmup": 16,
+  "output_tokens": 672
+}

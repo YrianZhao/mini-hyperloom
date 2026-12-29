@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Mini-Hyperloom ｜ 工单有效吞吐</title>
+<style>
+:root{--ink:#113244;--navy:#0b293a;--green:#006d61;--muted:#496372;--edge:#d4e0e2;--light:#f3f7f7;--orange:#ad5822}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:15px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dd,dl{margin:0}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}
+h1{font-size:clamp(24px,3vw,37px);margin:5px 0 10px}h2{font-size:21px;margin:28px 0 12px}
+h2 span,.upper{font:600 12px/1.3 ui-monospace,monospace;color:var(--green);letter-spacing:.06em;margin-right:11px}
+.upper{color:#83e4ce}
+p{color:var(--muted)}a{color:var(--green);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d57b31;outline-offset:3px}
+header{background:var(--navy);color:white}
+header>div,main,footer{width:min(1090px,100% - 68px);margin:auto}
+nav,.hero,.set,dl,.links,footer{display:flex;align-items:center;gap:18px}
+nav,.hero,footer{justify-content:space-between}
+nav{padding:16px 0;border-bottom:1px solid #3e596a}
+nav a{color:#e4eff3;text-decoration:none;font-size:14px}
+nav b{font-size:18px}nav a:hover{text-decoration:underline}
+.hero{padding:32px 0 34px}.hero p{font-size:14px;color:#c4d6df}
+dl>div{padding-left:18px;border-left:1px solid #436171}
+dt{color:#c4d6df;font-size:12px}
+dd{font-size:25px;font-weight:590;line-height:1.45}
+.card,article{background:white;border:1px solid var(--edge);border-radius:14px;min-width:0;overflow:hidden}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:12px 15px;border-bottom:1px solid var(--edge)}
+th{color:#496372;font-size:12px;font-weight:560;background:#edf3f3}
+td:first-child,th:first-child{text-align:left;font-weight:560}
+tbody tr:last-child td{border-bottom:0}.summary td:nth-child(2){color:var(--green);font-weight:640;background:#edf8f5}
+.caption{color:var(--muted);font-size:13px;padding:14px 20px;background:#fbfdfd;border-top:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.pad{padding:20px 22px}
+.set{gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+button{font:inherit;font-size:13px;border:1px solid var(--edge);background:white;border-radius:6px;padding:6px 10px;cursor:pointer;color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+.bar{display:grid;grid-template-columns:24px 1fr 62px;gap:12px;align-items:center;margin:15px 0;text-align:right}
+.track{background:#edf2f4;height:14px;border-radius:4px;overflow:hidden}.track i{height:100%;display:block;background:#628499;border-radius:4px}
+.B i{background:var(--green)}.D i{background:var(--orange)}
+.panel{margin-top:18px}
+.pad p{font-size:14px;margin:8px 0 0}
+.code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+article{padding:16px 18px;font-size:14px}
+article p{margin-top:7px;overflow-wrap:anywhere}
+article p:last-child{color:var(--orange);font-size:13px}
+footer{flex-wrap:wrap;margin-top:28px;padding:19px 0 30px;border-top:1px solid var(--edge);font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}dl>div:first-child{border:none;padding-left:0}}
+@media(max-width:640px){header>div,main,footer{width:calc(100% - 30px)}.examples{grid-template-columns:1fr}.hero{padding:22px 0}h2{font-size:19px}.pad{padding:16px}.links{gap:10px}nav b{font-size:16px}nav a{font-size:13px}dd{font-size:21px}.caption{padding:12px 15px}}
+h1,h2,h3{text-wrap:balance;line-break:strict}
+.hero p{text-wrap:pretty}
+@media(max-width:640px){
+  .scroll th,.scroll td{padding:10px 9px}
+  .scroll td{font-size:13px}
+  .scroll{overscroll-behavior-inline:contain;scrollbar-width:thin}
+  .scroll:before{content:"左右滑动查看完整表格　↔";display:block;position:sticky;left:0;background:#f4f8f9;color:#455d6b;text-align:right;font-size:11px;padding:5px 10px}
+}
+</style></head>
+<body>
+<header><div>
+<nav><b>Mini-Hyperloom</b><div class="links"><a href="../../index.html">项目首页</a><a href="../rtx4090-scale/report.html">五档模型</a></div></nav>
+<div class="hero">
+ <div><span class="upper">QWEN2.5-1.5B-INSTRUCT　/　HTTP</span>
+ <h1>每秒有多少工单答得对、回得快？</h1>
+ <p>并发 16　·　自然停止　·　每轮 @@COUNT@@ 条　·　<span style="white-space:nowrap">200 ms 端到端预算</span></p></div>
+ <dl><div><dt>仅解码开图 / 关图</dt><dd>@@BA@@</dd></div><div><dt>仅解码开图 / 自动</dt><dd>@@BD@@</dd></div></dl>
+</div>
+</div></header>
+<main>
+<h2><span>01</span>从总吞吐到有效吞吐</h2>
+<div class="card"><div class="scroll">
+<table class="summary" aria-label="三种执行模式的有效请求数">
+<thead><tr><th>执行模式</th><th>按时答对/s</th><th>总条数/s</th><th>答对条数/s</th><th>答对 / 总数</th><th>超时</th><th>按时答对</th><th>P95 ms</th></tr></thead>
+<tbody>@@OVERALL@@</tbody></table></div>
+<div class="caption">每轮统计编号完全正确且端到端耗时不超过 200 ms 的请求数，除以该轮计时秒数。吞吐、P95 取两轮均值，右侧计数为两轮合计。一次请求可以同时答错和超时，计算有效吞吐只排除一次。顶部按轮次配对取倍率平均。</div></div>
+<div class="grid">
+<section id="sensitivity" hidden><h2><span>02</span>换一个时间预算会怎样？</h2>
+<div class="card pad">
+  <p>延迟上限，单位 ms。使用同一批原始响应重算。</p>
+  <div class="set" role="group" aria-label="延迟预算" id="buttons"></div>
+  <div id="bars" aria-live="polite"></div>
+  <p id="budgetNote"></p>
+</div></section>
+<section><h2><span>03</span>为什么需要两个对照？</h2>
+<div class="card pad">
+  <p><b>A 关闭图，B 仅解码开图。</b> 两边都关闭 torch.compile。A 与 B 对照用来分离解码图的影响。</p>
+  <p><b>D 由 vLLM 0.20.2 选择执行策略。</b> 读取到编译模式 <span class="code">@@COMPILATION@@</span>、图模式 <span class="code">@@POLICY@@</span>。B 与 D 同时涉及图和编译策略，只能比较组合效果。</p>
+  <p>三组均为单卡 BF16，固定 1 GiB KV、512 上下文并关闭前缀缓存。D 沿用资源约束，未测完全开箱设置。<a href="../rtx4090-scale/report.html#serviceCurve">比较五档模型</a></p>
+</div></section>
+</div>
+<h2><span>04</span>六次独立启动的实际观测</h2>
+<div class="card"><div class="scroll">
+<table aria-label="服务启动及调度"><thead><tr><th>轮次</th><th>就绪 s</th><th>计时 s</th><th>平均输出 token</th><th>按时答对/s</th><th>P95 ms</th><th>峰值 GiB</th><th>NONE</th><th>PIECEWISE</th><th>FULL</th></tr></thead>
+<tbody>@@VISITS@@</tbody></table></div>
+<div class="caption">各轮独立进程、独立编译缓存目录，临时服务的就绪开销不计入吞吐。按 D₁、B₁、A₁、A₂、B₂、D₂ 顺序执行，分别预热 32 条。最后三列为计时区间的实际调度步数。所有响应都使用不含答案的 1 至 8 位数字约束。</div></div>
+<h2><span>05</span>哪类输入容易出错？</h2>
+<div class="card"><div class="scroll">
+<table aria-label="语言、干扰项和位置分层"><thead><tr><th>每组 64 题 × 两轮</th><th>A　答对 / 按时答对</th><th>B　答对 / 按时答对</th><th>D　答对 / 按时答对</th></tr></thead>
+<tbody>@@STRATA@@</tbody></table></div>
+<div class="caption">六轮复用相同的 512 条合成工单，覆盖两种语言、两种干扰项和两种目标位置。每一行的分母均为 128。以下最多展示四道错得最频繁的题，只列出答错的轮次。</div></div>
+<div class="examples panel">@@EXAMPLES@@</div>
+<div class="card pad panel"><b>如何解读按时答对数</b><p>先比较总请求数和正确数，再看延迟预算剔除了多少条。这里测的是客户端发起请求到解析完整 JSON 的耗时，包括排队和响应传输。合成题、固定并发和两次重复只能说明这组负载。200 ms 为预设演示目标，额外预算用于敏感性分析。</p></div>
+@@FIELD@@
+</main>
+<footer><div class="links"><a href="requests.csv">逐请求 CSV</a><a href="rounds.jsonl">原始 JSONL</a><a href="manifest.json">协议</a></div><a href="../rtx4090-scale/report.html">返回五档对照 →</a></footer>
+<script>
+const curves=@@SENSITIVITY@@;
+const buttons=document.getElementById("buttons"), bars=document.getElementById("bars");
+const highest=Math.max(1,...Object.values(curves).flatMap(x=>Object.values(x)));
+function show(t){
+  for(const button of buttons.children)button.setAttribute("aria-pressed",String(button.value===t));
+  bars.replaceChildren();
+  for(const [key,speed] of Object.entries(curves[t])){
+    const row=document.createElement("div"),tag=document.createElement("b"),track=document.createElement("span"),bar=document.createElement("i"),value=document.createElement("span");
+    row.className="bar "+key;tag.textContent=key;track.className="track";bar.style.width=100*speed/highest+"%";value.textContent=speed.toFixed(2);
+    track.append(bar);row.append(tag,track,value);bars.append(row);
+  }
+  document.getElementById("budgetNote").textContent="每秒按时答对的工单数。"+(t==="200"?"当前显示预设的 200 ms 结果。":"当前为补充分析，正式结果仍按 200 ms 计算。");
+}
+for(const t of Object.keys(curves)){
+  const b=document.createElement("button");b.value=t;b.textContent=t;b.onclick=()=>show(t);buttons.append(b);
+}
+show("200");document.getElementById("sensitivity").hidden=false;
+</script></body></html>

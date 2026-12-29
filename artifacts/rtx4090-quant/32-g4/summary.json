@@ -1,0 +1,431 @@
+{
+  "schema": "mh-quant-v1",
+  "study": "32-g4",
+  "rounds": [
+    {
+      "key": "32-g4",
+      "tag": "S1",
+      "batches": {
+        "serial": {
+          "n": 16,
+          "elapsed_us": 12532728,
+          "output_tokens": 512,
+          "peak_concurrency": 1,
+          "tps": 40.853036944550304,
+          "rps": 1.276657404517197,
+          "p95_ms": 785.382,
+          "queue_ms": 0.011664786143228412,
+          "full": 496,
+          "ttft_ms": 65.44,
+          "tpot_ms": 23.23074193548387
+        },
+        "batch": {
+          "n": 64,
+          "elapsed_us": 9389810,
+          "output_tokens": 2048,
+          "peak_concurrency": 8,
+          "tps": 218.10877962386886,
+          "rps": 6.815899363245902,
+          "p95_ms": 1180.995,
+          "queue_ms": 0.024137054424500093,
+          "full": 248,
+          "ttft_ms": 442.046,
+          "tpot_ms": 34.20170967741935
+        },
+        "route": {
+          "n": 128,
+          "elapsed_us": 8242248,
+          "output_tokens": 896,
+          "peak_concurrency": 8,
+          "tps": 108.70820679018637,
+          "rps": 15.529743827169481,
+          "p95_ms": 946.607,
+          "queue_ms": 0.026014758987003006,
+          "full": 112,
+          "n_right": 128,
+          "wrong": [],
+          "late": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "on_time": 120,
+          "accuracy": 1.0,
+          "goodput": 14.559134837971389,
+          "groups": {
+            "en-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 29
+            },
+            "zh-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 31
+            },
+            "en-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 30
+            },
+            "zh-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 30
+            }
+          }
+        },
+        "stock": {
+          "n": 64,
+          "elapsed_us": 3135612,
+          "output_tokens": 450,
+          "peak_concurrency": 8,
+          "tps": 143.51265398907773,
+          "rps": 20.410688567335498,
+          "p95_ms": 400.93,
+          "queue_ms": 0.02842344474629499,
+          "full": 58,
+          "n_right": 32,
+          "wrong": [
+            5,
+            6,
+            7,
+            10,
+            12,
+            14,
+            15,
+            18,
+            19,
+            20,
+            22,
+            23,
+            25,
+            27,
+            28,
+            29,
+            32,
+            34,
+            35,
+            36,
+            37,
+            41,
+            46,
+            47,
+            52,
+            55,
+            56,
+            58,
+            59,
+            60,
+            62,
+            63
+          ],
+          "late": [],
+          "on_time": 32,
+          "accuracy": 0.5,
+          "goodput": 10.205344283667749,
+          "groups": {
+            "en-return": {
+              "n": 16,
+              "right": 4,
+              "timely_right": 4
+            },
+            "zh-ship": {
+              "n": 16,
+              "right": 12,
+              "timely_right": 12
+            },
+            "en-ship": {
+              "n": 16,
+              "right": 6,
+              "timely_right": 6
+            },
+            "zh-return": {
+              "n": 16,
+              "right": 10,
+              "timely_right": 10
+            }
+          }
+        }
+      },
+      "sha256": "c29fecb406b92bad9744de8997e2885c18b17bcaa97bd4bef41ebc7fd9fa721c",
+      "peak_mib": 20629.125,
+      "wall_s": 104.341,
+      "ready_s": 60.591,
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 192,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 536870912,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "gptq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 128,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "GPTQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": false
+        }
+      },
+      "post_mib": 1
+    },
+    {
+      "key": "32-g4",
+      "tag": "S2",
+      "batches": {
+        "stock": {
+          "n": 64,
+          "elapsed_us": 4117893,
+          "output_tokens": 450,
+          "peak_concurrency": 8,
+          "tps": 109.27918719597619,
+          "rps": 15.541928845649947,
+          "p95_ms": 1379.313,
+          "queue_ms": 0.0793699873611331,
+          "full": 58,
+          "n_right": 32,
+          "wrong": [
+            5,
+            6,
+            7,
+            10,
+            12,
+            14,
+            15,
+            18,
+            19,
+            20,
+            22,
+            23,
+            25,
+            27,
+            28,
+            29,
+            32,
+            34,
+            35,
+            36,
+            37,
+            41,
+            46,
+            47,
+            52,
+            55,
+            56,
+            58,
+            59,
+            60,
+            62,
+            63
+          ],
+          "late": [
+            25,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "on_time": 30,
+          "accuracy": 0.5,
+          "goodput": 7.285279146398413,
+          "groups": {
+            "en-return": {
+              "n": 16,
+              "right": 4,
+              "timely_right": 4
+            },
+            "zh-ship": {
+              "n": 16,
+              "right": 12,
+              "timely_right": 11
+            },
+            "en-ship": {
+              "n": 16,
+              "right": 6,
+              "timely_right": 6
+            },
+            "zh-return": {
+              "n": 16,
+              "right": 10,
+              "timely_right": 9
+            }
+          }
+        },
+        "route": {
+          "n": 128,
+          "elapsed_us": 7868884,
+          "output_tokens": 896,
+          "peak_concurrency": 8,
+          "tps": 113.86621025294058,
+          "rps": 16.266601464705797,
+          "p95_ms": 580.833,
+          "queue_ms": 0.4911781015835004,
+          "full": 112,
+          "n_right": 128,
+          "wrong": [],
+          "late": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "on_time": 120,
+          "accuracy": 1.0,
+          "goodput": 15.249938873161684,
+          "groups": {
+            "en-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 30
+            },
+            "zh-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 29
+            },
+            "en-single": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 31
+            },
+            "zh-team": {
+              "n": 32,
+              "right": 32,
+              "timely_right": 30
+            }
+          }
+        },
+        "batch": {
+          "n": 64,
+          "elapsed_us": 9408664,
+          "output_tokens": 2048,
+          "peak_concurrency": 8,
+          "tps": 217.67171194550045,
+          "rps": 6.802240998296889,
+          "p95_ms": 1186.119,
+          "queue_ms": 0.023897708160802722,
+          "full": 248,
+          "ttft_ms": 446.929,
+          "tpot_ms": 34.338032258064516
+        },
+        "serial": {
+          "n": 16,
+          "elapsed_us": 12558902,
+          "output_tokens": 512,
+          "peak_concurrency": 1,
+          "tps": 40.76789515516563,
+          "rps": 1.273996723598926,
+          "p95_ms": 786.645,
+          "queue_ms": 0.012832693755626678,
+          "full": 496,
+          "ttft_ms": 67.009,
+          "tpot_ms": 23.248354838709677
+        }
+      },
+      "sha256": "51fd01d024d9037685216b39aa5d8253fe51f7f9635283ba40768d6b29dd27c6",
+      "peak_mib": 20723.125,
+      "wall_s": 92.306,
+      "ready_s": 48.098,
+      "effective": {
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "max_model_len": 192,
+        "dtype": "torch.float16",
+        "eager": false,
+        "tp": 1,
+        "kv_bytes": 536870912,
+        "prefix": false,
+        "chunked": true,
+        "torch": "2.11.0+cu130",
+        "cuda": "13.0",
+        "layers": 64,
+        "hidden_size": 5120,
+        "kv_heads": 8,
+        "mode": "FULL_DECODE_ONLY",
+        "compilation": 0,
+        "sizes": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "quantization": "gptq_marlin",
+        "block_size": 16,
+        "cpu_offload_gb": 0.0,
+        "prefetch_group": 0,
+        "worker": {
+          "act": "torch.float16",
+          "bits": 4,
+          "block_size": 16,
+          "blocks": 128,
+          "cache_layers": 64,
+          "devices": [
+            "cuda:0"
+          ],
+          "group": 128,
+          "kernel": "MarlinLinearKernel",
+          "kv_dtype": "torch.float16",
+          "method": "GPTQMarlinLinearMethod",
+          "projections": {
+            "down_proj": 64,
+            "gate_up_proj": 64,
+            "o_proj": 64,
+            "qkv_proj": 64
+          },
+          "zeros": false
+        }
+      },
+      "post_mib": 1
+    }
+  ],
+  "peak_mib": 20723.125,
+  "completed": 544,
+  "warmup": 68,
+  "output_tokens": 7812
+}

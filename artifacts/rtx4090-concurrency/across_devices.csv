@@ -1,0 +1,3 @@
+host,winner,a_goodput,b_goodput,added_per_s,a_mean_p95_ms,b_mean_p95_ms,a_correct,b_correct,a_on_time_right,b_on_time_right,passed,vetoes
+2,8,0.193362807,44.984405766,44.791042959,360.057500000,179.861000000,1020,1020,3,1012,True,
+1,8,0.383243323,45.003045054,44.619801731,365.541000000,178.284000000,1020,1020,6,1012,True,

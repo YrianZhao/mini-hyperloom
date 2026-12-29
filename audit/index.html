@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Mini-Hyperloom · 实验档案</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="reader.css" />
+    <script defer src="data/reader.js"></script>
+    <script defer src="reader.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="topline">
+          <span class="brand"
+            ><svg
+              aria-hidden="true"
+              width="25"
+              height="24"
+              fill="none"
+              viewBox="0 0 25 24"
+            >
+              <path
+                d="M2 21V10l5-6 6 8 5-8 5 6v11M7 21v-8l6 8 5-8v8"
+                stroke="currentColor"
+                stroke-width="2.6"
+              />
+            </svg>
+            Mini-Hyperloom</span
+          >
+          <nav>
+            <a href="../index.html">实验首页</a><a href="README.md">核验报告</a
+            ><a href="catalogue.md">完整文字版</a
+            ><a href="#exports">下载明细</a>
+          </nav>
+        </div>
+        <div class="intro">
+          <div>
+            <div class="kicker">
+              QWEN2.5-INSTRUCT　/　RTX 4090 48 GB　/　vLLM 0.20.2
+            </div>
+            <h1>实验档案</h1>
+            <p>
+              两台服务器独立做单卡实验。七档模型从 0.5B 到
+              72B。所有数字均可在本地查到原始记录。
+            </p>
+          </div>
+          <div class="stamp"><span>●　离线可查</span>2026.12.27 — 12.28</div>
+        </div>
+        <div class="counts">
+          <span><b>33</b>正式实验组</span><span><b>171</b>独立启动</span
+          ><span><b>433</b>计时批次</span><span><b>66,856</b>计时请求</span
+          ><span><b>3,824</b>不同计时输入</span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="shortcuts">
+        <strong>实验导航</strong>
+        <a href="#E17">7B 离线吞吐 +66.43%</a>
+        <a href="#E29">32B 峰值 −6.78%</a>
+        <a href="#E32-R02-test1-2">72B 验收余量</a>
+        <a href="#E26">为什么拒绝 4-bit</a>
+      </div>
+      <noscript
+        >本页需要 JavaScript。可直接打开
+        <a href="catalogue.md">逐组文字记录</a>。</noscript
+      >
+      <div id="loading" role="status">
+        正在打开本地数据。若页面未加载，请完整解压后重试，或查阅
+        <a href="catalogue.md">逐组记录</a>。
+      </div>
+      <div class="layout" id="layout" hidden>
+        <aside>
+          <div class="heading">
+            <h2>实验目录</h2>
+            <span class="meta" id="count"></span>
+          </div>
+          <label class="sr" for="search">查找实验</label
+          ><input
+            type="search"
+            id="search"
+            placeholder="编号、模型、关键词…"
+            autocomplete="off"
+          />
+          <div class="filters">
+            <select id="size" aria-label="模型尺寸">
+              <option value="">全部尺寸</option>
+            </select>
+            <select id="verdict" aria-label="实验判断">
+              <option value="">全部判断</option>
+            </select>
+          </div>
+          <div class="heading">
+            <label class="compact"
+              >按
+              <select id="order" aria-label="目录顺序">
+                <option value="id">原始总账</option>
+                <option value="time">开始时间</option>
+              </select>
+              排列</label
+            ><button id="clear" class="flat">重置</button>
+          </div>
+          <div class="list" id="list"></div>
+        </aside>
+        <article id="study">
+          <section id="summary"></section>
+          <section>
+            <div class="heading">
+              <h2>逐次启动与批次</h2>
+              <small id="runCount"></small>
+            </div>
+            <div class="grid2">
+              <label>启动编号<select id="run"></select></label>
+              <label>本次启动的负载<select id="load"></select></label>
+            </div>
+            <div id="runtime"></div>
+            <div id="memory" hidden></div>
+            <details id="compare">
+              <summary>查看本组所有批次</summary>
+              <div id="allBatches" class="scroll"></div>
+            </details>
+          </section>
+          <section id="sample">
+            <div class="heading">
+              <h2>逐条核对</h2>
+              <span class="meta" id="sampleCount"></span>
+            </div>
+            <div class="grid2">
+              <label>记录范围<select id="scope"></select></label>
+              <label>筛选记录<select id="filter"></select></label>
+            </div>
+            <div id="note"></div>
+            <div class="heading rowselect">
+              <label>选择记录<select id="record"></select></label>
+              <div>
+                <button id="prev" aria-label="上一条">←</button
+                ><button id="next" aria-label="下一条">→</button>
+              </div>
+            </div>
+            <div id="detail"></div>
+          </section>
+        </article>
+      </div>
+      <section class="risk" id="limits">
+        <h2>结果的适用范围</h2>
+        <div class="three">
+          <div>
+            <h3>请求量与样本量</h3>
+            <p>
+              66,856 条计时请求包括校准、重启和相同输入的重复对照。另有 11,268
+              次质量检查，来自 128 道不同的题。7,212 条预热中，256
+              条有逐条记录。
+            </p>
+          </div>
+          <div>
+            <h3>2 条/s 有多稳</h3>
+            <p>
+              72B 复验两批为 92/96、96/96。第一批刚过 95% 门槛。多 1
+              条迟到就会失败。两批共用同一复验进程，无法推定全天稳定容量。
+            </p>
+          </div>
+          <div>
+            <h3>降低峰值与加速</h3>
+            <p>
+              32B 分块加载的收益是整卡峰值降低 6.78%，同期定长吞吐变化
+              −0.064%。72B 原始加载在预算阶段被拦截，未做整模对照。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <details id="extra">
+          <summary>14 项辅助证据，单独计数</summary>
+          <div id="other" class="scroll"></div>
+        </details>
+      </section>
+      <section id="exports">
+        <div class="heading">
+          <h2>本机文件</h2>
+          <span class="meta">CSV · UTF-8</span>
+        </div>
+        <p>
+          按组号、启动编号和批次编号关联。同一批内 idx 表示原题号，pos
+          对应原始数组位置。空白表示未采集或不适用。
+        </p>
+        <div id="files"></div>
+        <p>
+          <a href="README.md">核验结论与复现命令</a>　<a href="fields.md"
+            >字段、公式与时钟</a
+          >　<a href="history.json">历史包比对回执</a>　<a href="SHA256SUMS"
+            >档案校验表</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      Mini-Hyperloom　/　保留原始记录　·　统计源自本机离线复算　·　北京时间
+      UTC+8
+    </footer>
+  </body>
+</html>

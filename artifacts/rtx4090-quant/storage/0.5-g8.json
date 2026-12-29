@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "bias/F16": 72,
+    "g_idx/I32": 168,
+    "model.embed_tokens.weight/F16": 1,
+    "projection.qweight/I32": 168,
+    "qzeros/I32": 168,
+    "scales/F16": 168,
+    "weight/F16": 49
+  },
+  "headers": {
+    "model.safetensors": {
+      "bytes": 86440,
+      "count": 794,
+      "sha256": "f60ea0bd168db8d6c16fd2402186e4a1e609e1f9f50ebc24f02a5b9928ae196e"
+    }
+  },
+  "key": "0.5-g8",
+  "revision": "c68601e5424e69cdaa6e073673e3c94db27b4397",
+  "sizes": {
+    "bias/F16": 55296,
+    "g_idx/I32": 983040,
+    "model.embed_tokens.weight/F16": 272269312,
+    "projection.qweight/I32": 357826560,
+    "qzeros/I32": 2795520,
+    "scales/F16": 5591040,
+    "weight/F16": 87808
+  },
+  "tie_embeddings": true,
+  "vocab_size": 151936
+}

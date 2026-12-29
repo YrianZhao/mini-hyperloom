@@ -1,0 +1,101 @@
+{
+  "source": "synthetic",
+  "kept": [
+    990,
+    1000,
+    1010
+  ],
+  "bar_pct": 2.0,
+  "trials": [
+    {
+      "id": "edge",
+      "first": "flat",
+      "verdict": "flat",
+      "gain_pct": 2.0,
+      "refused": [
+        "gain_below_threshold"
+      ],
+      "accuracy": "passed",
+      "action": "record_only"
+    },
+    {
+      "id": "flash",
+      "first": "needs_confirm",
+      "verdict": "flat",
+      "gain_pct": 4.5,
+      "refused": [
+        "gain_not_confirmed"
+      ],
+      "accuracy": "passed",
+      "action": "record_only"
+    },
+    {
+      "id": "clean",
+      "first": "needs_confirm",
+      "verdict": "improved",
+      "gain_pct": 2.5,
+      "refused": [],
+      "accuracy": "passed",
+      "action": "commit"
+    },
+    {
+      "id": "leak",
+      "first": "needs_confirm",
+      "verdict": "blocked",
+      "gain_pct": 5.0,
+      "refused": [
+        "dropped_requests"
+      ],
+      "accuracy": "passed",
+      "action": "diagnose"
+    },
+    {
+      "id": "split",
+      "first": "needs_confirm",
+      "verdict": "inconclusive",
+      "gain_pct": 5.0,
+      "refused": [],
+      "accuracy": "failed",
+      "action": "record_only"
+    },
+    {
+      "id": "bad",
+      "first": "needs_confirm",
+      "verdict": "blocked",
+      "gain_pct": 5.0,
+      "refused": [],
+      "accuracy": "failed",
+      "action": "diagnose"
+    },
+    {
+      "id": "new",
+      "first": "flat",
+      "verdict": "flat",
+      "gain_pct": 0.9524,
+      "refused": [
+        "gain_below_threshold"
+      ],
+      "accuracy": "passed",
+      "action": "record_only"
+    },
+    {
+      "id": "wait",
+      "first": "needs_confirm",
+      "verdict": "needs_confirm",
+      "gain_pct": 6.0,
+      "refused": [],
+      "accuracy": "not_measured",
+      "action": "retest"
+    }
+  ],
+  "final": {
+    "chosen": "single",
+    "degraded": {
+      "integrated": [
+        4
+      ],
+      "single": []
+    },
+    "reason": "integrated is higher at conc 16 (integrated 1080.00, single 1050.00) but falls more than 5.0% below at conc [4]"
+  }
+}

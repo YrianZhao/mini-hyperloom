@@ -1,0 +1,1309 @@
+{
+  "contract": {
+    "schema": "mh-quant-v1",
+    "source": {
+      "__init__.py": "a3a8de5123ff4ba9e6d097d56d1b3a0a315407b01f57d943823cf13c8776ee44",
+      "__main__.py": "ba70f1684102bb482f86b76663bbc500dbb5ba349cfe09fdfcfee60bdaa2800a",
+      "goodput/__init__.py": "c005ccea83ef15e58cb0a2c721cfff2afa07ed5d834fcba0ed7282d2326cc881",
+      "goodput/design.py": "11ddcf46c9b58c25bb024642d3969829a3f8de028ab6a38ae9a0437a30661f86",
+      "goodput/judge.py": "7682f414ecee0d48d41cb76f5a009a4735418623c719544508b4e4ef1944427f",
+      "goodput/runner.py": "23d6b6f5b66f3ec750eca30f48dc765ebc31c0f1ff97e9b104a136f320e5b0e0",
+      "goodput/server.py": "b98223b209d5f07aff55664f37ad74fdd6061569af93b35aaa7def886746de7b",
+      "graphs/__init__.py": "60b17ee303392b0d2748e2861aae0ac70a4df71b3387e69606766c11bae39abb",
+      "graphs/design.py": "8143f0d4419c454d6877f892fd02ba22bc1ff39a84bccda199048639c1df8107",
+      "graphs/quality.py": "8be42ec46dcf8e558eea783d3a8e52add36fb8f6edd3d0a67cb492653aa2527d",
+      "graphs/server.py": "fbe1e2fd8972699ead0609c36f75bf279a38cde68db414f302f6b5342ff548fe",
+      "guard.py": "a8795c0c050e30b4f439e7974a5c7d1ab61e0be1ada0fecbb36d7df3dc224833",
+      "quant/__init__.py": "a785092a8dc8b2cc59f15a548cc2e8f19920cd13168dd1047683dfd5cb8d2f9e",
+      "quant/__main__.py": "f56e593d57f363f52e57e0b7395713f73f9769ebb408620756b3db8f3fbe86d5",
+      "quant/bf16-reference.json": "b6bc1143e7cceff0c273bbe59d78dc1dbf5033f07f188a47d1534b04f23c345a",
+      "quant/capacity.py": "99e1f437812bfabc75741c53b2d8db2f5e9e25eabbcf7c363883a1feda20d9a7",
+      "quant/design.py": "19c970caad5195a7a15cb7bc799e2e07cfb75278dee3f2328ffec1875a4168f4",
+      "quant/inputs.json": "9cb74ea2b387522c1b987d34bbf3a07963e002b4d080fbc440c667a9958f9bc3",
+      "quant/judge.py": "14d885d67b6500bca29a2f27180403f1ae4f4d827fafd23defda877814195657",
+      "quant/models.json": "8d2a266086d81fdb30634817ccb37934b86e2a88cce45a749394c5bae4c42df9",
+      "quant/models.py": "45bfdd33c3ba68ec2451739134a310beb0d873e6bed8dca8c2baa2f615991007",
+      "quant/runner.py": "1e860d2f0530f988e2a4a8d625b51835401116fccefff95ff90a181d1cc645cf",
+      "quant/server.py": "4c94c0ade788ec75faa44afa15a02f816f09be786c6d0406835c749d474f4bdc",
+      "quant/worker.py": "e6f533107f5b4f29d434dcd462e42291fb1115b731e114bc40ecebb5edd3c856",
+      "quant/workloads.py": "fe9fc871d743d26ba7c8776434ca90a27b2bfbb142f69b2820a62c2e98c2569a",
+      "scale/__init__.py": "32e542b89d8b51f369cc81e57ec4f0225a02e5ec6c09efd334527667455c01d9",
+      "scale/design.py": "3e9398f8f9634f701709fee9510b09ff4a8ec72a16ec4615a25848069bd05562",
+      "scale/guard.py": "940027d8a4557319d968162d6cc641716f6823bb60fe686943b5ad455a666643",
+      "scale/judge.py": "c9ffea83cfc5b796f13e35745617227736e0f842f43031bfdd436814ec62dfc3",
+      "scale/lifecycle.py": "8ad4d581375524ef74c293043374a64c829b3b71e8f82cdba361ae10a27d1dfd",
+      "scale/models.json": "84de3c9d507a57daa258f4ea5bbfefe260081f505009fd7344a700597a33ac23",
+      "scale/models.py": "4182e3a188089f311a3a8a4befd415fab45334d43126b825b055ea8e51375ed3",
+      "scale/runner.py": "d4024a1231647ec66e30592676a761e166accd76c8880c26f741534b254d0a31",
+      "search.py": "0c0e502354dd176bc64050f3da93dd6cdd28dbd88d5a3f36c9654034c5b456ad",
+      "serving/__init__.py": "7e3059e01cf5de83b30ae58ddc1ed6e67aac992097ef1cfc175246c547d72b32",
+      "serving/client.py": "a414432ba67620b8f411a2724b5f1268aa4bf8108a87f50454a4d27bbac32687",
+      "serving/judge.py": "198a16fc153e9409342785b391b4c536b4d7fdf98bbc61aebbfb88f685751efa",
+      "serving/launch.py": "1f46c7b2d0dfb9dfa625f2459064490f2ee465c0625fcad5eaad84bb32b7e067",
+      "serving/protocol.py": "44c6a3370c57561d93d8b0a9a9c11304dc2efc9c2c3887147a816b56036b65f3",
+      "serving/runner.py": "05fb6eeb8c79f8cfa479c719f71d0675c65a43937a8e701d2734be3c563cc551",
+      "serving/server.py": "6b08f52e26234ce1bc925677cc314ad68413e7a62c34feb08649475d977e9a87",
+      "spec.py": "35ced3ba39add24681a7bd056ec5678584aeac97b617a5d9026cf66c9420c5a7",
+      "worker.py": "47a40a83285075dc1ad07dfdac2c4b26252e57b6cb9b2d3d6b4bef57db70f119"
+    },
+    "environment_lock": "140afd16c51f8af083e45b257cc0817517994de22abfc01ded84782dab599363",
+    "versions": {
+      "vllm": "0.20.2",
+      "torch": "2.11.0",
+      "transformers": "4.57.6",
+      "aiohttp": "3.14.5",
+      "tokenizers": "0.22.2",
+      "nvidia-ml-py": "13.620.70"
+    },
+    "profiles": {
+      "0.5-awq": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-0.5B-Instruct-AWQ",
+          "revision": "db09cd27ead7fee40cdee309693cf83601b9c899",
+          "parameters": 630167424,
+          "layers": 24,
+          "kv_heads": 2,
+          "head_size": 64,
+          "hidden_size": 896,
+          "method": "awq",
+          "bits": 4,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "bd20ae34a91eb38230b870d39f56677d1cda1e8b6688ad627e6efb6ca9f44090",
+              "bytes": 837
+            },
+            "generation_config.json": {
+              "sha256": "091fc0fd8cf33ecb3ded1399ffe17cca80fefdb167ac4c241c1ca42c6bc116e5",
+              "bytes": 242
+            },
+            "merges.txt": {
+              "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+              "bytes": 1671839
+            },
+            "model.safetensors": {
+              "sha256": "c50d807b7bed7ff314308972e0f4bcf4e5a70bc60ad88fc7df53940831ed0c1b",
+              "bytes": 730652248
+            },
+            "tokenizer.json": {
+              "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "awq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 12288,
+          "max_blocks": 2730,
+          "required_blocks": 80,
+          "stop_mib": 8192
+        }
+      },
+      "0.5-g8": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int8",
+          "revision": "c68601e5424e69cdaa6e073673e3c94db27b4397",
+          "parameters": 494032768,
+          "layers": 24,
+          "kv_heads": 2,
+          "head_size": 64,
+          "hidden_size": 896,
+          "method": "gptq",
+          "bits": 8,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "11b18edd688fcd3b82ddb28167e3d05f3a91f61811c519e18966ddfcf3be458e",
+              "bytes": 1258
+            },
+            "generation_config.json": {
+              "sha256": "6f2b7ca6221c9e6f064e3c19eac13678ece5cd9d26c7757fd826b486ef5e1212",
+              "bytes": 242
+            },
+            "merges.txt": {
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "bytes": 1671853
+            },
+            "model.safetensors": {
+              "sha256": "e9cf674aa18a44201141736ce00bb4617aa21b5a75bdd25f21cc9dc9c5768a61",
+              "bytes": 639695016
+            },
+            "tokenizer.json": {
+              "sha256": "22bfef58b74d2fa40f402ac0c8d638d9e54d12137da2e2c7e9f32a1e7534e42f",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "gptq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 12288,
+          "max_blocks": 2730,
+          "required_blocks": 80,
+          "stop_mib": 8192
+        }
+      },
+      "14-awq": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+          "revision": "539535859b135b0244c91f3e59816150c8056698",
+          "parameters": 14770033664,
+          "layers": 48,
+          "kv_heads": 8,
+          "head_size": 128,
+          "hidden_size": 5120,
+          "method": "awq",
+          "bits": 4,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "0c174aa8d52f5dec4c2e0d4b3ec4b1ff261d16bb80b58f03c1c06528e6ed6640",
+              "bytes": 841
+            },
+            "generation_config.json": {
+              "sha256": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59",
+              "bytes": 243
+            },
+            "merges.txt": {
+              "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+              "bytes": 1671839
+            },
+            "model-00001-of-00003.safetensors": {
+              "sha256": "4e874dc3b1febb5b22fe74a8793066ae430d90cdbc51765d0a4eb44a82a1fbbd",
+              "bytes": 3988804408
+            },
+            "model-00002-of-00003.safetensors": {
+              "sha256": "b3b25da74cc854cdc726956f8152f1dda8519c7bb7d4724ac12c1312463e61c8",
+              "bytes": 3968309440
+            },
+            "model-00003-of-00003.safetensors": {
+              "sha256": "25b97bf28033ed4560387293ce76bd3dc55a22882fea005a10c137b6478dae85",
+              "bytes": 2023056736
+            },
+            "model.safetensors.index.json": {
+              "sha256": "ffa9ad9dba1428d7e924ab03ab51b28865ddfad58b60f4d3d786f4f811a723cc",
+              "bytes": 107402
+            },
+            "tokenizer.json": {
+              "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "awq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 196608,
+          "max_blocks": 170,
+          "required_blocks": 80,
+          "stop_mib": 15360
+        }
+      },
+      "32-awq": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+          "revision": "5c7cb76a268fc6cfbb9c4777eb24ba6e27f9ee6c",
+          "parameters": 32763876352,
+          "layers": 64,
+          "kv_heads": 8,
+          "head_size": 128,
+          "hidden_size": 5120,
+          "method": "awq",
+          "bits": 4,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "2bf6e9840c77e5ca4c5f8cada21b5530f4ebd36b2788dd2e2f0fe7ac62ec4284",
+              "bytes": 841
+            },
+            "generation_config.json": {
+              "sha256": "9df8ac8558514924f3481a609f1e5590ab4416efc600b12ad805155d79581c59",
+              "bytes": 243
+            },
+            "merges.txt": {
+              "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+              "bytes": 1671839
+            },
+            "model-00001-of-00005.safetensors": {
+              "sha256": "548f5c7078e297088c74bec4443bfe9e3b4183ee7457f328107c37a5eb861ea1",
+              "bytes": 3943575336
+            },
+            "model-00002-of-00005.safetensors": {
+              "sha256": "735d1b5aa8ef01420f2079b355d84cfa7a4b37571d44715276b3b903c06d65d8",
+              "bytes": 3980134208
+            },
+            "model-00003-of-00005.safetensors": {
+              "sha256": "f158db037c405677ea6ca21a5cb67a800ddc256217c722c0dee0eb31f3f75fb8",
+              "bytes": 3947411392
+            },
+            "model-00004-of-00005.safetensors": {
+              "sha256": "ece82d2cd5ecc9691572aae55cf2d66fa52edd2c199d5a6dccb8182145bae59c",
+              "bytes": 3980134240
+            },
+            "model-00005-of-00005.safetensors": {
+              "sha256": "1af3bf12ce80cf2f85bacb57a7d2fd584712a945f481cf394f0c7b17983269e5",
+              "bytes": 3477738728
+            },
+            "model.safetensors.index.json": {
+              "sha256": "6b2c689e189baf9ad66f89403b9cf5c95a040a1e7926cda5056e9f48e0075ef8",
+              "bytes": 143195
+            },
+            "tokenizer.json": {
+              "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "awq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 262144,
+          "max_blocks": 128,
+          "required_blocks": 80,
+          "stop_mib": 24576
+        }
+      },
+      "32-g4": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-32B-Instruct-GPTQ-Int4",
+          "revision": "c83e67dfb2664f5039fd4cd99e206799e27dd800",
+          "parameters": 32763876352,
+          "layers": 64,
+          "kv_heads": 8,
+          "head_size": 128,
+          "hidden_size": 5120,
+          "method": "gptq",
+          "bits": 4,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "a33994e894ea98f756e2c0b119c929b5488522c19a25fffc257431a1c15bde7b",
+              "bytes": 1262
+            },
+            "generation_config.json": {
+              "sha256": "fd01df57931815767cb12a9f0fe479a1ed9a5b2a4e7a203e751e54e5b01669dc",
+              "bytes": 243
+            },
+            "merges.txt": {
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "bytes": 1671853
+            },
+            "model-00001-of-00005.safetensors": {
+              "sha256": "942d93a82fb6d0cb27c940329db971c1e55da78aed959b7a9ac23944363e8f47",
+              "bytes": 3945876416
+            },
+            "model-00002-of-00005.safetensors": {
+              "sha256": "19139f34508cb30b78868db0f19ed23dbc9f248f1c5688e29000ed19b29a7eef",
+              "bytes": 3983771264
+            },
+            "model-00003-of-00005.safetensors": {
+              "sha256": "d0f829efe1693dddaa4c6e42e867603f19d9cc71806df6e12b56cc3567927169",
+              "bytes": 3951056216
+            },
+            "model-00004-of-00005.safetensors": {
+              "sha256": "3a5a428f449bc9eaf210f8c250bc48f3edeae027c4ef8ae48dd4f80e744dd19e",
+              "bytes": 3983861408
+            },
+            "model-00005-of-00005.safetensors": {
+              "sha256": "c22a1d1079136e40e1d445dda1de9e3fe5bd5d3b08357c2eb052c5b71bf871fe",
+              "bytes": 3479419512
+            },
+            "model.safetensors.index.json": {
+              "sha256": "e68163dbba5e6335ce07151bb68c655a9266da8adf948cee32642b4f6f6cc027",
+              "bytes": 172478
+            },
+            "tokenizer.json": {
+              "sha256": "22bfef58b74d2fa40f402ac0c8d638d9e54d12137da2e2c7e9f32a1e7534e42f",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "gptq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 262144,
+          "max_blocks": 128,
+          "required_blocks": 80,
+          "stop_mib": 24576
+        }
+      },
+      "32-g8": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-32B-Instruct-GPTQ-Int8",
+          "revision": "eddc13f573fd3648cc8a4741fdf1b70e8d6fc5c1",
+          "parameters": 32763876352,
+          "layers": 64,
+          "kv_heads": 8,
+          "head_size": 128,
+          "hidden_size": 5120,
+          "method": "gptq",
+          "bits": 8,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "22ccbb9904333a4f5a54f2dfc8090926afa8cf51ace3be6d953e41945170e16c",
+              "bytes": 1262
+            },
+            "generation_config.json": {
+              "sha256": "fd01df57931815767cb12a9f0fe479a1ed9a5b2a4e7a203e751e54e5b01669dc",
+              "bytes": 243
+            },
+            "merges.txt": {
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "bytes": 1671853
+            },
+            "model-00001-of-00009.safetensors": {
+              "sha256": "409ca676c9f0eed8c2d45e06376052819742ef25f3d5065f63addf340e93e417",
+              "bytes": 3908656608
+            },
+            "model-00002-of-00009.safetensors": {
+              "sha256": "d2784a9c042abce132d0242753a237ddfe092530ae7bfb7e0f135b29c77b4a25",
+              "bytes": 3994301392
+            },
+            "model-00003-of-00009.safetensors": {
+              "sha256": "4b8279395c9eb9cea4305495799f14dad6bda4e43b564e867776808ab33be9c9",
+              "bytes": 3994301592
+            },
+            "model-00004-of-00009.safetensors": {
+              "sha256": "3aac3cedf694bf85ee9f79e524edae8787f73c8bf041aa0a5f3ca6fbe856ac03",
+              "bytes": 3994301592
+            },
+            "model-00005-of-00009.safetensors": {
+              "sha256": "b18ed02d004abe5ecb5f3d59113bb0082079da831dc4bd49453c047f1eca1c2c",
+              "bytes": 3994301592
+            },
+            "model-00006-of-00009.safetensors": {
+              "sha256": "07d90cb97eadb3b0c221417c07c7f95e0b43bb4899e8c0ca565397d87a25ca9a",
+              "bytes": 3994301592
+            },
+            "model-00007-of-00009.safetensors": {
+              "sha256": "f24ee1c3bd8172e368739e62d4a08b58f03fdb7a01a608381d378e2be6e7e7f2",
+              "bytes": 3994301592
+            },
+            "model-00008-of-00009.safetensors": {
+              "sha256": "8447ebda3436ccb35d1d11bd1a13cc42a5a4328f0ed364dd977e66c6c20e31eb",
+              "bytes": 3994301592
+            },
+            "model-00009-of-00009.safetensors": {
+              "sha256": "9bea712f46dd1fd52099fc7dd28ccfae9b9ba9def91cf0d1c0100d07f3f4ff81",
+              "bytes": 3199926008
+            },
+            "model.safetensors.index.json": {
+              "sha256": "305731b2c28b4a6f415dd9739a202ed886f8750b13b968b39249590ad1d1376f",
+              "bytes": 172478
+            },
+            "tokenizer.json": {
+              "sha256": "22bfef58b74d2fa40f402ac0c8d638d9e54d12137da2e2c7e9f32a1e7534e42f",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "gptq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 262144,
+          "max_blocks": 128,
+          "required_blocks": 80,
+          "stop_mib": 39936
+        }
+      },
+      "72-awq": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+          "revision": "698703eae6604af048a3d2f509995dc302088217",
+          "parameters": 72957861888,
+          "layers": 80,
+          "kv_heads": 8,
+          "head_size": 128,
+          "hidden_size": 8192,
+          "method": "awq",
+          "bits": 4,
+          "group_size": 128,
+          "files": {
+            "config.json": {
+              "sha256": "ec4813b56d971f7a9c4490c7c148f997c468e97e9e8ae39e80f380d51a6dda1f",
+              "bytes": 841
+            },
+            "generation_config.json": {
+              "sha256": "820aa2448a9f65ed65649ac4304d88ce7e446fe67df50f789183d0122851353f",
+              "bytes": 243
+            },
+            "merges.txt": {
+              "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+              "bytes": 1671853
+            },
+            "model-00001-of-00011.safetensors": {
+              "sha256": "47cb07b3cd9482c061593dfd9fe5dcb9986344c076bd6d5b5b9436323b391104",
+              "bytes": 3942869352
+            },
+            "model-00002-of-00011.safetensors": {
+              "sha256": "89bba5ff22433e54e697858dd0edf88bcb78f9511d8097d75b88b8ff3a3c86be",
+              "bytes": 3914063504
+            },
+            "model-00003-of-00011.safetensors": {
+              "sha256": "12f6e3484f0b760e198317a4df68624c55d59648862f51d4870f4a0c001c19f2",
+              "bytes": 3992565472
+            },
+            "model-00004-of-00011.safetensors": {
+              "sha256": "5ee3331d76f6b23f19938925e158b68be6f27251fa53deda340ef81454aa9480",
+              "bytes": 3992565472
+            },
+            "model-00005-of-00011.safetensors": {
+              "sha256": "416afa6570885372212313d55ba71d94cc2577df9a0297941fb25d8745cf3799",
+              "bytes": 3914063680
+            },
+            "model-00006-of-00011.safetensors": {
+              "sha256": "50b65e680ad33f1d1371e7be1d82bf500b5d9f735488dc2acbe8dcda53e77b1d",
+              "bytes": 3992565472
+            },
+            "model-00007-of-00011.safetensors": {
+              "sha256": "b3f6938316bdfce3e886b3d19eec49ae9fe600510e6a7301a861346c141fca4c",
+              "bytes": 3992565472
+            },
+            "model-00008-of-00011.safetensors": {
+              "sha256": "20812b24fd5c1c27cf04d8169e3d629bd9d6bccb3a68a8ca88e9304d71adbacf",
+              "bytes": 3914063680
+            },
+            "model-00009-of-00011.safetensors": {
+              "sha256": "2a04e8cf2754012f5964cf4a010041a675da17ddff754bf5c92fc1118546faea",
+              "bytes": 3992565472
+            },
+            "model-00010-of-00011.safetensors": {
+              "sha256": "8103bf25f285e5e61c84b22a707717117ff3fee2f17bf3dbc95472af5d2183fa",
+              "bytes": 3456451824
+            },
+            "model-00011-of-00011.safetensors": {
+              "sha256": "220efb428e7b47b14df2fd0e7afb1da052f6d9a1f0b5ea7beeb440dc8247f949",
+              "bytes": 2491416704
+            },
+            "model.safetensors.index.json": {
+              "sha256": "9f9e509271b4a2da37444f8a7ac3b3758279f6044c9c2f6eb40edc171329a65a",
+              "bytes": 178987
+            },
+            "tokenizer.json": {
+              "sha256": "22bfef58b74d2fa40f402ac0c8d638d9e54d12137da2e2c7e9f32a1e7534e42f",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          }
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16",
+          "--quantization",
+          "awq_marlin"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 327680,
+          "max_blocks": 102,
+          "required_blocks": 80,
+          "stop_mib": 43520
+        }
+      },
+      "14-fp16": {
+        "model": {
+          "repository": "Qwen/Qwen2.5-14B-Instruct",
+          "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+          "parameters": 14770033664,
+          "layers": 48,
+          "kv_heads": 8,
+          "head_size": 128,
+          "stop_mib": 38912,
+          "files": {
+            "config.json": {
+              "sha256": "0f2085dbbe2ee251bd6a6a0797d84a6ce34436044d629aa3cba793b43d311a9e",
+              "bytes": 663
+            },
+            "generation_config.json": {
+              "sha256": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+              "bytes": 242
+            },
+            "merges.txt": {
+              "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+              "bytes": 1671839
+            },
+            "model-00001-of-00008.safetensors": {
+              "sha256": "b477be7572f0ab3ae3cbba38d508cc33e70600b2045669c4ad848051c3432094",
+              "bytes": 3885154816
+            },
+            "model-00002-of-00008.safetensors": {
+              "sha256": "eb356aacae443e30f52712b1e98fadf206976365e2f5ee886321b0bb38c7cea8",
+              "bytes": 3995327992
+            },
+            "model-00003-of-00008.safetensors": {
+              "sha256": "cee9dbdf738ce61adb21c70ad5c5585747caaab6457c9ffc3bfa20d73127c2c6",
+              "bytes": 3995328080
+            },
+            "model-00004-of-00008.safetensors": {
+              "sha256": "b1201a6edcac8ef96a37040524fe37a5a84e446513ed40491e764a37302385fa",
+              "bytes": 3995338432
+            },
+            "model-00005-of-00008.safetensors": {
+              "sha256": "fbbda3cdee31895d0c57d617449af5579d219df34f3d63f7a23acbfe7fb0a647",
+              "bytes": 3979624824
+            },
+            "model-00006-of-00008.safetensors": {
+              "sha256": "f7ac652aa101717c97cfeccf5109985cca5b04529b57d3f4d2ec7a802266296b",
+              "bytes": 3995328080
+            },
+            "model-00007-of-00008.safetensors": {
+              "sha256": "e9115e615b575acb6e8b3a06524b32cbf7f680f07517125e4334f62c3f4acb0d",
+              "bytes": 3995328080
+            },
+            "model-00008-of-00008.safetensors": {
+              "sha256": "a77f603d8368749c19d3ac9cf2a300e476edcc794ea41af8e473ee12935eadb8",
+              "bytes": 1698703696
+            },
+            "model.safetensors.index.json": {
+              "sha256": "46627f7a9e851d9cede6a7a4c49999082148ced9c22d2b9cfaaa5ba8b65dc68f",
+              "bytes": 47472
+            },
+            "tokenizer.json": {
+              "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "bytes": 7031645
+            },
+            "tokenizer_config.json": {
+              "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+              "bytes": 7305
+            },
+            "vocab.json": {
+              "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+              "bytes": 2776833
+            }
+          },
+          "hidden_size": 5120,
+          "method": null,
+          "bits": 16,
+          "group_size": null
+        },
+        "argv": [
+          "--served-model-name",
+          "mini-qwen",
+          "--dtype",
+          "float16",
+          "--max-model-len",
+          "192",
+          "--gpu-memory-utilization",
+          "0.12",
+          "--kv-cache-memory-bytes",
+          "536870912",
+          "--no-enable-prefix-caching",
+          "--enable-chunked-prefill",
+          "--tensor-parallel-size",
+          "1",
+          "--seed",
+          "17",
+          "--load-format",
+          "safetensors",
+          "--generation-config",
+          "vllm",
+          "--disable-uvicorn-access-log",
+          "--no-enable-log-requests",
+          "--cudagraph-metrics",
+          "--compilation-config",
+          "{\"mode\":0,\"cudagraph_mode\":\"FULL_DECODE_ONLY\",\"cudagraph_capture_sizes\":[1,2,4,8]}",
+          "--worker-cls",
+          "mini_hyperloom.quant.worker.AuditedWorker",
+          "--max-num-seqs",
+          "8",
+          "--max-num-batched-tokens",
+          "1024",
+          "--block-size",
+          "16"
+        ],
+        "budget": {
+          "kv_bytes_per_token": 196608,
+          "max_blocks": 170,
+          "required_blocks": 80,
+          "stop_mib": 34816
+        }
+      }
+    },
+    "inputs": {
+      "warm": {
+        "serial": {
+          "text_or_ids": "1b5f6a40976fc39e05ce4310dbb4bfdd6eff6b9845c372aa5fdd94b864ac7a01",
+          "encoded": "1b5f6a40976fc39e05ce4310dbb4bfdd6eff6b9845c372aa5fdd94b864ac7a01"
+        },
+        "batch": {
+          "text_or_ids": "d5660cdf4e3b841401c07663ca636801fcd5e636034c71298110efc9a6949abb",
+          "encoded": "d5660cdf4e3b841401c07663ca636801fcd5e636034c71298110efc9a6949abb"
+        },
+        "route": {
+          "text_or_ids": "f7557383d1efe4b70042061e00ddfb9ef87d333dd07754816c3f980dedd1b33d",
+          "encoded": "4e266e72fc2f248ebcb05617d1d4e4f906eabb462967644e07cfe81e8a7a6d2e"
+        },
+        "stock": {
+          "text_or_ids": "389d45a98df3888944475a29681dc9d99085e5658f9ae02e7456a6881dd2170d",
+          "encoded": "ab14d6b076d5820e4ddf51b03fb924156ae79feb8ac6d9d63dcf92a4714ff942"
+        }
+      },
+      "pilot": {
+        "serial": {
+          "text_or_ids": "adb4a79dd267fb7568366077378ee7ef7a6791682c4fa43b1f4ef13d91d0af05",
+          "encoded": "adb4a79dd267fb7568366077378ee7ef7a6791682c4fa43b1f4ef13d91d0af05"
+        },
+        "batch": {
+          "text_or_ids": "a5aa8b820e00f0d677a2b2acb911e6d0ee37dc59454da5ae8ac978c18215ce0c",
+          "encoded": "a5aa8b820e00f0d677a2b2acb911e6d0ee37dc59454da5ae8ac978c18215ce0c"
+        },
+        "route": {
+          "text_or_ids": "04add7f6cf6c2163286b13ec54522ea8dd9d778e7bd909a7ab6b26889c4b35b6",
+          "encoded": "4715622b3a97b6bc001c17e091f11dcd43590477b5ab5bd88a03df8b3f33b79e"
+        },
+        "stock": {
+          "text_or_ids": "56b591b0bdeeba7f1f5a97cf91aad08954e6dd6d6a25e67478211aeae88f4077",
+          "encoded": "b33f48f0463c36589466881e2a191091bd20dd9836a853925d5d7e5e07ebda02"
+        }
+      },
+      "hold": {
+        "batch": {
+          "text_or_ids": "0e554d4340f19af47993ca933206954b055a7629c14b4ce3a601f098ec6299c8",
+          "encoded": "0e554d4340f19af47993ca933206954b055a7629c14b4ce3a601f098ec6299c8"
+        },
+        "route": {
+          "text_or_ids": "b5575b5a9917c3be3b2d1fc7a90ed2d2f22b9d68bfc148b94e0dbefbc848565b",
+          "encoded": "cd9a284f52b45a1e4876e2a26e740a6a08ef0a6b7576d3ae681eeb7c85e854a0"
+        },
+        "stock": {
+          "text_or_ids": "ff66bb5930cce3bbdcddc269a7872a6a7dc818f849d75c149a88bc3ead6e3ebd",
+          "encoded": "d5ba74c2df46a31ab4c912783e0cbe190c49f0b52db6f71a675f8a732fe63c3e"
+        }
+      }
+    },
+    "counts": {
+      "warm": {
+        "serial": 2,
+        "batch": 8,
+        "route": 16,
+        "stock": 8
+      },
+      "pilot": {
+        "serial": 16,
+        "batch": 64,
+        "route": 128,
+        "stock": 64
+      },
+      "hold": {
+        "batch": 128,
+        "route": 256,
+        "stock": 128
+      }
+    },
+    "limits": {
+      "serial": 1,
+      "batch": 8,
+      "route": 8,
+      "stock": 8
+    },
+    "max_seconds": 540,
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 32,
+      "route_stock_regex": "[0-9]{1,8}",
+      "serial_batch_stream_ignore_eos": true,
+      "request_timeout_s": 40
+    },
+    "pilot": [
+      "S1",
+      "S2"
+    ],
+    "confirm": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "orders": {
+      "S1": [
+        "serial",
+        "batch",
+        "route",
+        "stock"
+      ],
+      "S2": [
+        "stock",
+        "route",
+        "batch",
+        "serial"
+      ],
+      "A1": [
+        "batch",
+        "route",
+        "stock"
+      ],
+      "B1": [
+        "batch",
+        "route",
+        "stock"
+      ],
+      "B2": [
+        "stock",
+        "route",
+        "batch"
+      ],
+      "A2": [
+        "stock",
+        "route",
+        "batch"
+      ]
+    },
+    "gate": {
+      "options": [
+        "32-awq",
+        "32-g4"
+      ],
+      "reference": "32-g8",
+      "stop_mib": 24576,
+      "deadline_us": 500000,
+      "min_accuracy": 0.97,
+      "max_drop": 0.01,
+      "min_gain": 0.05,
+      "objective": "maximize the lower of two timely correct route rates at C8, then lower worst P95, memory and key. Recheck against GPTQ 8 on disjoint IDs. Stock is diagnostic."
+    },
+    "columns": {
+      "fixed": [
+        "id",
+        "input",
+        "output",
+        "sent",
+        "first",
+        "last",
+        "end"
+      ],
+      "natural": [
+        "id",
+        "input",
+        "output",
+        "sent",
+        "end",
+        "answer"
+      ]
+    }
+  },
+  "study": "0.5-g8",
+  "mode": "smoke",
+  "selection": null,
+  "capacity": null,
+  "versions": {
+    "vllm": "0.20.2",
+    "torch": "2.11.0",
+    "transformers": "4.57.6",
+    "aiohttp": "3.14.5",
+    "tokenizers": "0.22.2",
+    "nvidia-ml-py": "13.620.70"
+  },
+  "environment": {
+    "agent-detector": "2.0.0",
+    "aiohappyeyeballs": "2.7.1",
+    "aiohttp": "3.14.5",
+    "aiosignal": "1.4.0",
+    "annotated-doc": "0.0.6",
+    "annotated-types": "0.8.0",
+    "anthropic": "2.25.0",
+    "anyio": "4.16.0",
+    "apache-tvm-ffi": "0.1.9",
+    "astor": "0.8.1",
+    "async-timeout": "5.0.1",
+    "attrs": "26.1.0",
+    "backports-strenum": "1.3.1",
+    "blake3": "1.0.10",
+    "cachetools": "7.3.6",
+    "cbor2": "6.3.0",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "charset-normalizer": "3.5.3",
+    "click": "8.5.1",
+    "cloudpickle": "3.1.3",
+    "compressed-tensors": "0.15.0.1",
+    "cryptography": "51.0.1",
+    "cuda-bindings": "13.4.4",
+    "cuda-pathfinder": "1.8.3",
+    "cuda-tile": "1.7.0",
+    "cuda-toolkit": "13.0.2",
+    "depyf": "0.20.0",
+    "detect-installer": "0.2.1",
+    "dill": "0.4.1",
+    "diskcache": "5.6.3",
+    "dnspython": "2.8.0",
+    "docstring-parser": "0.18.0",
+    "einops": "0.8.2",
+    "email-validator": "2.4.0",
+    "exceptiongroup": "1.3.2",
+    "fastapi": "0.162.5",
+    "fastapi-cli": "0.0.33",
+    "fastapi-cloud-cli": "0.28.0",
+    "fastar": "0.12.0",
+    "fastsafetensors": "0.5.0",
+    "filelock": "4.1.0",
+    "flashinfer-cubin": "0.6.8.post1",
+    "flashinfer-python": "0.6.8.post1",
+    "frozenlist": "1.8.0",
+    "fsspec": "2026.9.0",
+    "gguf": "0.19.0",
+    "googleapis-common-protos": "1.76.0",
+    "grpcio": "1.86.1",
+    "h11": "0.16.0",
+    "hf-xet": "1.8.2",
+    "httpcore": "1.0.9",
+    "httpcore2": "2.14.0",
+    "httptools": "0.9.0",
+    "httpx": "0.29.0",
+    "httpx2": "2.14.0",
+    "huggingface-hub": "0.36.2",
+    "idna": "3.22",
+    "ijson": "3.6.0",
+    "interegular": "0.3.3",
+    "jinja2": "3.1.6",
+    "jiter": "0.18.0",
+    "jmespath": "1.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "lark": "1.2.2",
+    "llguidance": "1.3.0",
+    "llvmlite": "0.47.0",
+    "lm-format-enforcer": "0.11.3",
+    "loguru": "0.8.0",
+    "markdown-it-py": "4.4.0",
+    "markupsafe": "3.0.4",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "mdurl": "0.1.2",
+    "mistral-common": "1.12.0",
+    "ml-dtypes": "0.7.0",
+    "model-hosting-container-standards": "0.1.17",
+    "mpmath": "1.3.0",
+    "msgspec": "0.23.0",
+    "multidict": "7.1.0",
+    "networkx": "3.4.2",
+    "ninja": "1.13.2",
+    "numba": "0.65.0",
+    "numpy": "2.2.6",
+    "nvidia-cublas": "13.1.0.3",
+    "nvidia-cuda-cupti": "13.0.85",
+    "nvidia-cuda-nvrtc": "13.0.88",
+    "nvidia-cuda-runtime": "13.0.96",
+    "nvidia-cudnn-cu13": "9.19.0.56",
+    "nvidia-cudnn-frontend": "1.18.0",
+    "nvidia-cufft": "12.0.0.61",
+    "nvidia-cufile": "1.15.1.6",
+    "nvidia-curand": "10.4.0.35",
+    "nvidia-cusolver": "12.0.4.66",
+    "nvidia-cusparse": "12.6.3.3",
+    "nvidia-cusparselt-cu13": "0.8.0",
+    "nvidia-cutlass-dsl": "4.9.0",
+    "nvidia-cutlass-dsl-libs-base": "4.9.0",
+    "nvidia-cutlass-dsl-libs-core": "4.9.0",
+    "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+    "nvidia-ml-py": "13.620.70",
+    "nvidia-nccl-cu13": "2.28.9",
+    "nvidia-nvjitlink": "13.0.88",
+    "nvidia-nvshmem-cu13": "3.4.5",
+    "nvidia-nvtx": "13.0.85",
+    "openai": "3.76.1",
+    "openai-harmony": "0.0.8",
+    "opencv-python-headless": "5.1.0.95",
+    "opentelemetry-api": "1.46.2",
+    "opentelemetry-exporter-http-transport": "0.67b2",
+    "opentelemetry-exporter-otlp": "1.46.2",
+    "opentelemetry-exporter-otlp-common": "0.67b2",
+    "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+    "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+    "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+    "opentelemetry-proto": "1.46.2",
+    "opentelemetry-sdk": "1.46.2",
+    "opentelemetry-semantic-conventions": "0.67b2",
+    "opentelemetry-semantic-conventions-ai": "0.5.1",
+    "outlines-core": "0.2.14",
+    "packaging": "26.4",
+    "partial-json-parser": "0.2.1.1.post7",
+    "pillow": "12.3.0",
+    "prometheus-client": "0.27.0",
+    "prometheus-fastapi-instrumentator": "8.1.1",
+    "propcache": "0.5.4",
+    "protobuf": "7.37.1",
+    "psutil": "7.2.2",
+    "py-cpuinfo": "9.0.0",
+    "pybase64": "1.5.4",
+    "pycountry": "26.2.16",
+    "pycparser": "3.11",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "pydantic-extra-types": "2.11.1",
+    "pydantic-settings": "2.15.0",
+    "pygments": "2.21.1",
+    "pyjwt": "2.15.1",
+    "python-dotenv": "1.2.5",
+    "python-json-logger": "4.2.0",
+    "python-multipart": "0.0.32",
+    "pyyaml": "6.0.5",
+    "pyzmq": "27.3.0",
+    "quack-kernels": "0.6.5",
+    "referencing": "0.37.0",
+    "regex": "2026.9.29",
+    "requests": "2.34.2",
+    "rich": "15.0.0",
+    "rich-toolkit": "0.20.6",
+    "rignore": "0.8.1",
+    "rpds-py": "0.30.0",
+    "safetensors": "0.8.0",
+    "sentencepiece": "0.2.3",
+    "sentry-sdk": "3.1.0",
+    "setproctitle": "1.3.8",
+    "setuptools": "81.0.0",
+    "shellingham": "1.5.4",
+    "sniffio": "1.3.1",
+    "sse-starlette": "3.5.1",
+    "starlette": "1.7.0",
+    "supervisor": "4.3.0",
+    "sympy": "1.14.0",
+    "tabulate": "0.10.0",
+    "tiktoken": "0.14.0",
+    "tilelang": "0.1.9",
+    "tokenizers": "0.22.2",
+    "tomli": "2.5.0",
+    "torch": "2.11.0",
+    "torch-c-dlpack-ext": "0.1.5",
+    "torchaudio": "2.11.0",
+    "torchvision": "0.26.0",
+    "tqdm": "4.70.2",
+    "transformers": "4.57.6",
+    "triton": "3.6.0",
+    "truststore": "0.10.5",
+    "typer": "0.29.1",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "urllib3": "2.8.1",
+    "uvicorn": "0.54.0",
+    "uvloop": "0.24.0",
+    "vllm": "0.20.2",
+    "watchfiles": "1.3.0",
+    "websockets": "16.1.1",
+    "xgrammar": "0.2.5.post1",
+    "yarl": "1.25.1",
+    "z3-solver": "4.15.4.0"
+  },
+  "start": "2026-12-27T14:46:48.568606+00:00",
+  "python": "3.10.12",
+  "preflight": [
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "total_mib": 49140,
+      "used_mib": 1,
+      "util_pct": 0,
+      "driver": "580.196.07"
+    }
+  ],
+  "device_tag": "cd0b8e982bc0e200"
+}

@@ -1,0 +1,1 @@
+{"cid":"B","config":{"cache":0,"cap":2,"chunk":256,"policy":"fifo","seqs":8},"index_sha":"713b0722ada3b93fd20205d267061cbf5a9e9db1220e374b82372107bb90799c","kind":"actual","ordered":"0a19bc64fa13e7c3dc31eb7e450e42588aaf265a37309a534832f4a6045e61db","seed":2012,"split":"cal","tag":"hostvcal2012","timeout":480,"worker":"v"}

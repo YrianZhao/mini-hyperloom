@@ -1,0 +1,1 @@
+{"catalog":"fresh17","cid":"B","condition":"shared","config":{"cache":0,"cap":2,"chunk":256,"policy":"fifo","seqs":8},"index_sha":"c54e56da974d323cde6d4dfba01c8bdd5aca99cd4b63c4d6109111d72e1010f5","kind":"actual","ordered":"07411014f6a79f558db1320af002bd8c194a87baa48c962dd0003b5c6b72e820","seed":2701,"split":"test","tag":"hostvxfresh-shared-b","timeout":480,"worker":"v"}

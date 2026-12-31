@@ -1,0 +1,1 @@
+{"async_schedule":false,"backend":"cpu","batched_tokens":256,"block_size":32,"blocks":256,"cache":true,"chunked":true,"context_length":2048,"device":"cpu","dtype":"torch.float32","enforce_eager":true,"max_running_requests":8,"model":"Qwen3-1.7B","threads":3,"torch":"2.11.0+cpu","tp_size":1,"version":"0.20.2+cpu","workers":3}

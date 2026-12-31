@@ -1,0 +1,8 @@
+﻿engine,cid,observations,first_gain,repeat_gain,fresh_gain,all_three_positive,fresh_passed,owners
+s,B,2,0.0,0.0,0.0,False,False,"[""rule""]"
+s,C10,2,0.06441296804698729,0.05550151129223446,0.06796622206298962,True,True,"[""glm-5.4_high_delayed""]"
+s,C11,2,0.07856681520390635,0.0724059966594852,0.08757326776272331,True,True,"[""glm-5.3_low_adaptive"",""glm-5.4_low_adaptive""]"
+s,C15,2,0.0,0.08259207654059521,0.0,False,False,"[""random"",""tpe"",""glm-5.3-flash_low_adaptive"",""glm-5.3-flash_high_adaptive"",""glm-5.3-flash_max_adaptive"",""glm-5.3_high_adaptive"",""glm-5.3_max_adaptive"",""glm-5.4_high_adaptive"",""glm-5.4_max_adaptive"",""glm-5.3-flash_high_delayed"",""glm-5.3_high_delayed""]"
+v,B,2,0.0,0.0,0.0,False,False,"[""rule""]"
+v,C15,2,0.0,0.0,0.0,False,False,"[""random"",""tpe"",""glm-5.3-flash_low_adaptive"",""glm-5.3-flash_max_adaptive"",""glm-5.3_low_adaptive"",""glm-5.3_high_adaptive"",""glm-5.3_max_adaptive"",""glm-5.4_low_adaptive"",""glm-5.4_max_adaptive"",""glm-5.3-flash_high_delayed"",""glm-5.3_high_delayed""]"
+v,C29,2,0.11151593192477302,0.08510199850394067,0.11982187715441456,True,True,"[""glm-5.3-flash_high_adaptive"",""glm-5.4_high_adaptive"",""glm-5.4_high_delayed""]"

@@ -1,0 +1,1 @@
+{"adapter":"d341eabf2b81df6af0dd9f9f7270e7282b955edd28abcd80287eb24edca7711a","catalog":"fresh17","doc_length":256,"jobs":[{"kind":"id","n":1,"rate":0,"seed":2700,"split":"warm"},{"kind":"id","n":4,"rate":0,"seed":2701,"split":"test"},{"kind":"shared","n":8,"rate":0,"seed":2701,"split":"test"},{"kind":"distinct","n":8,"rate":0,"seed":2701,"split":"test"}],"size":"17"}

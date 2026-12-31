@@ -1,0 +1,9 @@
+﻿tag,task,engine,size,menu,budget,subsets,helpful,search_challengers,hit_probability,retained_probability,baseline_probability,failed_gate_probability,gain_expectation,raw_delta_expectation,oracle,gap
+snap4a,docs,p,4,5,1,5,0,0,0.0,0.0,1.0,1.0,0.0,0.0,0,0.0
+snap4a,docs,p,4,5,2,10,0,0,0.0,0.0,1.0,1.0,0.0,0.0,0,0.0
+snap4a,traffic,p,4,5,1,5,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0
+snap4a,traffic,p,4,5,2,10,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0
+snap4b,docs,p,4,5,1,5,0,0,0.0,0.0,1.0,1.0,0.0,0.0,0,0.0
+snap4b,docs,p,4,5,2,10,0,0,0.0,0.0,1.0,1.0,0.0,0.0,0,0.0
+snap4b,traffic,p,4,5,1,5,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0
+snap4b,traffic,p,4,5,2,10,0,0,0.0,0.0,1.0,0.0,0.0,0.0,0,0.0

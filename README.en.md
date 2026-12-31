@@ -9,6 +9,12 @@
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen2.5-Instruct 0.5B–72B | 33 | 171 | 433 | 66,856 | 3,824 |
 
+## [Phase II · Serving engines and agent tuning](https://github.com/YrianZhao/mini-hyperloom/blob/main/v2/README.en.md)
+
+The table above covers the 33 Phase I studies. Phase II adds Qwen3 experiments on vLLM and SGLang, from the pilot through live confirmation. On 16 primary tuning tasks, the fixed experiment default passed eight and the three agents passed five to six each. All eight gains for the default came from deliberately adverse starts.
+
+[Per-task data](https://github.com/YrianZhao/mini-hyperloom/tree/main/v2/night/report/final/agent) · [Phase II checks](https://github.com/YrianZhao/mini-hyperloom/actions/workflows/phase2.yml). Run `python3.12 -BS v2/replay.py` from a full checkout for Phase II. The remaining sections and `make check` cover Phase I.
+
 ## Why did reordering pass on 7B and fail on 3B?
 
 A queue contains 512 synthetic tickets referencing 128 manuals. Each prompt starts with the appropriate manual. Processing related tickets closer together gives vLLM a chance to reuse cached input tokens before eviction. Does that improve throughput without making the slowest requests wait too long?

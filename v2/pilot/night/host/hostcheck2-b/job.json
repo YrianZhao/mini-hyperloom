@@ -1,0 +1,1 @@
+{"cid":"B","config":{"cache":0,"cap":2,"chunk":256,"policy":"fifo","seqs":8},"index_sha":"713b0722ada3b93fd20205d267061cbf5a9e9db1220e374b82372107bb90799c","kind":"actual","ordered":"51e578b093634461174299822f17884a202ef123fac4db9e89ac6baa622b7420","seed":2032,"split":"test","tag":"hostcheck2-b","timeout":480}

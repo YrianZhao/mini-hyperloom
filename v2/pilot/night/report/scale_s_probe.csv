@@ -1,0 +1,3 @@
+﻿tag,fraction,batch,ok,exit,opened,end,correct,count,elapsed,startup,wall,min_sampled_gib,remaining,closed
+host8probe,0.4,0aa408f90b3716ef419902d3d3a70e486b051916db604b1ae60f4daeb4d6fc2a,False,-9,True,29613.805000066757,,0,49.21900010108948,,,33.75,0,True
+host8diag,0.68,0aa408f90b3716ef419902d3d3a70e486b051916db604b1ae60f4daeb4d6fc2a,True,0,True,29826.624900102615,3,3,127.46780014038086,44.29699993133545,76.85170006752014,18.86,0,True

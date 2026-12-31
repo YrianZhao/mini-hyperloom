@@ -1,0 +1,4 @@
+﻿model,bases,better,same,worse,corrected,lost,delta_total,retest_delta,original_to_retest_flips,cut_to_right,added_completion,estimated_extra
+glm-5.3-flash,41,1,40,0,2,0,2,0,4,2,-3032,-0.5952640000000001
+glm-5.3,41,2,39,0,3,0,3,3,7,1,-6377,-8.051759999999998
+glm-5.4,41,1,40,0,1,0,1,0,2,0,-3596,-2.8768000000000002

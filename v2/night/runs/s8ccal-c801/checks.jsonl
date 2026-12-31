@@ -1,0 +1,5 @@
+{"all_empty":true,"compute_empty":true,"device":"gpu-2","identity":true,"mode":"Default","name":"NVIDIA GeForce RTX 4090","phase":"idle1","temp":48,"time":52827.0717,"total":49140,"used":1,"util":0}
+{"all_empty":true,"compute_empty":true,"device":"gpu-2","identity":true,"mode":"Default","name":"NVIDIA GeForce RTX 4090","phase":"idle2","temp":44,"time":52837.2226,"total":49140,"used":1,"util":0}
+{"all_empty":true,"compute_empty":true,"device":"gpu-2","identity":true,"mode":"Default","name":"NVIDIA GeForce RTX 4090","phase":"idle3","temp":42,"time":52847.373,"total":49140,"used":1,"util":0}
+{"all_empty":true,"compute_empty":true,"device":"gpu-2","identity":true,"mode":"Default","name":"NVIDIA GeForce RTX 4090","phase":"launch","temp":42,"time":52847.5754,"total":49140,"used":1,"util":0}
+{"all_empty":true,"compute_empty":true,"device":"gpu-2","identity":true,"mode":"Default","name":"NVIDIA GeForce RTX 4090","phase":"after","temp":54,"time":52954.0873,"total":49140,"used":1,"util":0}

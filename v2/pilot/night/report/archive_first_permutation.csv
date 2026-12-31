@@ -1,0 +1,10 @@
+﻿model,effort,n,correct,best,length,avg_out
+glm-5.3-flash,low,41,32,34,0,168.76
+glm-5.3-flash,high,41,40,41,0,690.93
+glm-5.3-flash,max,41,41,41,0,678.63
+glm-5.3,low,41,40,40,1,1018.24
+glm-5.3,high,41,37,37,3,1090.98
+glm-5.3,max,41,41,41,0,840.27
+glm-5.4,low,41,39,39,0,119.78
+glm-5.4,high,41,40,40,0,476.46
+glm-5.4,max,41,41,41,0,486.46

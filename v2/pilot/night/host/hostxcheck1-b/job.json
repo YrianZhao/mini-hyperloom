@@ -1,0 +1,1 @@
+{"catalog":"stress17","cid":"B","config":{"cache":0,"cap":2,"chunk":256,"policy":"fifo","seqs":8},"index_sha":"c5af2fb0c5f6a6cedc53f711800a867b403465d73ea11e8a04410a5bea8a8f4d","kind":"actual","ordered":"a724a68e97e61d69fb60f5cbe7f582297fac6b938a4d350c221c2d49ad5905bb","seed":2121,"split":"test","tag":"hostxcheck1-b","timeout":480}

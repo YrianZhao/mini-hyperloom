@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="638" viewBox="0 0 1320 638" role="img" aria-labelledby="t d">
+<title id="t">推理从 low 调到 max，读表和排程的变化不同</title>
+<desc id="d">三款 GLM 的历史判断全对数均上升。逐波调度中，5.4 平均增量上升，另外两款下降。六组表现均低于当波贪心。</desc>
+<g font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1320.000" height="638" fill="#fcfcfa"/>
+<text x="32" y="46" fill="#173044" font-size="30" font-weight="700" text-anchor="start">推理从 low 调到 max，读表和排程的变化不同</text>
+<text x="32" y="83" fill="#415d70" font-size="19" font-weight="400" text-anchor="start">每种颜色对应一个档位。两列的单位不同，条形从零开始。</text>
+<rect x="1060" y="30" width="23.000" height="16" fill="#04796c"/>
+<text x="1093" y="45" fill="#173044" font-size="21" font-weight="600" text-anchor="start">low</text>
+<rect x="1160" y="30" width="23.000" height="16" fill="#b45316"/>
+<text x="1193" y="45" fill="#173044" font-size="21" font-weight="600" text-anchor="start">max</text>
+<rect x="32" y="108" width="1256.000" height="1" fill="#cfdbdd"/>
+<text x="32" y="145" fill="#173044" font-size="19" font-weight="600" text-anchor="start">决策模型</text>
+<text x="190" y="145" fill="#173044" font-size="20" font-weight="600" text-anchor="start">历史判断</text>
+<text x="310" y="145" fill="#415d70" font-size="17" font-weight="400" text-anchor="start">全对 / 82 次</text>
+<text x="625" y="145" fill="#173044" font-size="20" font-weight="600" text-anchor="start">逐波排程</text>
+<text x="748" y="145" fill="#415d70" font-size="17" font-weight="400" text-anchor="start">每 24 条请求比原序多命中的 token</text>
+<text x="1270" y="145" fill="#173044" font-size="18" font-weight="600" text-anchor="end">有效动作 / 64</text>
+<rect x="32" y="167" width="1256.000" height="98" fill="#f1f5f4"/>
+<text x="41" y="224" fill="#173044" font-size="21" font-weight="600" text-anchor="start">5.3 Flash</text>
+<text x="178" y="203" fill="#04796c" font-size="15" font-weight="600" text-anchor="end">low</text>
+<rect x="190" y="187" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="187" width="253.537" height="20" fill="#04796c"/>
+<rect x="625" y="187" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="187" width="107.720" height="20" fill="#04796c"/>
+<text x="559" y="205" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">66</text>
+<text x="1132" y="205" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">+986.75</text>
+<text x="1268" y="205" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">50</text>
+<text x="178" y="240" fill="#b45316" font-size="15" font-weight="600" text-anchor="end">max</text>
+<rect x="190" y="224" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="224" width="311.159" height="20" fill="#b45316"/>
+<rect x="625" y="224" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="224" width="61.481" height="20" fill="#b45316"/>
+<text x="559" y="242" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">81</text>
+<text x="1132" y="242" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">+563.19</text>
+<text x="1268" y="242" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">15</text>
+<rect x="32" y="279" width="1256.000" height="98" fill="#fcfcfa"/>
+<text x="41" y="336" fill="#173044" font-size="21" font-weight="600" text-anchor="start">5.3</text>
+<text x="178" y="315" fill="#04796c" font-size="15" font-weight="600" text-anchor="end">low</text>
+<rect x="190" y="299" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="299" width="307.317" height="20" fill="#04796c"/>
+<rect x="625" y="299" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="299" width="215.208" height="20" fill="#04796c"/>
+<text x="559" y="317" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">80</text>
+<text x="1132" y="317" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">+1,971.38</text>
+<text x="1268" y="317" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">60</text>
+<text x="178" y="352" fill="#b45316" font-size="15" font-weight="600" text-anchor="end">max</text>
+<rect x="190" y="336" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="336" width="311.159" height="20" fill="#b45316"/>
+<rect x="625" y="336" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="336" width="25.327" height="20" fill="#b45316"/>
+<text x="559" y="354" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">81</text>
+<text x="1132" y="354" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">+232.00</text>
+<text x="1268" y="354" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">3</text>
+<rect x="32" y="391" width="1256.000" height="98" fill="#f1f5f4"/>
+<text x="41" y="448" fill="#173044" font-size="21" font-weight="600" text-anchor="start">5.4</text>
+<text x="178" y="427" fill="#04796c" font-size="15" font-weight="600" text-anchor="end">low</text>
+<rect x="190" y="411" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="411" width="299.634" height="20" fill="#04796c"/>
+<rect x="625" y="411" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="411" width="128.346" height="20" fill="#04796c"/>
+<text x="559" y="429" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">78</text>
+<text x="1132" y="429" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">+1,175.69</text>
+<text x="1268" y="429" fill="#04796c" font-size="21" font-weight="600" text-anchor="end">62</text>
+<text x="178" y="464" fill="#b45316" font-size="15" font-weight="600" text-anchor="end">max</text>
+<rect x="190" y="448" width="315.000" height="20" fill="#dfe8e8"/>
+<rect x="190" y="448" width="315.000" height="20" fill="#b45316"/>
+<rect x="625" y="448" width="393.000" height="20" fill="#dfe8e8"/>
+<rect x="625" y="448" width="178.651" height="20" fill="#b45316"/>
+<text x="559" y="466" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">82</text>
+<text x="1132" y="466" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">+1,636.50</text>
+<text x="1268" y="466" fill="#b45316" font-size="21" font-weight="600" text-anchor="end">28</text>
+<line x1="992.858" y1="166" x2="992.858" y2="497" stroke="#173044" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="625" y="525" fill="#415d70" font-size="18" font-weight="500" text-anchor="start">虚线为只看当前波的贪心策略，平均 +3,369.69</text>
+<rect x="32" y="547" width="1256.000" height="1" fill="#cfdbdd"/>
+<text x="32" y="580" fill="#587080" font-size="18" font-weight="400" text-anchor="start">历史判断包含 41 道题的两种编号。逐波排程有 4 组到达序列，每组在 2 种框架和 2 档容量下回放。</text>
+<text x="32" y="612" fill="#587080" font-size="18" font-weight="400" text-anchor="start">逐波每步输出上限为 4,800 token，动作失败按原序执行。high 只完成一组到达序列，未纳入此图。</text>
+</g></svg>

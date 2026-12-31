@@ -1,0 +1,1 @@
+{"catalog":"stress17","cid":"C29","config":{"cache":1,"cap":4,"chunk":1024,"policy":"urgent","seqs":8},"index_sha":"c5af2fb0c5f6a6cedc53f711800a867b403465d73ea11e8a04410a5bea8a8f4d","kind":"actual","ordered":"d99db79ff4ef74e529af7108a92dbddad9b3dbe96b5bc31118ab198bf3f3b3bc","seed":2121,"split":"test","tag":"hostxagain-2121-c29","timeout":480}

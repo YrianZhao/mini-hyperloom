@@ -1,0 +1,1 @@
+{"catalog":"fresh17","cid":"C10","condition":"distinct","config":{"cache":0,"cap":4,"chunk":1024,"policy":"urgent","seqs":8},"index_sha":"c54e56da974d323cde6d4dfba01c8bdd5aca99cd4b63c4d6109111d72e1010f5","kind":"actual","ordered":"3ffcaf0ce0e107f1f9269e0a291e14f8dedacf1f3bdca0f96ded309c76a421a8","seed":2701,"split":"test","tag":"hostxfresh-distinct-c10","timeout":480}

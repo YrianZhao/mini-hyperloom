@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>同题看决策 · Mini-Hyperloom</title>
+<style>
+:root{--ink:#18334a;--mid:#455f73;--line:#dce6ed;--sea:#006856;--violet:#5d47a9;--slate:#165686;--paper:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94vw);margin:auto;padding:34px 0 54px}h1,h2,h3{line-height:1.35;margin:0;letter-spacing:.01em}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:21px}h3{font-size:16px}p{margin:.45em 0;color:var(--mid)}a{color:#145982;text-underline-offset:4px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:26px;font-size:13px;letter-spacing:.055em}nav span{color:var(--sea);font-weight:700}
+section,.card{background:white;border-radius:14px;border:1px solid var(--line);padding:22px;margin:18px 0}header p{font-size:16px;max-width:840px}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:14px}
+label{flex:auto;display:grid;gap:5px;color:var(--mid);font-size:13px;font-weight:600}select,button{background:#fff;border:1px solid #9ab2c1;color:var(--ink);font:inherit;font-size:14px;padding:9px 8px;border-radius:7px;height:42px}select:focus,button:focus,a:focus{outline:3px solid #80b6cc;outline-offset:2px}select:disabled{color:#586e7a;background:#f6f8fa}button{cursor:pointer;color:#fff;background:var(--sea);border:0;padding-inline:16px}small{font-size:13px;color:var(--mid)}b,strong{font-weight:650}
+#summary{margin:12px 0 0;font-size:18px}#cards{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{margin:0;padding:18px;border-top:4px solid var(--accent)}.card h3{color:var(--accent)}.num{font-size:31px;font-weight:650;line-height:1.55;margin-right:5px}
+.track{height:8px;background:#e7edf0;border-radius:4px;overflow:hidden;margin:2px 0 14px}.track i{display:block;background:var(--accent);height:100%}
+.stats{display:grid;grid-template-columns:auto auto;font-size:14px;gap:3px;color:var(--mid)}.stats b{text-align:right;color:var(--ink)}
+.scroll{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap;margin-top:12px}td,th{text-align:right;padding:9px 10px;border-bottom:1px solid #e5edf2}th{color:var(--mid);font-weight:600;background:#f4f8fa}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:540}tbody tr:hover{background:#f3f8fb}.pass{color:var(--sea);font-weight:700}.miss{color:#904526}.note{font-size:14px;margin-top:12px}
+#drill{border-left:4px solid #bfd5e0;padding-left:14px;margin-top:16px}
+#efforts td:not(:first-child){width:26%;white-space:normal;min-width:140px}
+#efforts td strong{font-size:18px}#efforts td span{display:block;line-height:1.4;font-size:12px;color:var(--mid)}
+#efforts .selected{background:#e4f4ef;border-radius:5px;padding:3px 6px;color:#005946}
+#drill p{font-size:14px;overflow-wrap:anywhere}details{margin-top:18px}summary{cursor:pointer;font-weight:600}footer{color:var(--mid);text-align:center;font-size:13px}
+@media(max-width:800px){main{padding-top:20px}#cards{grid-template-columns:1fr}section{padding:14px}.card{padding:14px 18px}nav{margin-bottom:16px}td,th{padding:7px 8px}}@media print{body{background:#fff}section,.card{break-inside:avoid}button{display:none}.scroll{overflow:visible}table{white-space:normal;font-size:10px}}
+</style></head>
+<body><main><nav><span>MINI-HYPERLOOM　/　PHASE II</span><div><a href="../../../README.md">实验报告</a>　<a href="#plans">组合规划</a>　<a href="#field">现场复验</a>　<a href="resources/service_time.csv">服务用时</a>　<a href="agent/episodes.csv">逐题表</a></div></nav>
+<header><h1>同一道题，三个 Agent 怎样选配置</h1>
+<p>先看谁测到了有用的配置，再看谁把收益带到了新输入。切换到统一选择器，可以单独检查模型搜索的候选集合。</p></header>
+<section>
+<div class="filters">
+<label>实测表与任务<select id="band"></select></label>
+<label>反馈<select id="mode"></select></label>
+<label>推理强度<select id="level"></select></label>
+<label>框架<select id="engine"></select></label>
+<label>负载<select id="task"></select></label>
+<label>评分方式<select id="metric"></select></label>
+<button id="reset" type="button">重置</button>
+</div>
+<p id="context"></p><h2 id="summary" aria-live="polite"></h2><small>增量单位为按时答对的请求数／秒。未通过留出门槛计零。逐题等权平均，不可相加当作总吞吐。</small>
+</section>
+<div id="cards"></div>
+<section id="levels">
+<h2>同一组题，更换推理强度</h2><p id="levelnote"></p>
+<div id="efforts" class="scroll"></div>
+<p class="note">每格依次为平均增量、有增量的题数和全组已报告的推理 token。浅绿底标出上方选中的档位。请求档位与实际推理量不一定同步，模型的每轮反馈也可能不同。</p>
+<small><a href="agent/fixed_choice.csv">换卡后的两次失效</a>　·　<a href="agent/token_summary.csv">总用量和胜负</a>　·　<a href="agent/outcome_summary.csv">未通过的原因</a></small>
+</section>
+<section><h2>同条件对照</h2>
+<div id="baselines" class="scroll"></div>
+<p class="note">随机期望覆盖同预算下的全部等概率无放回集合，在搜索表用统一选择器决定配置。规则和 TPE 各用同一预算。固定档无需搜索。最优值读取留出表，只作为上限。</p>
+<div id="pairs" class="scroll"></div>
+<p class="note">正值表示左侧模型保留的增量较大。平局包括两者都没通过。输入和任务会复用，不能把每格都当成独立样本。</p></section>
+<section><h2>逐题看差异</h2><div id="bytask" class="scroll"></div>
+<div class="filters" style="margin-top:20px"><label>查看候选轨迹<select id="focus"></select></label></div>
+<div id="drill"></div>
+<p class="note">P 表示服务档，Q 表示客户端档。同一组坐标在不同负载的解释可能不同。原始记录链接只读取本地文件。对于未提交或无效提交，按协议退回起点。</p>
+</section>
+<section id="plans"><h2>六批工单，三次校验机会</h2>
+<p>在下面单独切换实测表和部署要求。每个班次的首位为服务档，后三位为各批客户端动作。0000 表示该班保持默认配置。</p>
+<div class="filters">
+<label>实测表<select id="pblock"></select></label>
+<label>部署要求<select id="pregime"></select></label>
+<label>推理强度<select id="peffort"></select></label>
+</div>
+<p id="pstats" aria-live="polite"></p><div class="scroll" id="pchoices"></div>
+<p class="note">★ 达到搜索最高分，✓ 可行，× 未满足约束。没有形成计划的动作显示为缺失。默认也参加选择。列出的保留增量为新输入上的条/秒，最终通过必须满足所有约束和最低增量。</p>
+<small><a href="../../../README.md#planning">任务与结果解释</a>　·　<a href="agent/portfolios.csv">逐题选择</a>　·　<a href="agent/portfolio_actions.csv">逐次校验</a>　·　<a href="agent/portfolio_oracles.csv">精确上限</a></small></section>
+<section id="field"><h2>独立的现场复验</h2>
+<p>以下四轮均为 high 档文档组合，独立于上面的表格筛选。每个候选在首次被选中后实测，同一配置可复用。提交后用两批新输入验证，只有两次都通过才计入收益。</p>
+<div class="scroll" id="live"></div>
+<small><a href="live/trials.csv">含随机、规则和 TPE 的完整结果</a>　·　<a href="live/timeline.csv">从动作到服务的顺序</a></small>
+</section>
+<section><h2>账号与用量</h2><div id="pools" class="scroll"></div>
+<p class="note">每个账号的并发峰值按发起到收到响应的时间区间核对。成功响应包括截断和无效动作。缺报用量单列。估算积分按每次回执的输入、缓存和输出加权，与真实账单可能不同。</p>
+<small><a href="audit/pools.csv">分阶段统计</a>　·　<a href="audit/balance.csv">分模型和档位核对</a>　·　<a href="audit/cadence.csv">发起间隔</a>　·　<a href="audit/api_interruptions.csv">失败与恢复</a>　·　<a href="audit/coverage.csv">全部决策覆盖</a>　·　<a href="agent/portfolio_summary.csv">组合规划单独汇总</a>　·　<a href="engine/engine_by_kind.csv">同卡双框架</a></small></section>
+<footer>所有数字来自本地复核结果。此页面没有网络请求，筛选不会发起实验。</footer>
+</main>
+<script id="data" type="application/json">@@TABLES@@</script>
+<script>
+"use strict";
+const {episodes,models,field,pools,portfolios}=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const num=x=>Number(x).toLocaleString('zh-CN'), f=(x,n=3)=>x==null?"—":Number(x).toFixed(n);
+const name=m=>m.toUpperCase().replace("FLASH","Flash"), pt=p=>"P"+p[0]+"Q"+p[1];
+const bands={primary:"8B 主表",cap:"8B 受限范围",menu2:"8B 重排二",menu3:"8B 重排三",seedC:"8B 新输入 C",small:"1.7B 同卡",extra:"8B 补充负载",old4:"4B 先导"};
+const tasks={docs:"文档组合",traffic:"流量组合",shared:"共享文档",burst:"突发流量",id:"单码提取",skew:"长度混合",distinct:"独立文档",scatter:"分散文档",steady:"平稳流量"};
+const modes={adaptive:"逐步反馈",delayed:"提交前统一反馈",batch:"一次列单"};
+const view={kept:"模型提交",auto_kept:"统一选择器",best_seen:"已测点事后上限"};
+const only=(rows,k)=>[...new Set(rows.map(r=>r[k]))], sum=(rows,k)=>rows.reduce((s,r)=>s+Number(r[k]||0),0);
+const avg=(rows,k)=>rows.some(r=>r[k]==null)?null:sum(rows,k)/rows.length;
+const cols={s:"SGLang",v:"vLLM",p:"vLLM 旧版"};
+function select(id,dict,allowed,def){
+ const node=el(id),prev=node.value;
+ const keys=Object.keys(dict).filter(k=>allowed.includes(k));
+ if(!keys.length)throw new Error("empty selection "+id);
+ node.replaceChildren(...keys.map(k=>new Option(dict[k],k)));
+ node.value=keys.includes(prev)?prev:keys.includes(def)?def:keys[0];
+ node.disabled=keys.length===1;
+ return node.value;
+}
+function table(id,h,data){
+ el(id).innerHTML="<table><thead><tr>"+h.map(x=>"<th scope='col'>"+x+"</th>").join("")+"</tr></thead><tbody>"+data.map(z=>"<tr>"+z.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+function points(d){return d.map(r=>[r.tag+"/"+tasks[r.task],r]);}
+function mark(x){return x>0?"<span class='pass'>"+f(x)+"</span>":f(x);}
+function choose(){
+ const band=select("band",bands,only(episodes,"band"),"primary");
+ let rows=episodes.filter(r=>r.band===band);
+ const mode=select("mode",modes,only(rows,"mode"),"adaptive");
+ rows=rows.filter(r=>r.mode===mode);
+ const level=select("level",{low:"low",high:"high",max:"max"},only(rows,"effort"),"high");
+ rows=rows.filter(r=>r.effort===level);
+ const engine=select("engine",{all:"全部框架",...cols},["all",...only(rows,"engine")],"all");
+ if(engine!=="all")rows=rows.filter(r=>r.engine===engine);
+ const task=select("task",{all:"全部负载",...tasks},["all",...only(rows,"task")],"all");
+ if(task!=="all")rows=rows.filter(r=>r.task===task);
+ const key=select("metric",view,mode==="batch"?["auto_kept","best_seen"]:Object.keys(view),"kept");
+ return {rows,band,mode,level,key};
+}
+function render(){
+ const {rows,band,mode,level,key}=choose(),strata={
+  primary:"文档和流量组合使用受控的不利起点，单项使用默认起点。两类任务分别看更容易解释差异。",
+  cap:"P1Q2 起步，在其余 11 个受限配置中最多测试 3 个，固定默认和高并发参考档超出范围。",
+  menu2:"与主表使用相同测量，改变编号并重新采样。只观察顺序敏感性。",
+  menu3:"与主表使用相同测量，改变编号并重新采样。只观察顺序敏感性。",
+  seedC:"第三组搜索与留出输入。设备来自 A 组。这里比较重新决策的结果，固定原提案的复验见独立 CSV。",
+  small:"Qwen3-1.7B，两个框架在同一张卡上先后运行，模型规模差异也伴随设备和输入变化。",
+  extra:"主表的补充单项任务。单码提取可用的动作更少，按各题原预算执行。",
+  old4:"上轮 4B 数据，本轮新增 API 决策。每题 4 次测量，GPU 用量归上轮。"
+ };
+ const notes={kept:"由模型提交实测过的配置，允许保留起点。",auto_kept:"由统一选择器按搜索数据选点。",best_seen:"事后在已测点中用留出数据挑最好的一项，模型决策时看不到。"};
+ el("context").textContent=strata[band]+" "+notes[key];
+ const r=rows.filter(x=>x.method===models[0]);
+ const n=r.length,opp=r.filter(x=>x.oracle>0).length;
+ const cells=points(r),tableMap=new Map(cells.map(([id,x])=>[id,models.map(m=>rows.find(t=>t.method===m&&t.tag===x.tag&&t.task===x.task))]));
+ if([...tableMap.values()].some(c=>c.some(z=>!z))||n*3!==rows.length||tableMap.size!==n)throw Error("incomplete pairing");
+ const byM=models.map((m,i)=>[...tableMap.values()].map(z=>z[i]));
+ el("summary").textContent=n+" 道配对题，"+opp+" 道至少有一个候选能过留出门槛";
+ el("cards").innerHTML=models.map((m,i)=>{
+  const g=byM[i],color=["#165686","#006856","#5d47a9"][i];
+  const found=g.filter(z=>z.best_seen>0).length,pass=g.filter(z=>z[key]>0).length;
+  const gain=avg(g,key),bound=avg(g,"oracle"),pct=bound?gain/bound*100:0;
+  const values=[["测到可用候选",found+" / "+opp],["此评分下有增量",pass+" / "+n],
+     ["实际解锁 / 测量预算",sum(g,"seen")+" / "+sum(g,"budget")],["响应截断",sum(g,"truncated")],
+     ["已知 token",num(sum(g,"total"))],["其中推理 token",num(sum(g,"reasoning"))],
+     ["已知估算积分",f(sum(g,"est_credits"),2)],["用量缺报",sum(g,"usage_missing")]];
+  return "<div class='card' style='--accent:"+color+"'><h3>"+name(m)+"</h3><div><b class='num'>"+f(gain)+"</b><small>条/秒</small></div><div class='track' title='相对同组平均留出上限'><i style='width:"+pct+"%'></i></div><div class='stats'>"+values.map(([k,v])=>"<span>"+k+"</span><b>"+v+"</b>").join("")+"</div></div>";
+ }).join("");
+ const levels=["low","high","max"],multi=mode==="adaptive"&&["primary","cap"].includes(band);
+ el("levels").hidden=!multi;
+ if(multi){
+   const across=episodes.filter(t=>t.band===band&&t.mode===mode&&tableMap.has(t.tag+"/"+tasks[t.task]));
+   el("levelnote").textContent=bands[band]+" · "+view[key]+" · 每格 "+n+" 道题。仅改变档位，沿用上方框架、负载和评分选择。";
+   table("efforts",["模型",...levels],models.map(m=>[name(m),...levels.map(l=>{
+      const g=across.filter(t=>t.method===m&&t.effort===l);
+      if(g.length!==n)throw Error("unmatched levels");
+      const value=f(avg(g,key)), accepted=g.filter(t=>t[key]>0).length;
+      return "<div"+(l===level?" class='selected'":"")+"><strong>"+value+"</strong> 条/秒<span>"+accepted+" / "+n+" 题　"+num(sum(g,"reasoning"))+" token</span></div>";
+   })]));
+ }else{el("efforts").innerHTML="";el("levelnote").textContent="";}
+ table("baselines",["平均增量","固定 P0Q0","固定 P6Q4","随机期望","邻居规则","TPE","留出上限"],[["条/秒",...["p0_keep","p6_keep","random_gain","rule","tpe","oracle"].map(k=>f(avg(r,k)))]]);
+ const pairs=[[1,0],[2,0],[2,1]].map(([a,b])=>{
+   let diffs=byM[a].map((z,i)=>z[key]-byM[b][i][key]);
+   return [name(models[a])+" 对 "+name(models[b]),diffs.filter(d=>d>0).length,diffs.filter(d=>d===0).length,diffs.filter(d=>d<0).length,f(diffs.reduce((x,y)=>x+y,0)/n)];
+ });
+ table("pairs",["同题比较","胜","平","负","平均差，条/秒"],pairs);
+ table("bytask",["测量块与负载","起点","起点达标",...models.map(name),"上限"],cells.map(([id,x])=>[id,pt(x.basis),x.base_ok?"是":"否",...tableMap.get(id).map(t=>mark(t[key])),f(x.oracle)]));
+ const list=Object.fromEntries(cells.map(([id,x])=>[id,id+" · "+cols[x.engine]]));
+ const focus=select("focus",list,Object.keys(list),"v8a/文档组合");
+ el("drill").innerHTML=tableMap.get(focus).map(t=>{
+   const actual=mode==="batch"?"按统一规则选定 "+pt(t.auto_point):t.valid_submit?"提交 "+pt(t.point):"提交无效，退回 "+pt(t.basis);
+   return "<p><a href='../../"+t.path+"'>"+name(t.method)+"</a>　"+(t.tested.map(pt).join(" → ")||"无合法测量")+
+   "<br>"+actual+"　·　选择器 "+pt(t.auto_point)+"　·　测到的最好增量 "+f(t.best_seen)+"　·　截断 "+t.truncated+" 次</p>";
+ }).join("");
+}
+function planning(){
+ const tags=Object.fromEntries(portfolios.map(o=>[o.tag,o.label]));
+ const tag=select("pblock",tags,Object.keys(tags),"v8a");
+ const regimes={one:"两班共用服务档",shifts:"两班可用不同服务档"};
+ const regime=select("pregime",regimes,Object.keys(regimes),"shifts");
+ const t=portfolios.find(p=>p.tag===tag&&p.regime===regime);
+ const level=select("peffort",{low:"low",high:"high",max:"max"},only(t.decisions,"effort"),"high");
+ const code=x=>x?x.join(" / "):"缺失";
+ const answer=a=>a.codes?code(a.codes)+(a.optimal?" ★":a.ok?" ✓":" ×"):"缺失";
+ const tagRows=models.map(m=>t.decisions.find(d=>d.model===m&&d.effort===level));
+ el("pstats").textContent="共 "+num(t.n)+" 个组合，搜索表可行 "+num(t.valid_search)+" 个，最优方案 "+code(t.best)+"。留出表可行 "+num(t.valid_test)+" 个，最大可达增量 "+f(t.max_gain)+"，门槛 "+f(t.threshold)+" 条/秒。"+(t.opportunity?"存在能通过的方案。":"没有能通过的方案。");
+ table("pchoices",["模型与回执","第一次","第二次","第三次","采用方案","最优来源","截断","保留增量"],tagRows.map(r=>[
+    "<a href='../../"+r.path+"'>"+name(r.model)+"</a>",...r.attempts_detail.map(answer),code(r.selected),
+    r.explicitly_optimal?"模型提出":r.default_only_optimal?"仅靠默认":"未达到",r.truncated,mark(r.keep)
+ ]));
+}
+function support(){
+ const labels={v8live:"8B · vLLM",s8live:"8B · SGLang",v17live:"1.7B · vLLM",s17live:"1.7B · SGLang"};
+ const selected=field.filter(r=>models.includes(r.method));
+ const verify=(x,ok)=>f(x)+(ok?" ✓":" ×");
+ table("live",["测量","方法","选定","新输入一","新输入二","保留增量"],selected.map(r=>[labels[r.tag],name(r.method),pt(r.point),verify(r.gain1,r.accepted1),verify(r.gain2,r.accepted2),mark(r.kept)]));
+ table("pools",["阶段","账号","请求","响应成功","429","并发峰值","已知 token","用量缺报"],pools.slice().reverse().map(r=>[r.period==="dual"?"分流后":"分流前",r.pool,r.attempts,r.success,r.rate_limited,r.peak,num(r.total),r.unknown_usage]));
+}
+function reset(){for(const k of ["band","mode","level","engine","task","metric","focus","pblock","pregime","peffort"])el(k).value="";render();planning();}
+for(const k of ["band","mode","level","engine","task","metric","focus"])el(k).addEventListener("change",render);
+el("reset").addEventListener("click",reset);
+for(const k of ["pblock","pregime","peffort"])el(k).addEventListener("change",planning);
+support();render();planning();
+</script></body></html>

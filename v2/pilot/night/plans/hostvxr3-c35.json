@@ -1,0 +1,1 @@
+{"catalog":"stress17","cid":"C35","config":{"cache":1,"cap":4,"chunk":256,"policy":"fifo","seqs":8},"index_sha":"c5af2fb0c5f6a6cedc53f711800a867b403465d73ea11e8a04410a5bea8a8f4d","kind":"actual","ordered":"f63e296b5df4607814abd8f97b06daa9695e42fe17c93436d520164144868c5f","seed":2111,"split":"search","tag":"hostvxr3-c35","timeout":480,"worker":"v"}

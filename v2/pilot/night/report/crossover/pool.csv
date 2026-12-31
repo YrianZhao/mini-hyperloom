@@ -1,0 +1,10 @@
+﻿cid,config,source,target,source_G,source_ok,target_G,target_ok,search_gain,validation_gain
+B,"{""cache"":0,""cap"":2,""chunk"":256,""policy"":""fifo"",""seqs"":8}",hostvbase,hostbase,0.12972625188907122,False,0.11709684143555292,False,0.0,0.0
+C01,"{""cache"":0,""cap"":6,""chunk"":1024,""policy"":""group"",""seqs"":8}",hostvr2-c01,hostr2-c01,0.12121946801469746,False,0.1393419439372311,False,0.0,0.0
+C06,"{""cache"":0,""cap"":6,""chunk"":256,""policy"":""fifo"",""seqs"":8}",hostvr1-c06,hostr1-c06,0.12065113002348139,False,0.13879443151963966,False,0.0,0.0
+C09,"{""cache"":1,""cap"":6,""chunk"":1024,""policy"":""group"",""seqs"":8}",hostvr2-c09,hostr2-c09,0.31841894461981307,True,0.14066616714009608,False,0.0,0.0
+C15,"{""cache"":1,""cap"":6,""chunk"":1024,""policy"":""urgent"",""seqs"":8}",hostvr1-c15,hostr1-c15,0.31161303705147764,True,0.18929146631531188,True,0.07219462487975896,0.08900669670051478
+C24,"{""cache"":1,""cap"":4,""chunk"":256,""policy"":""group"",""seqs"":8}",hostvr2-c24,hostr2-c24,0.2549719523825049,True,0.21771906633251467,True,0.10062222489696175,0.08886476223143114
+C29,"{""cache"":1,""cap"":4,""chunk"":1024,""policy"":""urgent"",""seqs"":8}",hostvr1-c29,hostr1-c29,0.22313832883393817,True,0.14626993367531033,True,0.029173092239757406,0.024356412466195416
+C33,"{""cache"":1,""cap"":2,""chunk"":256,""policy"":""fifo"",""seqs"":8}",hostvr1-c33,hostr1-c33,0.24444648091909993,True,0.23153239641915338,True,0.11443555498360046,0.11305549813997548
+C34,"{""cache"":1,""cap"":6,""chunk"":256,""policy"":""fifo"",""seqs"":8}",hostvr2-c34,hostr2-c34,0.2971370855297714,True,0.2807129167428289,True,0.16361607530727595,0.15148130940447008

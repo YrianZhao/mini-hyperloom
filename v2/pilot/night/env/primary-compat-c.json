@@ -1,0 +1,1 @@
+{"adapted":"a8a540d75a778dcc8deea4b9f5a89b8f47b5a4014da70d96942a1103c587e064","changed":["torch.accelerator.synchronize","torch.accelerator.empty_cache"],"engine":"vllm-cpu","file":"v1/worker/gpu_model_runner.py","installed":"d71f4eb4547717a26a893d46d1dcb877731f9f5cba1de2f65376d24a6f95221f","method":"_cleanup_profiling_kv_cache","version":"0.20.2+cpu"}

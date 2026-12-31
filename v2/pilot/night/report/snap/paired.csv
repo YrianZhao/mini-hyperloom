@@ -1,0 +1,133 @@
+﻿family,metric,tag,engine,size,task,category,left,right,a,b,diff,oracle
+feedback,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 high batch,0,0,0,0
+feedback,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 high batch,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 high delayed,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3 max adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3-flash high adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3-flash high adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.3-flash high adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.3-flash high adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,glm-5.4 high adaptive,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 high adaptive,tpe  control,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.3 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.3 max adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.3-flash low adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.3-flash low adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.3-flash low adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.3-flash low adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 max adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 max adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 max adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 max adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3 max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3 max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3 max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3 max adaptive,glm-5.4 max adaptive,0,0,0,0
+feedback,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash high batch,0,0,0,0
+feedback,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash high batch,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash high delayed,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,glm-5.4 high adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,glm-5.4 high adaptive,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash high adaptive,tpe  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash high adaptive,tpe  control,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash low adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash low adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash low adaptive,glm-5.3-flash max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash low adaptive,glm-5.3-flash max adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash low adaptive,glm-5.4 low adaptive,0,0,0,0
+model,kept,snap4a,p,4,docs,joint_docs,glm-5.3-flash max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4a,p,4,traffic,joint_mix,glm-5.3-flash max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4b,p,4,docs,joint_docs,glm-5.3-flash max adaptive,glm-5.4 max adaptive,0,0,0,0
+model,kept,snap4b,p,4,traffic,joint_mix,glm-5.3-flash max adaptive,glm-5.4 max adaptive,0,0,0,0
+feedback,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 high batch,0,0,0,0
+feedback,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 high batch,0,0,0,0
+feedback,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 high batch,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 high delayed,0,0,0,0
+feedback_timing,auto_kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 high delayed,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 low adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 low adaptive,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,glm-5.4 max adaptive,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,random  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,random  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,rule  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,rule  control,0,0,0,0
+control,kept,snap4a,p,4,docs,joint_docs,glm-5.4 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,docs,joint_docs,glm-5.4 high adaptive,tpe  control,0,0,0,0
+control,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 high adaptive,tpe  control,0,0,0,0
+effort,kept,snap4a,p,4,docs,joint_docs,glm-5.4 low adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4a,p,4,traffic,joint_mix,glm-5.4 low adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,docs,joint_docs,glm-5.4 low adaptive,glm-5.4 max adaptive,0,0,0,0
+effort,kept,snap4b,p,4,traffic,joint_mix,glm-5.4 low adaptive,glm-5.4 max adaptive,0,0,0,0

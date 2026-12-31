@@ -1,0 +1,1 @@
+{"attention_backend":"triton","backend":"sglang","cache":true,"cache_report":true,"dtype":"bfloat16","eager":true,"fraction":0.7,"maxlen":5120,"no_piecewise":true,"page_size":1,"prefill":512,"seq":32,"tp":1,"version":"0.5.11"}

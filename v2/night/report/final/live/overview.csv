@@ -1,0 +1,5 @@
+﻿tag,card,slots,measures,distinct,reused,hold_starts,submitted,passed,models_passed
+v8live,gpu-5,18,18,12,6,6,3,2,1
+s8live,gpu-4,18,18,10,8,6,3,3,2
+v17live,gpu-1,18,18,10,8,4,2,0,0
+s17live,gpu-1,18,18,13,5,4,1,0,0

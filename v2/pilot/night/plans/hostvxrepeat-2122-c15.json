@@ -1,0 +1,1 @@
+{"catalog":"stress17","cid":"C15","config":{"cache":1,"cap":6,"chunk":1024,"policy":"urgent","seqs":8},"index_sha":"c5af2fb0c5f6a6cedc53f711800a867b403465d73ea11e8a04410a5bea8a8f4d","kind":"actual","ordered":"2392643c44a94ed4621d1834e44dddf7731a1ae365f0783d13f91f648b1282b1","seed":2122,"split":"test","tag":"hostvxrepeat-2122-c15","timeout":480,"worker":"v"}

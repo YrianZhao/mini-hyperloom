@@ -1,0 +1,1 @@
+{"cid":"C24","config":{"cache":1,"cap":4,"chunk":256,"policy":"group","seqs":8},"index_sha":"713b0722ada3b93fd20205d267061cbf5a9e9db1220e374b82372107bb90799c","kind":"actual","ordered":"96586efe18be1d91909e336752f12f5efaef4bae77925e85a99d2ddf7c6e3462","seed":2032,"split":"test","tag":"hostvcheck2-c24","timeout":480,"worker":"v"}

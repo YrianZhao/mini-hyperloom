@@ -1,0 +1,4 @@
+﻿level,legal,attempts,proceed,proof,remaining_started
+high,10,48,False,a217314ecb46f3c19480c191eceb4d435730a645c6e604298c62240ccfed7f6a,False
+low,45,48,True,22b490f397ad2ee510d90820dde9ac92d5d22d3fbc64c9127381cc7619c40042,True
+max,13,48,True,9383a484d4cb8d13b93467705f69a53f8df78c5aee0dee0f14fb489a428cdae2,True

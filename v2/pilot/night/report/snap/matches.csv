@@ -1,0 +1,34 @@
+﻿engine,size,family,metric,left,right,scope,tags,n,opportunity,win,tie,loss,mean_gap
+p,4,control,kept,glm-5.3 high adaptive,random  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.3 high adaptive,rule  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.3 high adaptive,tpe  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.3-flash high adaptive,random  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.3-flash high adaptive,rule  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.3-flash high adaptive,tpe  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.4 high adaptive,random  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.4 high adaptive,rule  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,control,kept,glm-5.4 high adaptive,tpe  control,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3 high adaptive,glm-5.3 low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3 high adaptive,glm-5.3 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3 low adaptive,glm-5.3 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3-flash high adaptive,glm-5.3-flash low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3-flash high adaptive,glm-5.3-flash max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.3-flash low adaptive,glm-5.3-flash max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.4 high adaptive,glm-5.4 low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.4 high adaptive,glm-5.4 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,effort,kept,glm-5.4 low adaptive,glm-5.4 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback,auto_kept,glm-5.3 high adaptive,glm-5.3 high batch,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback,auto_kept,glm-5.3-flash high adaptive,glm-5.3-flash high batch,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback,auto_kept,glm-5.4 high adaptive,glm-5.4 high batch,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback_timing,auto_kept,glm-5.3 high adaptive,glm-5.3 high delayed,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback_timing,auto_kept,glm-5.3-flash high adaptive,glm-5.3-flash high delayed,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,feedback_timing,auto_kept,glm-5.4 high adaptive,glm-5.4 high delayed,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 high adaptive,glm-5.3-flash high adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 high adaptive,glm-5.4 high adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 low adaptive,glm-5.3-flash low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 low adaptive,glm-5.4 low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 max adaptive,glm-5.3-flash max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3 max adaptive,glm-5.4 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3-flash high adaptive,glm-5.4 high adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3-flash low adaptive,glm-5.4 low adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0
+p,4,model,kept,glm-5.3-flash max adaptive,glm-5.4 max adaptive,joint,"[""snap4a"",""snap4b""]",4,0,0,4,0,0

@@ -1,0 +1,1 @@
+{"backend":"vllm","block_size":16,"cache":true,"chunked":true,"dtype":"torch.bfloat16","eager":true,"fraction":0.7,"maxlen":5120,"prefill":512,"seq":8,"tp":1,"version":"0.20.2"}

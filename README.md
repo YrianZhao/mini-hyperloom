@@ -15,6 +15,14 @@
 
 [查看逐题数据](https://github.com/YrianZhao/mini-hyperloom/tree/main/v2/night/report/final/agent) · [二期复算状态](https://github.com/YrianZhao/mini-hyperloom/actions/workflows/phase2.yml)。完整克隆后，在根目录运行 `python3.12 -BS v2/replay.py` 复算二期。下文和 `make check` 继续覆盖一期。
 
+**完整发布包**包含两期代码、合成输入、公开观测与复算工具。[二期从零准备](v2/COLLECTION.md)先在 CPU 上验证任务清单。下列命令从仓库根目录运行，需 CPython 3.12、Make、Node.js 和一个未使用的 ZIP 路径。最后一条会解压到临时目录，验证两期、采集流程和看板。不会启动推理服务或调用模型。
+
+```sh
+python3.12 -BS v2/prepare.py
+python3.12 -BS tools/build_release.py ../mini-hyperloom-release.zip
+python3.12 -BS tools/check_release.py ../mini-hyperloom-release.zip
+```
+
 ## 同样的排队策略，为什么 7B 通过，3B 被拒？
 
 512 张工单共用 128 份处理手册。每次请求都要把相应手册放在输入开头。假如把使用同一份手册的工单排得近一些，vLLM 就有机会复用更多已经算好的输入。能省多少时间？会让谁等得更久？
@@ -70,6 +78,8 @@ python3 -B -S -m mini_hyperloom replay artifacts/rtx4090 --inject quality
 后两条命令只修改内存中的副本。第一种模拟令一批预期 64 条的请求只完成 63 条，第二种让一轮编号题全部答错。查找 `SIMULATION ONLY` 后面的拒绝原因。两次都应撤销候选配置、回到 `4x512`。这些场景不计入实测。
 
 ### 3. 验证完整仓库
+
+下方命令单独复核一期。两期一起验证请使用上方发布包命令。
 
 ```bash
 make check

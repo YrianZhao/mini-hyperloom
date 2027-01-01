@@ -7,6 +7,22 @@ GPU_STOP=1798676700         # 2026-12-31 08:25 Asia/Shanghai
 TERMINATE=1798677000
 API_STOP=1798676100
 LOCAL_STOP=1798678500
+# Only a new private workspace may opt into a new, fixed collection window.
+# No environment variable can extend the recorded window during replay.
+_workspace = Path(__file__).resolve().parents[1]
+_window = _workspace / "collection.json"
+if _window.exists():
+    if _window.is_symlink() or (_workspace / "SHA256SUMS").exists() or not __debug__:
+        raise RuntimeError("collection must use an isolated, assertion-enabled workspace")
+    _cfg = json.loads(_window.read_bytes())
+    _end = _cfg["until"]
+    if _cfg["format"] != 1 or (_end is not None and (type(_end) is not int or _end <= 0)):
+        raise ValueError("invalid collection window")
+    TERMINATE = _end or 0
+    GPU_STOP = TERMINATE - 300
+    API_STOP = TERMINATE - 900
+    LOCAL_STOP = TERMINATE + 1500
+
 MAX_RUN=900
 MODEL={'17':'Qwen3-1.7B','7c':'Qwen2.5-Coder-7B-Instruct','4':'Qwen3-4B-Instruct-2507','7':'Qwen2.5-7B-Instruct','8':'Qwen3-8B','14':'Qwen3-14B'}
 VERSIONS={'p':'0.10.2','v':'0.20.2','s':'0.5.11'}

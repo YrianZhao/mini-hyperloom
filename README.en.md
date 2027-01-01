@@ -15,6 +15,14 @@ The table above covers the 33 Phase I studies. Phase II adds Qwen3 experiments o
 
 [Per-task data](https://github.com/YrianZhao/mini-hyperloom/tree/main/v2/night/report/final/agent) · [Phase II checks](https://github.com/YrianZhao/mini-hyperloom/actions/workflows/phase2.yml). Run `python3.12 -BS v2/replay.py` from a full checkout for Phase II. The remaining sections and `make check` cover Phase I.
 
+**The source ZIP covers both phases**, including synthetic inputs, public measurements and verification tools. See the [Phase II collection guide](v2/COLLECTION.en.md). Run from the checkout root with CPython 3.12, Make, Node.js and an unused ZIP path. The final command extracts a temporary copy and checks both phases, the collection path and the dashboard offline.
+
+```sh
+python3.12 -BS v2/prepare.py
+python3.12 -BS tools/build_release.py ../mini-hyperloom-release.zip
+python3.12 -BS tools/check_release.py ../mini-hyperloom-release.zip
+```
+
 ## Why did reordering pass on 7B and fail on 3B?
 
 A queue contains 512 synthetic tickets referencing 128 manuals. Each prompt starts with the appropriate manual. Processing related tickets closer together gives vLLM a chance to reuse cached input tokens before eviction. Does that improve throughput without making the slowest requests wait too long?
@@ -68,6 +76,8 @@ python3 -B -S -m mini_hyperloom replay artifacts/rtx4090 --inject quality
 The last two commands inject faults into an in-memory copy of the recorded 0.5B engine run. One load completes only 63 of 64 requests. The other changes a set of answers to incorrect values. Each should print `SIMULATION ONLY`, reject the candidate and fall back to `4x512`. Neither simulation changes the recorded measurements.
 
 ### Check the complete repository
+
+The following commands cover Phase I. Use the ZIP check above to verify both phases.
 
 Run `make check`. It validates the release inventory, replays all formal studies, runs the project tests, reconstructs the audit tables, runs the audit tests and replays the early studies. The initial version includes 198 project tests and 27 audit tests.
 

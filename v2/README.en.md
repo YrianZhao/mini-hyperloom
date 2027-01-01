@@ -1,6 +1,8 @@
 # Mini-Hyperloom Phase II · Serving and independent verification
 
-[中文](README.md) · [Phase I](../README.en.md) · [Results](night/report/final/results.json) · [Task records](night/report/final/agent/episodes.csv) · [Plans](night/report/final/agent/portfolios.csv)
+[中文](README.md) · [Phase I](../README.en.md) · [Results](night/report/final/results.json) · [Task records](night/report/final/agent/episodes.csv) · [Plans](night/report/final/agent/portfolios.csv) · [Fresh collection](COLLECTION.en.md)
+
+Run `python3.12 -BS v2/prepare.py` to rebuild 18 initial queues in temporary storage. Fresh collection requires an isolated workspace and an explicit time window. The [two-phase packager](../tools/build_release.py) includes the four public protocol documents and [extension code](extension.py).
 
 **Restoring the experiment default passed all eight deliberately adverse starts. Each agent passed five.** The other eight cases began at the default, where only four offered a qualifying improvement. Starting conditions varied with workload type, so these groups cannot isolate the causal effect of the start.
 

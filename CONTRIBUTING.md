@@ -28,10 +28,13 @@ Edit templates or report generators first. Rebuild derived reports in a working 
 ```bash
 python3 -B -S tools/build_release.py --refresh
 make check
-python3 -B -S tools/build_release.py ../mini-hyperloom-release.zip
+python3.12 -BS tools/build_release.py ../mini-hyperloom-release.zip
+python3.12 -BS tools/check_release.py ../mini-hyperloom-release.zip
 ```
 
-The refresh step updates existing inventory entries, rebuilds the audit exports and verifies the two layers. Add an intentional new project file with `--refresh --add docs/example.md`. For a removed file, remove its line from the main manifest before refreshing. Audit files use the explicit list in [audit/package.py](audit/package.py). The packager refuses to overwrite an existing archive. It does not enumerate the whole working directory. The 155 measured JSON, JSONL and CSV files in `artifacts/` have a separate fixed digest.
+Use CPython 3.12 for the two-phase checks. The packager follows the root, audit and v2 manifests. The root pins v2/SHA256SUMS and both workflows. The archive checker compares the path set with the Git index in a checkout, so stage intentional additions before running it. It also works in extracted source directories without Git metadata.
+
+The refresh step updates reviewed source entries, rebuilds the audit exports and verifies the nested inventories. The 9,366 existing Phase II evidence files have a separate, fixed aggregate digest. Keep new measurements in an external [collection workspace](v2/COLLECTION.en.md). For reviewed Phase II code or documentation, pass a repository-relative path such as `--refresh --add v2/tests/test_example.py`. Add an intentional new project file with `--refresh --add docs/example.md`. For a removed file, remove its line from the main manifest before refreshing. Audit files use the explicit list in [audit/package.py](audit/package.py). The packager refuses to overwrite an existing archive. It does not enumerate the whole working directory. The 155 measured JSON, JSONL and CSV files in `artifacts/` have a separate fixed digest.
 
 Before submitting a change, include the command you ran, the expected and observed results, and any limitations. State clearly if a result is an offline replay. For public reports, include only the minimum sanitized example needed to reproduce a problem.
 

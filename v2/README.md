@@ -1,6 +1,8 @@
 # Mini-Hyperloom 二期 · 推理调优与独立验收
 
-[English](README.en.md) · [一期](../README.md) · [总表](night/report/final/results.json) · [逐题结果](night/report/final/agent/episodes.csv) · [组合规划](#planning) · [离线复算](#replay)
+[English](README.en.md) · [一期](../README.md) · [总表](night/report/final/results.json) · [逐题结果](night/report/final/agent/episodes.csv) · [组合规划](#planning) · [离线复算](#replay) · [从零准备与采集](COLLECTION.md)
+
+使用 `python3.12 -BS v2/prepare.py` 可在空目录重建 18 条初始队列。真实采集使用仓库外的新工作区、显式授权窗口和独立接收流程。四份公开登记稿与 [扩展队列代码](extension.py) 已纳入 [两期打包工具](../tools/build_release.py)。
 
 **在 8 道刻意设置了不利起点的题上，恢复实验默认配置通过了 8 道，三款 Agent 各通过 5 道。** 另 8 道从默认配置出发，只有 4 道存在可通过的新配置，三款 Agent 各通过 0 至 1 道。起点和任务类型同时变化，无法单独估计起点的因果效应。部署前值得先加一个简单对照，检查恢复默认设置能拿到多少收益。
 
